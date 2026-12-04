@@ -8,7 +8,8 @@ import {
 	input,
 	output,
 	viewChild,
-	Injector
+	Injector,
+	ChangeDetectionStrategy
 } from '@angular/core';
 import { Observable } from 'rxjs';
 import { EditorCollection } from 'src/app/core/api/api-responses';
@@ -32,6 +33,7 @@ import { CollectionList } from './collection-list/collection-list';
 	selector: 'app-collections-manager',
 	templateUrl: './collections-manager.html',
 	styleUrl: './collections-manager.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [CollectionForm, CollectionList]
 })
 export class CollectionsManager {

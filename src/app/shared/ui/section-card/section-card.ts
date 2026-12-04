@@ -1,8 +1,14 @@
-import { Component, Input, OnInit } from '@angular/core';
+import {
+	Component,
+	Input,
+	OnInit,
+	ChangeDetectionStrategy
+} from '@angular/core';
 
 @Component({
 	selector: 'app-section-card',
 	templateUrl: './section-card.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./section-card.scss']
 })
 export class SectionCard implements OnInit {

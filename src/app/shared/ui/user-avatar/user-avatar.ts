@@ -1,4 +1,10 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+	Component,
+	computed,
+	inject,
+	input,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { AuthSession } from 'src/app/core/auth/auth-session';
 import { untilLoadFails } from 'src/app/shared/utils/image-load-failure';
@@ -12,6 +18,7 @@ import { untilLoadFails } from 'src/app/shared/utils/image-load-failure';
 	selector: 'app-user-avatar',
 	templateUrl: './user-avatar.html',
 	styleUrls: ['./user-avatar.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatIcon]
 })
 export class UserAvatar {

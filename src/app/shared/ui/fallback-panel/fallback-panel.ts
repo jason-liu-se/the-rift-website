@@ -8,7 +8,8 @@ import {
 	inject,
 	input,
 	output,
-	viewChild
+	viewChild,
+	ChangeDetectionStrategy
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FocusRecovery } from 'src/app/core/focus-recovery/focus-recovery';
@@ -29,6 +30,7 @@ export const RETRY_FAILED_MESSAGE =
 	selector: 'app-fallback-panel',
 	imports: [RouterLink],
 	templateUrl: './fallback-panel.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: './fallback-panel.scss'
 })
 export class FallbackPanel {

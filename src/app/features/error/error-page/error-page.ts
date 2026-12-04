@@ -1,10 +1,16 @@
-import { Component, RESPONSE_INIT, inject } from '@angular/core';
+import {
+	Component,
+	RESPONSE_INIT,
+	inject,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { FallbackPanel } from '../../../shared/ui/fallback-panel/fallback-panel';
 
 @Component({
 	selector: 'app-error-page',
 	templateUrl: './error-page.html',
 	styleUrls: ['./error-page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [FallbackPanel]
 })
 export class ErrorPage {

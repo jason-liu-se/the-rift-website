@@ -9,7 +9,8 @@ import {
 	input,
 	output,
 	signal,
-	viewChild
+	viewChild,
+	ChangeDetectionStrategy
 } from '@angular/core';
 import { NgComponentOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -65,6 +66,7 @@ export interface PublishedItemActions {
 	selector: 'app-draft-editor',
 	templateUrl: './draft-editor.html',
 	styleUrl: './draft-editor.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		DraftConflict,
 		FormsModule,

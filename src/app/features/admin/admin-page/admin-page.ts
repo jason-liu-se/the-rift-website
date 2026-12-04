@@ -1,5 +1,5 @@
 import { DOCUMENT, IMAGE_LOADER } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -28,6 +28,7 @@ export const ADMIN_TOOLS = EDITOR_TYPE_ORDER.map((id) => ({
 	imports: [AdminBar, MatIcon, RouterLink, RouterLinkActive, RouterOutlet],
 	// Previews show whatever URL an editor types: don't spend Cloudflare
 	// transformations on them.
+	changeDetection: ChangeDetectionStrategy.Eager,
 	providers: [
 		CollectionsStore,
 		{ provide: IMAGE_LOADER, useValue: originalImageLoader },

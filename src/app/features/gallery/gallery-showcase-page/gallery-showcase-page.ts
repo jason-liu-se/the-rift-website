@@ -1,4 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import {
+	Component,
+	inject,
+	signal,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
 	MatPaginatorIntl,
@@ -32,6 +37,7 @@ function toTags(param: string | null): string[] {
 	templateUrl: './gallery-showcase-page.html',
 	styleUrls: ['./gallery-showcase-page.scss'],
 	providers: [{ provide: MatPaginatorIntl, useClass: PaginatorIntl }],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		BackgroundImageCard,
 		BackButton,

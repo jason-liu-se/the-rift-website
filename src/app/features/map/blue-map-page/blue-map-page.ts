@@ -5,7 +5,8 @@ import {
 	effect,
 	inject,
 	signal,
-	viewChild
+	viewChild,
+	ChangeDetectionStrategy
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -32,6 +33,7 @@ function mapIdOf(fragment: string | null): string | undefined {
 	templateUrl: './blue-map-page.html',
 	styleUrls: ['./blue-map-page.scss'],
 	imports: [BackButton, MessageCard, MatIcon],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { '(window:message)': 'onWindowMessage($event)' }
 })
 export class BlueMapPage {

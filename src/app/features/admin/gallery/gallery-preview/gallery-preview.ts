@@ -1,4 +1,9 @@
-import { Component, computed, input } from '@angular/core';
+import {
+	Component,
+	computed,
+	input,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { CaptionCard } from 'src/app/shared/ui/caption-card/caption-card';
 import { DraftSession } from '../../drafts/draft-session';
 
@@ -7,6 +12,7 @@ import { DraftSession } from '../../drafts/draft-session';
 	selector: 'app-gallery-preview',
 	templateUrl: './gallery-preview.html',
 	styleUrl: './gallery-preview.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [CaptionCard]
 })
 export class GalleryPreview {

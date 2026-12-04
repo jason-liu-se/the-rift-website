@@ -7,7 +7,8 @@ import {
 	input,
 	model,
 	signal,
-	viewChild
+	viewChild,
+	ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
@@ -43,6 +44,7 @@ import { FileDrop } from '../image-upload/file-drop';
 	selector: 'app-image-field',
 	templateUrl: './image-field.html',
 	styleUrl: './image-field.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		FileDrop,
 		FormsModule,

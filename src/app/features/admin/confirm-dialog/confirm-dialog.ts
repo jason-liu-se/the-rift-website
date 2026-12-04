@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import {
 	MAT_DIALOG_DATA,
@@ -21,6 +21,7 @@ export interface ConfirmDialogData {
 @Component({
 	selector: 'app-confirm-dialog',
 	templateUrl: './confirm-dialog.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		MatButton,
 		MatDialogActions,

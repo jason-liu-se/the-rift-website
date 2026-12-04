@@ -1,6 +1,11 @@
 import { CdkDragHandle } from '@angular/cdk/drag-drop';
 import { NgComponentOutlet } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import {
+	Component,
+	input,
+	output,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatDivider } from '@angular/material/divider';
@@ -41,6 +46,7 @@ import { ListRow } from '../list-rows';
 		MatTooltip,
 		NgComponentOutlet
 	],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	host: {
 		role: 'row',
 		'[class.selected]': 'isSelected()',

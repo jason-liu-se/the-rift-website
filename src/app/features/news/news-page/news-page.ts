@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
 	MatPaginatorIntl,
 	PageEvent,
@@ -18,6 +18,7 @@ import { LoadState } from '../../../shared/utils/load-state';
 	templateUrl: './news-page.html',
 	styleUrls: ['./news-page.scss'],
 	providers: [{ provide: MatPaginatorIntl, useClass: PaginatorIntl }],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [BackgroundImageCard, MatPaginator, NewsDisplay, FallbackPanel]
 })
 export class NewsPage {

@@ -43,10 +43,9 @@ rendered, and Angular sanitises the result again.
 - `src/app/app.config.ts` holds the app-wide providers; `app.config.server.ts`
   adds the server ones. `src/main.ts` and `src/main.server.ts` start the app.
 - `src/server.ts` is a web-standard request handler and the Cloudflare Worker's
-  entry (`wrangler.jsonc`), built as a platform-neutral bundle
-  (`ssr.experimentalPlatform` in `angular.json`), so it can't use Node APIs. On
-  Cloudflare, static assets (including pre-rendered pages) are served before the
-  Worker runs. The handler:
+  entry (`wrangler.jsonc`), built as a platform-neutral bundle (`ssr.platform`
+  in `angular.json`), so it can't use Node APIs. On Cloudflare, static assets
+  (including pre-rendered pages) are served before the Worker runs. The handler:
     - only renders requests for the production `SITE_URL` hostname and
       `*.workers.dev` (previews), to prevent request forgery through the `Host`
       header; the dev server skips this check
