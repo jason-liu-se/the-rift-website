@@ -14,6 +14,11 @@ export async function gotoRoute(page: Page, route: IE2eRoute): Promise<void> {
 		await expect(page.getByText(route.readyText).first()).toBeVisible();
 	}
 
+	// Hydration removes each server-rendered element's `ngh` attribute, and
+	// may replace server-rendered nodes (bound `innerHTML`, such as news
+	// markdown), so checks made before it ends can act on discarded elements.
+	await page.waitForFunction(() => !document.querySelector('[ngh]'));
+
 	// Late fonts and images change layout, contrast, and screenshots.
 	await page.evaluate(() => document.fonts.ready.then(() => undefined));
 	await page.waitForFunction(() =>
