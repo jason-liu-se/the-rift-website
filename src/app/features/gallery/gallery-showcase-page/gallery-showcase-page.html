@@ -1,15 +1,15 @@
 <div class="gallery-showcase">
 	<app-background-image-card
-		[src]="imageUrl"
+		[src]="imageUrl()"
 		[isPageTitle]="true"
 		[title]="title"
 	></app-background-image-card>
 	<div class="paginated-image-showcase-container">
 		<div class="image-showcase-header">
 			<app-back-button [destination]="galleryPath" [title]="'Gallery'" />
-			@if (paginationLength !== undefined && !loadState.failed()) {
+			@if (paginationLength() !== undefined && !loadState.failed()) {
 			<p class="page-caption" role="status">
-				{{ "Results: " + paginationLength }}
+				{{ "Results: " + paginationLength() }}
 			</p>
 			}
 		</div>
@@ -32,25 +32,25 @@
 			#paginator
 			class="paginator"
 			(page)="handlePageEvent($event)"
-			[length]="paginationLength ?? 0"
+			[length]="paginationLength() ?? 0"
 			[pageSize]="pageSize"
 			[showFirstLastButtons]="true"
-			[pageIndex]="pageIndex"
+			[pageIndex]="pageIndex()"
 			[hidePageSize]="true"
 			aria-label="Select page"
 		>
 		</mat-paginator>
 		<app-image-showcase-section
-			[captionedImages]="captionedImages"
+			[captionedImages]="captionedImages()"
 		></app-image-showcase-section>
 		<mat-paginator
 			#paginator
 			class="paginator"
 			(page)="handlePageEvent($event)"
-			[length]="paginationLength ?? 0"
+			[length]="paginationLength() ?? 0"
 			[pageSize]="pageSize"
 			[showFirstLastButtons]="true"
-			[pageIndex]="pageIndex"
+			[pageIndex]="pageIndex()"
 			[hidePageSize]="true"
 			aria-label="Select page"
 		>

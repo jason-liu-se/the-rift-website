@@ -1,9 +1,4 @@
-import {
-	Component,
-	inject,
-	signal,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
 	MatPaginatorIntl,
@@ -37,7 +32,6 @@ function toTags(param: string | null): string[] {
 	templateUrl: './gallery-showcase-page.html',
 	styleUrls: ['./gallery-showcase-page.scss'],
 	providers: [{ provide: MatPaginatorIntl, useClass: PaginatorIntl }],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		BackgroundImageCard,
 		BackButton,
@@ -52,17 +46,16 @@ export class GalleryShowcasePage {
 	private router = inject(Router);
 	private galleryApi = inject(GalleryApi);
 
-	public title: string;
+	protected readonly title: string;
 	/** The collection's first photo, once the first page has loaded. */
-	public imageUrl = '';
-	public captionedImages: GalleryImage[] = [];
-	public collectionName: string;
-	public paginationLength?: number;
-	public pageSize = GALLERY_PAGE_SIZE;
-	public pageIndex = 0;
-	public pageEvent!: PageEvent;
-	/** The collection's tags, for filtering; empty until loaded, or if that fails. */
+	protected readonly imageUrl = signal('');
+	protected readonly captionedImages = signal<GalleryImage[]>([]);
+	private readonly collectionName: string;
+	protected readonly paginationLength = signal<number | undefined>(undefined);
+	protected readonly pageSize = GALLERY_PAGE_SIZE;
+	protected readonly pageIndex = signal(0);
 	protected readonly galleryPath = GALLERY_PATH;
+	/** The collection's tags, for filtering; empty until loaded, or if that fails. */
 	protected readonly tags = signal<readonly string[]>([]);
 	/** Only photos with every one of these tags are shown (the URL's `tags`). */
 	protected readonly selectedTags = signal<readonly string[]>([]);
@@ -82,11 +75,11 @@ export class GalleryShowcasePage {
 		// The header shows the first image associated with the collection
 		this.galleryApi
 			.fetchCollection(this.collectionName)
-			.subscribe(
-				(collection) =>
-					(this.imageUrl =
-						collection?.dimensions?.[0]?.imageUrl ??
-						GALLERY_FALLBACK_IMAGE)
+			.subscribe((collection) =>
+				this.imageUrl.set(
+					collection?.dimensions?.[0]?.imageUrl ??
+						GALLERY_FALLBACK_IMAGE
+				)
 			);
 
 		// The selected tags are in the URL, so a filtered view can be shared,
@@ -117,18 +110,16 @@ export class GalleryShowcasePage {
 	/** Shows the first page of the photos with every one of `tags`. */
 	private showTags(tags: readonly string[]): void {
 		this.selectedTags.set(tags);
-		this.pageIndex = 0;
-		this.captionedImages = [];
+		this.pageIndex.set(0);
+		this.captionedImages.set([]);
 		this.populateCaptionedImages();
 	}
 
 	public handlePageEvent(e: PageEvent) {
-		this.pageEvent = e;
-		this.paginationLength = e.length;
-		this.pageSize = e.pageSize;
-		this.pageIndex = e.pageIndex;
+		this.paginationLength.set(e.length);
+		this.pageIndex.set(e.pageIndex);
 
-		this.captionedImages = [];
+		this.captionedImages.set([]);
 		this.populateCaptionedImages();
 
 		window.scrollTo(0, 0);
@@ -136,7 +127,7 @@ export class GalleryShowcasePage {
 
 	/** Requests the current page; also the error state's retry. */
 	public populateCaptionedImages(): void {
-		const requestedPageIndex = this.pageIndex;
+		const requestedPageIndex = this.pageIndex();
 		const requestedTags = this.selectedTags();
 		// The user may change page or filter (and come back) before this
 		// response arrives, so compare requests, not page indexes.
@@ -154,8 +145,8 @@ export class GalleryShowcasePage {
 			.subscribe({
 				next: ({ items, total }) => {
 					if (isLatestRequest()) {
-						this.captionedImages = items;
-						this.paginationLength = total;
+						this.captionedImages.set(items);
+						this.paginationLength.set(total);
 						this.loadState.succeed();
 					}
 				},
