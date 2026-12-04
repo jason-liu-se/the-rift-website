@@ -44,6 +44,8 @@ describe('FallbackPanel', () => {
 		// Attached, so focus can move into it.
 		attached = document.body.appendChild(fixture.nativeElement);
 		fixture.detectChanges();
+		// Runs afterNextRender hooks, which fixture.detectChanges() doesn't.
+		TestBed.tick();
 		const element: HTMLElement =
 			fixture.nativeElement.querySelector('app-fallback-panel');
 		return { fixture, host, element };
