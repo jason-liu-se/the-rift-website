@@ -1,4 +1,9 @@
-import { Component, ElementRef, viewChild } from '@angular/core';
+import {
+	Component,
+	ElementRef,
+	viewChild,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { AccountMenu } from 'src/app/shared/ui/account-menu/account-menu';
@@ -17,6 +22,7 @@ import {
 	selector: 'app-admin-bar',
 	templateUrl: './admin-bar.html',
 	styleUrl: './admin-bar.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [AccountMenu, MatIcon, RouterLink]
 })
 export class AdminBar {

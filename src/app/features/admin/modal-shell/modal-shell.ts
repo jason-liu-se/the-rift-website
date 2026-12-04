@@ -4,7 +4,8 @@ import {
 	ElementRef,
 	input,
 	output,
-	viewChild
+	viewChild,
+	ChangeDetectionStrategy
 } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialogTitle } from '@angular/material/dialog';
@@ -25,6 +26,7 @@ let nextId = 0;
 	selector: 'app-modal-shell',
 	templateUrl: './modal-shell.html',
 	styleUrl: './modal-shell.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatDialogTitle, MatIcon, MatIconButton, MatTooltip]
 })
 export class ModalShell {

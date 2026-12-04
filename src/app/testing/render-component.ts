@@ -20,5 +20,7 @@ export function renderComponent<T>(
 		fixture.componentRef.setInput(name, value);
 	}
 	fixture.detectChanges();
+	// Runs afterNextRender hooks, which fixture.detectChanges() doesn't.
+	TestBed.tick();
 	return fixture;
 }

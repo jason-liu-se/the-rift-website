@@ -1,4 +1,10 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+	Component,
+	computed,
+	inject,
+	input,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { NewsDisplay } from 'src/app/features/news/news-display/news-display';
 import { NewsPost } from 'src/app/core/api/api-responses';
 import { DraftSession } from '../../drafts/draft-session';
@@ -8,6 +14,7 @@ import { PublishSettings } from '../../draft-editor/publish-settings';
 @Component({
 	selector: 'app-news-preview',
 	templateUrl: './news-preview.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [NewsDisplay]
 })
 export class NewsPreview {

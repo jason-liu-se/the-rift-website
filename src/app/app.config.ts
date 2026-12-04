@@ -11,7 +11,8 @@ import {
 } from '@angular/core';
 import {
 	provideClientHydration,
-	withEventReplay
+	withEventReplay,
+	withNoIncrementalHydration
 } from '@angular/platform-browser';
 import {
 	TitleStrategy,
@@ -59,7 +60,7 @@ export const appConfig: ApplicationConfig = {
 		),
 		// Reuses the server-rendered HTML (and the API responses it fetched)
 		// instead of rendering the page again in the browser.
-		provideClientHydration(withEventReplay()),
+		provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
 		// Resized images for OptimizedImage. Development servers
 		// have no Cloudflare image transformations, so they get the originals.
 		{

@@ -14,7 +14,8 @@ import {
 	computed,
 	inject,
 	output,
-	signal
+	signal,
+	ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton, MatIconButton } from '@angular/material/button';
@@ -71,6 +72,7 @@ const NOT_ALLOWED_LINK = "This link isn't from imgbb or imgur.";
 		TagInput,
 		VisibilityToggle
 	],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { '(paste)': 'addPasted($event)' }
 })
 export class GalleryBulkCreate {

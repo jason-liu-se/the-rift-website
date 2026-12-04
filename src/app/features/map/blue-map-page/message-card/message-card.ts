@@ -1,8 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
 	selector: 'app-message-card',
 	templateUrl: './message-card.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./message-card.scss']
 })
 export class MessageCard {

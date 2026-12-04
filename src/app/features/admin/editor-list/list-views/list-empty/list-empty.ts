@@ -1,4 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
+import {
+	Component,
+	computed,
+	inject,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
@@ -17,6 +22,7 @@ import { NO_FILTERS, countSetFilters } from '../../list-filter-fields';
 	templateUrl: './list-empty.html',
 	styleUrl: './list-empty.scss',
 	imports: [MatButton, MatIcon, RouterLink],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { role: 'rowgroup' }
 })
 export class ListEmpty {

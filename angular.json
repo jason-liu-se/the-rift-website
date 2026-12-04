@@ -43,7 +43,7 @@
 						"outputMode": "server",
 						"ssr": {
 							"entry": "src/server.ts",
-							"experimentalPlatform": "neutral"
+							"platform": "neutral"
 						}
 					},
 					"configurations": {

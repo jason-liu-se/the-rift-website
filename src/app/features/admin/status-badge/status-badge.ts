@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { NewsStatus } from 'src/app/core/api/api-responses';
 
 /**
@@ -25,6 +25,7 @@ export const UNPUBLISHED_CHANGES = 'Unpublished changes';
 @Component({
 	selector: 'app-status-badge',
 	templateUrl: './status-badge.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: './status-badge.scss'
 })
 export class StatusBadge {

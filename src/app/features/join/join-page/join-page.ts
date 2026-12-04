@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { BackgroundImageCard } from '../../../shared/ui/background-image-card/background-image-card';
 import { SectionCard } from '../../../shared/ui/section-card/section-card';
 import { MatFabButton } from '@angular/material/button';
@@ -9,6 +9,7 @@ import { JOIN_FORM_URL } from '../../../core/config/site';
 	selector: 'app-join-page',
 	templateUrl: './join-page.html',
 	styleUrls: ['./join-page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [BackgroundImageCard, SectionCard, MatFabButton, MatIcon]
 })
 export class JoinPage {

@@ -1,4 +1,9 @@
-import { Component, computed, input } from '@angular/core';
+import {
+	Component,
+	computed,
+	input,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -18,6 +23,7 @@ import {
 	selector: 'app-maps-form',
 	templateUrl: './maps-form.html',
 	styleUrl: './maps-form.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		DimensionsEditor,
 		FormsModule,

@@ -1,5 +1,10 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { Component, computed, inject } from '@angular/core';
+import {
+	Component,
+	computed,
+	inject,
+	ChangeDetectionStrategy
+} from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { EditorListStore } from '../../editor-list-store';
 import { toSortColumn } from '../../list-columns';
@@ -20,6 +25,7 @@ import { ListEmpty } from '../list-empty/list-empty';
 	selector: 'app-list-table',
 	templateUrl: './list-table.html',
 	styleUrl: './list-table.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [ListEmpty, MatIcon, RowGroup]
 })
 export class ListTable {

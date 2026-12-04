@@ -6,7 +6,8 @@ import {
 	input,
 	model,
 	output,
-	signal
+	signal,
+	ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton, MatIconButton } from '@angular/material/button';
@@ -35,6 +36,7 @@ import { ListSort, SortColumn } from '../list-sort';
 	selector: 'app-list-filters',
 	templateUrl: './list-filters.html',
 	styleUrl: './list-filters.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		FormsModule,
 		MatButton,
