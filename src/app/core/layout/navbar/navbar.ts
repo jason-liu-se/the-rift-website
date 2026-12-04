@@ -4,8 +4,7 @@ import {
 	Input,
 	afterNextRender,
 	inject,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -24,7 +23,6 @@ import { UserMenu } from './user-menu/user-menu';
 	templateUrl: './navbar.html',
 	styleUrls: ['./navbar.scss'],
 	imports: [MatIcon, RouterLink, RouterLinkActive, MatButton, UserMenu],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: {
 		'(window:resize)': 'onResize()',
 		'(document:keydown.escape)': 'closeHamburgerMenu()'

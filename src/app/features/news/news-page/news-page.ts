@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
 	MatPaginatorIntl,
 	PageEvent,
@@ -18,17 +18,15 @@ import { LoadState } from '../../../shared/utils/load-state';
 	templateUrl: './news-page.html',
 	styleUrls: ['./news-page.scss'],
 	providers: [{ provide: MatPaginatorIntl, useClass: PaginatorIntl }],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [BackgroundImageCard, MatPaginator, NewsDisplay, FallbackPanel]
 })
 export class NewsPage {
 	private newsApi = inject(NewsApi);
 
-	public paginationLength!: number;
-	public pageSize = NEWS_PAGE_SIZE;
-	public pageIndex = 0;
-	public pageEvent!: PageEvent;
-	public newsPosts: NewsPost[] = [];
+	protected readonly paginationLength = signal(0);
+	protected readonly pageSize = NEWS_PAGE_SIZE;
+	protected readonly pageIndex = signal(0);
+	protected readonly newsPosts = signal<NewsPost[]>([]);
 	protected readonly loadState = new LoadState(() =>
 		this.populateNewsPosts()
 	);
@@ -41,12 +39,10 @@ export class NewsPage {
 	}
 
 	public handlePageEvent(e: PageEvent) {
-		this.pageEvent = e;
-		this.paginationLength = e.length;
-		this.pageSize = e.pageSize;
-		this.pageIndex = e.pageIndex;
+		this.paginationLength.set(e.length);
+		this.pageIndex.set(e.pageIndex);
 
-		this.newsPosts = [];
+		this.newsPosts.set([]);
 		this.populateNewsPosts();
 
 		window.scrollTo(0, 0);
@@ -54,7 +50,7 @@ export class NewsPage {
 
 	/** Requests the current page; also the error state's retry. */
 	public populateNewsPosts(): void {
-		const requestedPageIndex = this.pageIndex;
+		const requestedPageIndex = this.pageIndex();
 		// The user may change page (and come back) before this response
 		// arrives, so compare requests, not page indexes.
 		const request = ++this.latestRequest;
@@ -66,8 +62,8 @@ export class NewsPage {
 			.subscribe({
 				next: ({ items, total }) => {
 					if (isLatestRequest()) {
-						this.newsPosts = items;
-						this.paginationLength = total;
+						this.newsPosts.set(items);
+						this.paginationLength.set(total);
 						this.loadState.succeed();
 					}
 				},

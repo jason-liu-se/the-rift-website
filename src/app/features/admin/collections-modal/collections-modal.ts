@@ -5,8 +5,7 @@ import {
 	TemplateRef,
 	computed,
 	inject,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import { EDITOR_TYPES, toCollectionType } from '../editor-type-configs';
 import { openModalRoute } from '../modal-route';
@@ -21,7 +20,6 @@ import { ModalShell } from '../modal-shell/modal-shell';
 	selector: 'app-collections-modal',
 	templateUrl: './collections-modal.html',
 	imports: [CollectionsManager, ModalShell, NgTemplateOutlet],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	providers: [CollectionsEditor, ModalFooterSlot]
 })
 export class CollectionsModal {

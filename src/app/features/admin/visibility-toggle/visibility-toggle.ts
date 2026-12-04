@@ -1,4 +1,4 @@
-import { Component, model, ChangeDetectionStrategy } from '@angular/core';
+import { Component, model } from '@angular/core';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatTooltip } from '@angular/material/tooltip';
 
@@ -11,7 +11,6 @@ import { MatTooltip } from '@angular/material/tooltip';
 	selector: 'app-visibility-toggle',
 	templateUrl: './visibility-toggle.html',
 	styleUrl: './visibility-toggle.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatSlideToggle, MatTooltip]
 })
 export class VisibilityToggle {

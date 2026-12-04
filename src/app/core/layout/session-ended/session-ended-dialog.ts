@@ -1,10 +1,5 @@
 import { DIALOG_DATA, DialogConfig, DialogRef } from '@angular/cdk/dialog';
-import {
-	Component,
-	effect,
-	inject,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
@@ -49,7 +44,6 @@ export const SESSION_ENDED_DIALOG_CONFIG = {
 @Component({
 	selector: 'app-session-ended-dialog',
 	templateUrl: './session-ended-dialog.html',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./session-ended-dialog.scss']
 })
 export class SessionEndedDialog {

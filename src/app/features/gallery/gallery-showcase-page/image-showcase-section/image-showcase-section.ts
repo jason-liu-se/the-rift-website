@@ -1,5 +1,5 @@
 import { EditButton } from 'src/app/shared/ui/edit-button/edit-button';
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { GalleryImage } from 'src/app/core/api/api-responses';
 import { CaptionCard } from '../../../../shared/ui/caption-card/caption-card';
 import { ImageSlideshow } from '../image-slideshow/image-slideshow';
@@ -10,7 +10,6 @@ import { MatIcon } from '@angular/material/icon';
 	selector: 'app-image-showcase-section',
 	templateUrl: './image-showcase-section.html',
 	styleUrls: ['./image-showcase-section.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [EditButton, CaptionCard, ImageSlideshow, MatFabButton, MatIcon]
 })
 export class ImageShowcaseSection {

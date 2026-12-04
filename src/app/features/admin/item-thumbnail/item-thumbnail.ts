@@ -1,4 +1,4 @@
-import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { untilLoadFails } from 'src/app/shared/utils/image-load-failure';
 
@@ -10,7 +10,6 @@ import { untilLoadFails } from 'src/app/shared/utils/image-load-failure';
 	selector: 'app-item-thumbnail',
 	imports: [MatIcon],
 	templateUrl: './item-thumbnail.html',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: './item-thumbnail.scss'
 })
 export class ItemThumbnail {

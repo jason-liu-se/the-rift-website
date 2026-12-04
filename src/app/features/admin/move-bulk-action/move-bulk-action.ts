@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
@@ -10,7 +10,6 @@ import { BULK_ACTION_HOST } from '../editor-list/bulk-action-host';
 @Component({
 	selector: 'app-move-bulk-action',
 	templateUrl: './move-bulk-action.html',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatButton, MatIcon, MatMenu, MatMenuItem, MatMenuTrigger]
 })
 export class MoveBulkAction {

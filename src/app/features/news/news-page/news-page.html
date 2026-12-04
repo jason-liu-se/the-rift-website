@@ -20,18 +20,18 @@
 			#paginator
 			class="paginator"
 			(page)="handlePageEvent($event)"
-			[length]="paginationLength"
+			[length]="paginationLength()"
 			[pageSize]="pageSize"
 			[showFirstLastButtons]="true"
-			[pageIndex]="pageIndex"
+			[pageIndex]="pageIndex()"
 			[hidePageSize]="true"
 			aria-label="Select page"
 		>
 		</mat-paginator>
-		@if (newsPosts.length > 0) {
+		@if (newsPosts().length > 0) {
 		<app-news-display
 			class="news-display"
-			[newsPosts]="newsPosts"
+			[newsPosts]="newsPosts()"
 			[canEdit]="true"
 		></app-news-display>
 		}
@@ -39,10 +39,10 @@
 			#paginator
 			class="paginator"
 			(page)="handlePageEvent($event)"
-			[length]="paginationLength"
+			[length]="paginationLength()"
 			[pageSize]="pageSize"
 			[showFirstLastButtons]="true"
-			[pageIndex]="pageIndex"
+			[pageIndex]="pageIndex()"
 			[hidePageSize]="true"
 			aria-label="Select page"
 		>

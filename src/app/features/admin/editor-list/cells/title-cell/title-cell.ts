@@ -1,4 +1,4 @@
-import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Markdown } from 'src/app/shared/ui/markdown/markdown';
 import { ItemThumbnail } from '../../../item-thumbnail/item-thumbnail';
 
@@ -11,7 +11,6 @@ import { ItemThumbnail } from '../../../item-thumbnail/item-thumbnail';
 	templateUrl: './title-cell.html',
 	styleUrl: './title-cell.scss',
 	imports: [ItemThumbnail, Markdown],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { '[class.image-on-top]': "imagePosition() === 'top'" }
 })
 export class TitleCell {

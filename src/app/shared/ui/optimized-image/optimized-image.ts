@@ -9,8 +9,7 @@ import {
 	inject,
 	input,
 	untracked,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import { IMAGE_WIDTHS } from 'src/app/core/config/images';
 
@@ -44,7 +43,6 @@ const FAILED_SOURCES = new InjectionToken('FAILED_SOURCES', {
 	selector: 'app-optimized-image',
 	imports: [NgOptimizedImage],
 	templateUrl: './optimized-image.html',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: './optimized-image.scss'
 })
 export class OptimizedImage {

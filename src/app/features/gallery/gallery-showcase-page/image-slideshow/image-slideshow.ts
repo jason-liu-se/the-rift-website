@@ -1,9 +1,4 @@
-import {
-	Component,
-	Input,
-	OnInit,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { GalleryImage } from 'src/app/core/api/api-responses';
 import { MatIcon } from '@angular/material/icon';
 import { OptimizedImage } from 'src/app/shared/ui/optimized-image/optimized-image';
@@ -12,7 +7,6 @@ import { OptimizedImage } from 'src/app/shared/ui/optimized-image/optimized-imag
 	selector: 'app-image-slideshow',
 	templateUrl: './image-slideshow.html',
 	styleUrls: ['./image-slideshow.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatIcon, OptimizedImage]
 })
 export class ImageSlideshow implements OnInit {

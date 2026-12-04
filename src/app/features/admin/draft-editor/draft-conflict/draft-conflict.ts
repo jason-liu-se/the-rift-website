@@ -1,10 +1,4 @@
-import {
-	Component,
-	computed,
-	input,
-	output,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { DraftType } from 'src/app/core/api/api-requests';
 import { DraftSession } from '../../drafts/draft-session';
@@ -19,7 +13,6 @@ import { toFieldRows } from '../field-values';
 	selector: 'app-draft-conflict',
 	templateUrl: './draft-conflict.html',
 	styleUrl: './draft-conflict.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatButton]
 })
 export class DraftConflict {

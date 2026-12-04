@@ -1,10 +1,4 @@
-import {
-	Component,
-	computed,
-	inject,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -28,7 +22,6 @@ import {
 	selector: 'app-news-date-field',
 	templateUrl: './news-date-field.html',
 	styleUrl: './news-date-field.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		FormsModule,
 		MatFormField,

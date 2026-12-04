@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { OptimizedImage } from 'src/app/shared/ui/optimized-image/optimized-image';
 
@@ -6,7 +6,6 @@ import { OptimizedImage } from 'src/app/shared/ui/optimized-image/optimized-imag
 	selector: 'app-welcome-card',
 	templateUrl: './welcome-card.html',
 	styleUrls: ['./welcome-card.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatIcon, OptimizedImage]
 })
 export class WelcomeCard {

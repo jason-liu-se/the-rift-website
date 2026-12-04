@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { EditButton } from 'src/app/shared/ui/edit-button/edit-button';
@@ -8,7 +8,6 @@ import { OptimizedImage } from 'src/app/shared/ui/optimized-image/optimized-imag
 	selector: 'app-download-card',
 	templateUrl: './download-card.html',
 	styleUrls: ['./download-card.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [EditButton, MatButton, MatIcon, OptimizedImage]
 })
 export class DownloadCard {

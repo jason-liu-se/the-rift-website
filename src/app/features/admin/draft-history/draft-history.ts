@@ -1,10 +1,4 @@
-import {
-	Component,
-	ElementRef,
-	inject,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, ElementRef, inject, input } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -20,7 +14,6 @@ import { DraftSession } from '../drafts/draft-session';
 	templateUrl: './draft-history.html',
 	styleUrl: './draft-history.scss',
 	imports: [MatIcon, MatIconButton, MatTooltip],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { '(document:keydown)': 'handleShortcut($event)' }
 })
 export class DraftHistory {

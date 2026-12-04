@@ -1,9 +1,4 @@
-import {
-	Component,
-	computed,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { EditorRef } from 'src/app/core/api/api-responses';
 import { formatRelativeTime } from 'src/app/features/admin/relative-time';
 import { formatDateTime } from '../../../format-date-time';
@@ -14,7 +9,6 @@ import { EditorAvatar } from '../../../editor-avatar/editor-avatar';
 	selector: 'app-updated-cell',
 	templateUrl: './updated-cell.html',
 	styleUrl: './updated-cell.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [EditorAvatar]
 })
 export class UpdatedCell {

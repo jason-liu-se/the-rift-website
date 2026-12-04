@@ -4,8 +4,7 @@ import {
 	computed,
 	inject,
 	input,
-	model,
-	ChangeDetectionStrategy
+	model
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
@@ -18,7 +17,6 @@ import { CollectionContentType } from '../editor-content/editor-content-types';
 	selector: 'app-collection-select',
 	templateUrl: './collection-select.html',
 	styleUrl: './collection-select.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [FormsModule, MatFormField, MatLabel, MatOption, MatSelect]
 })
 export class CollectionSelect {

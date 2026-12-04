@@ -1,11 +1,4 @@
-import {
-	Component,
-	computed,
-	inject,
-	input,
-	output,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { EMPTY, catchError, filter } from 'rxjs';
@@ -44,7 +37,6 @@ const STATUS_TEXT: Record<SaveStage, string> = {
 	selector: 'app-draft-footer',
 	templateUrl: './draft-footer.html',
 	styleUrl: './draft-footer.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatButton, MatIcon, VisibilityToggle]
 })
 export class DraftFooter {

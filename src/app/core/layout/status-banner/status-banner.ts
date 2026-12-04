@@ -1,11 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import {
-	Component,
-	ElementRef,
-	computed,
-	inject,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, ElementRef, computed, inject } from '@angular/core';
 import { AuthSession } from '../../auth/auth-session';
 import { publishHeight } from 'src/app/shared/utils/publish-height';
 import { StatusBannerKind, StatusBannerState } from './status-banner-state';
@@ -27,7 +21,6 @@ const EDITOR_DOWN_MESSAGE =
 @Component({
 	selector: 'app-status-banner',
 	templateUrl: './status-banner.html',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./status-banner.scss']
 })
 export class StatusBanner {

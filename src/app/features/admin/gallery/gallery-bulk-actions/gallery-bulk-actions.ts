@@ -3,8 +3,7 @@ import {
 	TemplateRef,
 	inject,
 	signal,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import {
@@ -25,7 +24,6 @@ import { TagInput } from '../../tag-input/tag-input';
 	selector: 'app-gallery-bulk-actions',
 	templateUrl: './gallery-bulk-actions.html',
 	styles: ':host { display: contents; }',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		MatButton,
 		MatDialogActions,

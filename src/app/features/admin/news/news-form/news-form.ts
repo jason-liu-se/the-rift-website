@@ -1,10 +1,5 @@
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import {
-	Component,
-	computed,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -26,7 +21,6 @@ import { NewsDateField } from '../news-date-field/news-date-field';
 	selector: 'app-news-form',
 	templateUrl: './news-form.html',
 	styleUrl: './news-form.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		CdkTextareaAutosize,
 		FormsModule,

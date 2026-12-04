@@ -1,10 +1,5 @@
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import {
-	Component,
-	computed,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -27,7 +22,6 @@ import { ImageField } from '../../image-field/image-field';
 	selector: 'app-downloads-form',
 	templateUrl: './downloads-form.html',
 	styles: ':host { display: grid; gap: 16px; }',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		CollectionSelect,
 		CdkTextareaAutosize,

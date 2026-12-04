@@ -6,8 +6,7 @@ import {
 	computed,
 	inject,
 	input,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
@@ -31,7 +30,6 @@ import { EditorListStore } from '../editor-list/editor-list-store';
 	templateUrl: './editor-list-page.html',
 	styleUrl: './editor-list-page.scss',
 	imports: [EditorList, MatButton, MatIcon, RouterLink, RouterOutlet],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	providers: [
 		EditorListStore,
 		EditorListActions,

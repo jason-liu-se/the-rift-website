@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NewsPost } from 'src/app/core/api/api-responses';
 import { EditButton } from 'src/app/shared/ui/edit-button/edit-button';
 import { toPlainText } from 'src/app/shared/utils/markdown';
@@ -9,7 +9,6 @@ import { OptimizedImage } from 'src/app/shared/ui/optimized-image/optimized-imag
 	selector: 'app-news-display',
 	templateUrl: './news-display.html',
 	styleUrls: ['./news-display.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [EditButton, Markdown, OptimizedImage]
 })
 export class NewsDisplay {

@@ -1,10 +1,5 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import {
-	Component,
-	computed,
-	inject,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
@@ -36,7 +31,6 @@ import { ListTable } from './list-views/list-table/list-table';
 		MatPaginator,
 		MatProgressBar
 	],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { '(document:keydown)': 'handleSelectionKeys($event)' }
 })
 export class EditorList {

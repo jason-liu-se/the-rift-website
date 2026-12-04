@@ -5,8 +5,7 @@ import {
 	input,
 	model,
 	signal,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import {
 	MatAutocomplete,
@@ -32,7 +31,6 @@ import { normalizeTag } from 'src/app/features/gallery/gallery-tags';
 	selector: 'app-tag-input',
 	templateUrl: './tag-input.html',
 	styleUrl: './tag-input.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		MatAutocomplete,
 		MatAutocompleteTrigger,

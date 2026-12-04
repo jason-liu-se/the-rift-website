@@ -3,8 +3,7 @@ import {
 	DestroyRef,
 	TemplateRef,
 	inject,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { EditorWriter } from '../editor-writer';
@@ -16,7 +15,6 @@ import { GalleryBulkCreate } from '../gallery/gallery-bulk-create/gallery-bulk-c
 @Component({
 	selector: 'app-bulk-create-modal',
 	templateUrl: './bulk-create-modal.html',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [GalleryBulkCreate]
 })
 export class BulkCreateModal {

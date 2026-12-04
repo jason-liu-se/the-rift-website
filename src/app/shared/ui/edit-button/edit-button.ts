@@ -1,10 +1,4 @@
-import {
-	Component,
-	computed,
-	inject,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { ADMIN_PATH } from 'src/app/core/config/site-paths';
 import { EditorContentType } from 'src/app/core/api/api-requests';
@@ -19,7 +13,6 @@ import { AuthSession } from 'src/app/core/auth/auth-session';
 	selector: 'app-edit-button',
 	templateUrl: './edit-button.html',
 	styleUrl: './edit-button.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatIcon]
 })
 export class EditButton {

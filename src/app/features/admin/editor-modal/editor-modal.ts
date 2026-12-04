@@ -7,8 +7,7 @@ import {
 	inject,
 	input,
 	signal,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -48,7 +47,6 @@ import { itemName } from '../editor-list/item-name';
 	selector: 'app-editor-modal',
 	templateUrl: './editor-modal.html',
 	imports: [DraftEditor, NgComponentOutlet],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	providers: [providePublishSettings(), EditorSessionOpener]
 })
 export class EditorModal {
