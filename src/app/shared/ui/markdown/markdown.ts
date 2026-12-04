@@ -1,10 +1,4 @@
-import {
-	Component,
-	ViewEncapsulation,
-	computed,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, ViewEncapsulation, computed, input } from '@angular/core';
 import {
 	renderInlineMarkdown,
 	renderMarkdown
@@ -22,7 +16,6 @@ import {
 	// The rendered HTML isn't in the template, so scoped styles can't reach
 	// it; the stylesheet scopes itself to `.markdown`.
 	encapsulation: ViewEncapsulation.None,
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { class: 'markdown', '[innerHTML]': 'html()' }
 })
 export class Markdown {

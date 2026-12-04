@@ -4,8 +4,7 @@ import {
 	computed,
 	input,
 	linkedSignal,
-	output,
-	ChangeDetectionStrategy
+	output
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
@@ -40,7 +39,6 @@ import { findSlugProblem, toSlug } from './collection-slug';
 	selector: 'app-collection-form',
 	templateUrl: './collection-form.html',
 	styleUrl: './collection-form.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		DimensionsEditor,
 		DraftConflict,

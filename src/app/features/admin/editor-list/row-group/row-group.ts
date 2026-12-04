@@ -1,12 +1,5 @@
 import { CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
-import {
-	Component,
-	computed,
-	inject,
-	input,
-	signal,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatIcon } from '@angular/material/icon';
@@ -29,7 +22,6 @@ import { ListRow } from '../list-rows';
 	styleUrl: './row-group.scss',
 	imports: [CdkDrag, EditorRow, MatCheckbox, MatIcon],
 	hostDirectives: [CdkDropList],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { role: 'rowgroup', '[class.cards]': "layout() === 'card'" }
 })
 export class RowGroup {

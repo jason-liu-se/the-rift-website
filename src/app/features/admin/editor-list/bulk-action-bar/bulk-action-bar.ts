@@ -1,11 +1,5 @@
 import { NgComponentOutlet } from '@angular/common';
-import {
-	Component,
-	computed,
-	inject,
-	output,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -23,7 +17,6 @@ import { EditorListStore } from '../editor-list-store';
 	selector: 'app-bulk-action-bar',
 	templateUrl: './bulk-action-bar.html',
 	styleUrl: './bulk-action-bar.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [MatButton, MatIcon, MatIconButton, MatTooltip, NgComponentOutlet]
 })
 export class BulkActionBar {

@@ -1,9 +1,4 @@
-import {
-	Component,
-	inject,
-	output,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AccountMenu } from 'src/app/shared/ui/account-menu/account-menu';
 import { UserAvatar } from 'src/app/shared/ui/user-avatar/user-avatar';
@@ -19,7 +14,6 @@ import { UserLogout } from 'src/app/core/auth/user-logout';
 	selector: 'app-user-menu',
 	templateUrl: './user-menu.html',
 	styleUrls: ['./user-menu.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [AccountMenu, RouterLink, UserAvatar]
 })
 export class UserMenu {

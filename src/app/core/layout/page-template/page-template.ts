@@ -10,8 +10,7 @@ import {
 	Type,
 	afterNextRender,
 	inject,
-	viewChild,
-	ChangeDetectionStrategy
+	viewChild
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PageOutlet } from 'src/app/core/layout/page-template/page-outlet';
@@ -28,7 +27,6 @@ import {
 	selector: 'app-page-template',
 	templateUrl: './page-template.html',
 	styleUrls: ['./page-template.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [StatusBanner, Navbar, PageOutlet, Contact, Footer]
 })
 export class PageTemplate implements OnInit {

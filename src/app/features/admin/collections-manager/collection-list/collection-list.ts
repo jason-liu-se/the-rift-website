@@ -1,9 +1,4 @@
-import {
-	Component,
-	input,
-	output,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { CollectionCardContent } from '../collection-cards';
@@ -15,7 +10,6 @@ import { CollectionCard } from './collection-card/collection-card';
 	templateUrl: './collection-list.html',
 	styleUrl: './collection-list.scss',
 	imports: [CollectionCard, MatButton, MatIcon],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { role: 'region', 'aria-labelledby': 'collection-list-heading' }
 })
 export class CollectionList {

@@ -1,10 +1,4 @@
-import {
-	Component,
-	input,
-	output,
-	signal,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
@@ -19,7 +13,6 @@ import { parsePastedLinks } from '../bulk-image-rows';
 	selector: 'app-bulk-image-intake',
 	templateUrl: './bulk-image-intake.html',
 	styleUrl: './bulk-image-intake.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		FileDrop,
 		FormsModule,

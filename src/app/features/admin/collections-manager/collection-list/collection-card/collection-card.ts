@@ -1,10 +1,5 @@
 import { StatusBadge } from '../../../status-badge/status-badge';
-import {
-	Component,
-	input,
-	output,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -22,7 +17,6 @@ import { CollectionCardContent } from '../../collection-cards';
 	templateUrl: './collection-card.html',
 	styleUrl: './collection-card.scss',
 	imports: [StatusBadge, MatIcon, MatIconButton, MatTooltip],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: {
 		'[class.hidden-collection]': '!card().isVisible',
 		'[class.editing]': 'card().isOpen'

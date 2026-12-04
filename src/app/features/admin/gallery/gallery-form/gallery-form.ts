@@ -1,11 +1,5 @@
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import {
-	Component,
-	computed,
-	inject,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
@@ -29,7 +23,6 @@ import { TagInput } from '../../tag-input/tag-input';
 	selector: 'app-gallery-form',
 	templateUrl: './gallery-form.html',
 	styles: ':host { display: grid; gap: 16px; }',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		CollectionSelect,
 		CdkTextareaAutosize,

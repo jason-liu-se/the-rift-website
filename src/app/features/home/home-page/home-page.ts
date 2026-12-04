@@ -1,10 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import {
-	Component,
-	PLATFORM_ID,
-	inject,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, PLATFORM_ID, inject } from '@angular/core';
 import { WelcomeCard } from './welcome-card/welcome-card';
 import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
@@ -18,7 +13,6 @@ import { ABOUT_PATH, JOIN_PATH } from 'src/app/core/config/site-paths';
 	templateUrl: './home-page.html',
 	styleUrls: ['./home-page.scss'],
 	imports: [WelcomeCard, MatButton, RouterLink, SectionCard],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: { '(window:resize)': 'updateWelcomeBackground()' }
 })
 export class HomePage {

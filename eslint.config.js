@@ -86,10 +86,7 @@ module.exports = defineConfig([
 					prefix: "app",
 					style: "kebab-case"
 				}
-			],
-			// Components still use `ChangeDetectionStrategy.Eager`, added by the
-			// v22 migration to keep their pre-v22 behaviour, until they move to OnPush.
-			"@angular-eslint/prefer-on-push-component-change-detection": "off"
+			]
 		}
 	},
 	...importBoundaries,

@@ -1,9 +1,4 @@
-import {
-	Component,
-	computed,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { DownloadCard } from 'src/app/features/downloads/download-card/download-card';
 import { DraftSession } from '../../drafts/draft-session';
 
@@ -12,7 +7,6 @@ import { DraftSession } from '../../drafts/draft-session';
 	selector: 'app-downloads-preview',
 	templateUrl: './downloads-preview.html',
 	styleUrl: './downloads-preview.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [DownloadCard]
 })
 export class DownloadsPreview {

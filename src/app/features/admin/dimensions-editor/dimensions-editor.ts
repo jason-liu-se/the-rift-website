@@ -14,8 +14,7 @@ import {
 	afterNextRender,
 	inject,
 	input,
-	output,
-	ChangeDetectionStrategy
+	output
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton, MatIconButton } from '@angular/material/button';
@@ -51,7 +50,6 @@ export type EditableDimension = Dimension &
 	selector: 'app-dimensions-editor',
 	templateUrl: './dimensions-editor.html',
 	styleUrl: './dimensions-editor.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		CdkDrag,
 		CdkDragHandle,

@@ -1,9 +1,4 @@
-import {
-	Component,
-	computed,
-	input,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { FeedbackVariant, feedbackRole } from './feedback-variant';
 
 /**
@@ -19,7 +14,6 @@ import { FeedbackVariant, feedbackRole } from './feedback-variant';
 	selector: 'app-feedback-card',
 	templateUrl: './feedback-card.html',
 	styleUrl: './feedback-card.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	host: {
 		tabindex: '-1',
 		'[class]': 'variant()',

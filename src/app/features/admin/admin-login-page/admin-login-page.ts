@@ -1,10 +1,4 @@
-import {
-	Component,
-	InjectionToken,
-	inject,
-	signal,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, InjectionToken, inject, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { ActivatedRoute } from '@angular/router';
 import { LoginErrorCode } from 'src/app/core/api/api-responses';
@@ -38,7 +32,6 @@ export const NAVIGATE_TO = new InjectionToken<(url: string) => void>(
 	selector: 'app-admin-login-page',
 	templateUrl: './admin-login-page.html',
 	styleUrls: ['./admin-login-page.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [FeedbackCard, MatButton]
 })
 export class AdminLoginPage {

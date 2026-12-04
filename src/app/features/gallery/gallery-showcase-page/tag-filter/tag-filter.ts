@@ -1,9 +1,4 @@
-import {
-	Component,
-	input,
-	model,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, input, model } from '@angular/core';
 
 /**
  * Toggle buttons for a gallery's tags. The selected tags narrow the photos to
@@ -12,7 +7,6 @@ import {
 @Component({
 	selector: 'app-tag-filter',
 	templateUrl: './tag-filter.html',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: './tag-filter.scss'
 })
 export class TagFilter {

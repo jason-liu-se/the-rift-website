@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { publishScrollbarGap } from './core/layout/publish-scrollbar-gap';
 import { SessionEndWatcher } from './core/layout/session-ended/session-end-watcher';
@@ -7,7 +7,6 @@ import { SessionEndWatcher } from './core/layout/session-ended/session-end-watch
 	selector: 'app-root',
 	templateUrl: './app.html',
 	styleUrls: ['./app.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [RouterOutlet]
 })
 export class App {

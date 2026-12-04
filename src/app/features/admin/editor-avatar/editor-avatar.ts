@@ -1,4 +1,4 @@
-import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { EditorRef } from 'src/app/core/api/api-responses';
 import { untilLoadFails } from 'src/app/shared/utils/image-load-failure';
 
@@ -10,7 +10,6 @@ import { untilLoadFails } from 'src/app/shared/utils/image-load-failure';
 @Component({
 	selector: 'app-editor-avatar',
 	templateUrl: './editor-avatar.html',
-	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: './editor-avatar.scss'
 })
 export class EditorAvatar {

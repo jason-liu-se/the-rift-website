@@ -1,9 +1,4 @@
-import {
-	Component,
-	inject,
-	signal,
-	ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MapSeason } from 'src/app/core/api/api-responses';
 import { CardSelection } from 'src/app/shared/ui/card-selection-section/card-selection';
 import { MapsApi } from 'src/app/features/map/maps-api';
@@ -49,7 +44,6 @@ function toSeasonCards({
 	selector: 'app-page-map',
 	templateUrl: './map-page.html',
 	styleUrls: ['./map-page.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		BackgroundImageCard,
 		CardSelectionSection,
