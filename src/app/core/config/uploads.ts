@@ -14,3 +14,11 @@ export const UPLOAD_IMAGE_TYPES: readonly string[] = [
 	'image/webp',
 	'image/gif'
 ];
+
+/**
+ * Quality (0 to 1) of the WebP that PNG and JPEG uploads are converted to in
+ * the browser (convertToWebp), to shrink them for pages and Cloudflare's
+ * resizing. 1 is lossless: the uploaded file is also the original users
+ * download, so it keeps full quality.
+ */
+export const UPLOAD_WEBP_QUALITY = 1;

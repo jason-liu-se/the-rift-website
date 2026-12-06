@@ -30,11 +30,6 @@ $max-image-height: 150px;
 	z-index: 2;
 }
 
-// Under the ::after shade.
-.card > .background {
-	z-index: 0;
-}
-
 .card::after {
 	position: absolute;
 	top: 0;

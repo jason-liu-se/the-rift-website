@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
 import { ImageUploadEvent, ImageUploader } from './image-uploader';
 
 describe('ImageUploader', () => {
-	it('posts the files and album as multipart, with progress, then the results', () => {
+	it('posts the files and album as multipart, with progress, then the results', async () => {
 		TestBed.configureTestingModule({
 			providers: [provideHttpClient(), provideHttpClientTesting()]
 		});
@@ -18,8 +18,11 @@ describe('ImageUploader', () => {
 		TestBed.inject(ImageUploader)
 			.uploadImages([file], { album: 'gallery', collection: 'season5' })
 			.subscribe((event) => events.push(event));
-		const request = TestBed.inject(HttpTestingController).expectOne(
-			`${environment.API_URL}/editor/images`
+		// After converting the files (jsdom can't, so they're sent as they are).
+		const request = await vi.waitFor(() =>
+			TestBed.inject(HttpTestingController).expectOne(
+				`${environment.API_URL}/editor/images`
+			)
 		);
 		const body = request.request.body as FormData;
 		expect(request.request.method).toBe('POST');

@@ -4,7 +4,11 @@
 		<li class="news-post">
 			@if (post.imageUrl) {
 			<div class="banner">
-				<app-optimized-image [src]="post.imageUrl" />
+				<!-- sizes: the list's max-width (news-display.scss) -->
+				<app-optimized-image
+					[src]="post.imageUrl"
+					sizes="min(100vw, 55rem)"
+				/>
 			</div>
 			}
 			<div class="news-post-content">
