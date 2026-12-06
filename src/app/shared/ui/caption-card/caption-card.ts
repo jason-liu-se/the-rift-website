@@ -24,9 +24,9 @@ export class CaptionCard implements OnInit {
 	 * density is ignored: soft on dense screens by design.
 	 */
 	protected readonly imageWidths: FixedImageWidths = {
-		desktop: IMAGE_WIDTHS.mobile,
-		tablet: IMAGE_WIDTHS.mobile,
-		mobile: IMAGE_WIDTHS.mobile
+		desktop: IMAGE_WIDTHS.tablet,
+		tablet: IMAGE_WIDTHS.tablet,
+		mobile: IMAGE_WIDTHS.tablet
 	};
 
 	ngOnInit(): void {
