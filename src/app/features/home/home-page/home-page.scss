@@ -24,13 +24,9 @@
 	font-size: $font-size-medium-plus;
 }
 
-.background-image {
-	width: 100vw;
-	height: 100vh;
-	background-image: url("../../../../assets/general-background-images/spawn-walkway-1.webp");
-	background-repeat: repeat-y;
-	background-size: cover;
-	background-position: center center;
+// Fixed behind the page. The same image as the welcome card's background, at
+// the same widths, so the browser loads it once.
+.page-background {
 	position: fixed;
 	z-index: -1;
 }

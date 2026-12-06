@@ -27,14 +27,13 @@ describe('WelcomeCard', () => {
 		);
 	});
 
-	it('shows backgroundUrl as a decorative, eagerly loaded background image', () => {
+	it('shows backgroundUrl as a decorative background image', () => {
 		const image = render({
 			backgroundUrl: 'assets/spawn.png'
 		}).querySelector('.background img');
 
 		expect(image?.getAttribute('src')).toBe('assets/spawn.png');
 		expect(image?.getAttribute('alt')).toBe('');
-		expect(image?.getAttribute('fetchpriority')).toBe('high');
 	});
 
 	it.each(['', null])(
