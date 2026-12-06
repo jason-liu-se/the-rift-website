@@ -1,4 +1,4 @@
-import { NgOptimizedImage } from '@angular/common';
+import { IMAGE_LOADER, NgOptimizedImage } from '@angular/common';
 import {
 	Component,
 	ElementRef,
@@ -9,14 +9,32 @@ import {
 	inject,
 	input,
 	untracked,
-	viewChild
+	viewChild,
+	viewChildren
 } from '@angular/core';
-import { IMAGE_WIDTHS } from 'src/app/core/config/images';
+import {
+	DESKTOP_BREAKPOINT_REM,
+	TABLET_BREAKPOINT_REM
+} from 'src/app/core/config/breakpoints';
+import { IMAGE_WIDTHS, ImageWidth } from 'src/app/core/config/images';
 
 /** `480w, 960w, 1920w`: the only widths an image is offered at. */
 const SRCSET = Object.values(IMAGE_WIDTHS)
 	.map((width) => `${width}w`)
 	.join(', ');
+
+/** The width an image loads at on each size of screen. */
+export interface FixedImageWidths {
+	desktop: ImageWidth;
+	tablet: ImageWidth;
+	mobile: ImageWidth;
+}
+
+/** The screens `<picture>` sources cover, widest first; mobile is the `<img>`. */
+const SOURCE_SCREENS = [
+	{ screen: 'desktop', media: `(min-width: ${DESKTOP_BREAKPOINT_REM}rem)` },
+	{ screen: 'tablet', media: `(min-width: ${TABLET_BREAKPOINT_REM}rem)` }
+] as const satisfies { screen: keyof FixedImageWidths; media: string }[];
 
 /**
  * Sources whose resized versions failed on this page load. Later images with
@@ -46,6 +64,9 @@ const FAILED_SOURCES = new InjectionToken('FAILED_SOURCES', {
 	styleUrl: './optimized-image.scss'
 })
 export class OptimizedImage {
+	private readonly imageLoader = inject(IMAGE_LOADER);
+	private readonly failedSources = inject(FAILED_SOURCES);
+
 	public readonly src = input.required<string>();
 	public readonly alt = input('');
 	/** Load first and eagerly: for the page's largest image above the fold (LCP). */
@@ -54,9 +75,28 @@ export class OptimizedImage {
 	public readonly original = input(false, { transform: booleanAttribute });
 	/** How wide the image shows, as in `<img sizes>`, so a small one loads small. */
 	public readonly sizes = input('100vw');
+	/**
+	 * Load only these widths, picked by screen width however dense the screen:
+	 * for thumbnails. Set once; `NgOptimizedImage` doesn't allow the srcset to
+	 * change after init.
+	 */
+	public readonly fixedWidths = input<FixedImageWidths>();
 
-	protected readonly srcset = SRCSET;
-	private readonly failedSources = inject(FAILED_SOURCES);
+	protected readonly srcset = computed(() => {
+		const widths = this.fixedWidths();
+		return widths ? `${widths.mobile}w` : SRCSET;
+	});
+	/** `<picture>` sources: each a single URL, so used at any density. */
+	protected readonly sources = computed(() => {
+		const widths = this.fixedWidths();
+		if (!widths || this.serveOriginal()) {
+			return [];
+		}
+		return SOURCE_SCREENS.map(({ screen, media }) => ({
+			media,
+			url: this.imageLoader({ src: this.src(), width: widths[screen] })
+		}));
+	});
 	/**
 	 * Read once: `NgOptimizedImage` doesn't allow `loaderParams` to change after
 	 * init, so neither a later failure nor a new `src` may flip it.
@@ -67,6 +107,8 @@ export class OptimizedImage {
 
 	private readonly image =
 		viewChild.required<ElementRef<HTMLImageElement>>('image');
+	private readonly sourceElements =
+		viewChildren<ElementRef<HTMLSourceElement>>('source');
 
 	constructor() {
 		// A server-rendered image can fail before hydration adds the listener.
@@ -78,10 +120,13 @@ export class OptimizedImage {
 		});
 	}
 
-	/** Without `srcset`, the browser loads `src`: the original file. */
+	/** Without any `srcset`, the browser loads `src`: the original file. */
 	protected useOriginal(): void {
 		if (!this.original()) {
 			this.failedSources.add(this.src());
+		}
+		for (const source of this.sourceElements()) {
+			source.nativeElement.removeAttribute('srcset');
 		}
 		this.image().nativeElement.removeAttribute('srcset');
 	}

@@ -1,9 +1,5 @@
 <div class="caption-card">
-	<app-optimized-image
-		[src]="src"
-		sizes="(min-width: 60rem) 50vw, 100vw"
-		[alt]="alt"
-	/>
+	<app-optimized-image [src]="src" [fixedWidths]="imageWidths" [alt]="alt" />
 	<div class="overlay-elements {{ visibilityType }}">
 		<p class="caption-text">{{ caption }}</p>
 		<div class="gradient"></div>

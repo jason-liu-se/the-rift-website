@@ -5,6 +5,7 @@ import { cloudflareImageLoader } from 'src/app/shared/utils/image-loaders';
 import { OptimizedImage } from './optimized-image';
 
 const SRC = '/assets/a.webp';
+const FIXED_WIDTHS = { desktop: 1920, tablet: 960, mobile: 480 };
 const resized = (width: number) =>
 	`/cdn-cgi/image/format=webp,width=${width},onerror=redirect/assets/a.webp`;
 
@@ -36,14 +37,30 @@ describe('OptimizedImage', () => {
 		expect(image.getAttribute('src')).toBe(SRC);
 	});
 
-	it('shows the original file when a resized version fails', () => {
-		const image = render();
+	it('offers only the fixed widths, by screen width, when set', () => {
+		const image = render({ fixedWidths: FIXED_WIDTHS });
+		const sources = [
+			...(image.parentElement?.querySelectorAll('source') ?? [])
+		];
 
-		image.dispatchEvent(new Event('error'));
-
-		expect(image.hasAttribute('srcset')).toBe(false);
-		expect(image.getAttribute('src')).toBe(SRC);
+		expect(sources.map((source) => [source.media, source.srcset])).toEqual([
+			['(min-width: 60rem)', resized(1920)],
+			['(min-width: 40rem)', resized(960)]
+		]);
+		expect(image.getAttribute('srcset')).toBe(`${resized(480)} 480w`);
 	});
+
+	it.each([{}, { fixedWidths: FIXED_WIDTHS }])(
+		'shows the original file when a resized version fails (%o)',
+		(inputs) => {
+			const image = render(inputs);
+
+			image.dispatchEvent(new Event('error'));
+
+			expect(image.parentElement?.querySelector('[srcset]')).toBeNull();
+			expect(image.getAttribute('src')).toBe(SRC);
+		}
+	);
 
 	it('starts later images of a failed source on the original file', () => {
 		const failed = '/assets/failed.webp';
@@ -68,8 +85,9 @@ describe('OptimizedImage', () => {
 	});
 
 	it('serves only the original file when original is set', () => {
-		const image = render({ original: true });
+		const image = render({ original: true, fixedWidths: FIXED_WIDTHS });
 
+		expect(image.parentElement?.querySelector('source')).toBeNull();
 		expect(image.getAttribute('srcset')).not.toContain('/cdn-cgi/');
 		expect(image.getAttribute('src')).toBe(SRC);
 	});
