@@ -9,6 +9,8 @@ export const IMAGE_WIDTHS = {
 	desktop: 1920
 } as const;
 
+export type ImageWidth = (typeof IMAGE_WIDTHS)[keyof typeof IMAGE_WIDTHS];
+
 /**
  * Every image URL editors save must start with one of these: a copy of the
  * API's allowlist (its src/config/images.ts), which is the one enforced. This

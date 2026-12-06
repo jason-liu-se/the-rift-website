@@ -11,7 +11,7 @@ import {
 	untracked,
 	viewChild
 } from '@angular/core';
-import { IMAGE_WIDTHS } from 'src/app/core/config/images';
+import { IMAGE_WIDTHS, ImageWidth } from 'src/app/core/config/images';
 
 /** `480w, 960w, 1920w`: the only widths an image is offered at. */
 const SRCSET = Object.values(IMAGE_WIDTHS)
@@ -54,8 +54,16 @@ export class OptimizedImage {
 	public readonly original = input(false, { transform: booleanAttribute });
 	/** How wide the image shows, as in `<img sizes>`, so a small one loads small. */
 	public readonly sizes = input('100vw');
+	/**
+	 * Load only this width, on every screen however dense: for thumbnails. Set
+	 * once; `NgOptimizedImage` doesn't allow the srcset to change after init.
+	 */
+	public readonly fixedWidth = input<ImageWidth>();
 
-	protected readonly srcset = SRCSET;
+	protected readonly srcset = computed(() => {
+		const width = this.fixedWidth();
+		return width ? `${width}w` : SRCSET;
+	});
 	private readonly failedSources = inject(FAILED_SOURCES);
 	/**
 	 * Read once: `NgOptimizedImage` doesn't allow `loaderParams` to change after

@@ -1,4 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
+import { IMAGE_WIDTHS } from 'src/app/core/config/images';
 import { OptimizedImage } from 'src/app/shared/ui/optimized-image/optimized-image';
 
 @Component({
@@ -14,6 +15,13 @@ export class CaptionCard implements OnInit {
 	@Input() public captionVisibility!: string; // visible, hidden, hover. Default = visible
 
 	public visibilityType!: string;
+
+	/**
+	 * Thumbnails needn't be sharp (the slideshow shows the original), so every
+	 * screen loads this one width: it covers a desktop tile at 1x, and is soft
+	 * on denser screens by design.
+	 */
+	protected readonly imageWidth = IMAGE_WIDTHS.tablet;
 
 	ngOnInit(): void {
 		switch (this.captionVisibility) {

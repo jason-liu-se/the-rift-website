@@ -36,6 +36,12 @@ describe('OptimizedImage', () => {
 		expect(image.getAttribute('src')).toBe(SRC);
 	});
 
+	it('offers only the fixed width when one is set', () => {
+		const image = render({ fixedWidth: 960 });
+
+		expect(image.getAttribute('srcset')).toBe(`${resized(960)} 960w`);
+	});
+
 	it('shows the original file when a resized version fails', () => {
 		const image = render();
 
