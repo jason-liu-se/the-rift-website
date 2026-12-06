@@ -9,9 +9,13 @@ import {
 	inject,
 	input,
 	untracked,
-	viewChild
+	viewChild,
+	viewChildren
 } from '@angular/core';
-import { DESKTOP_BREAKPOINT_REM } from 'src/app/core/config/breakpoints';
+import {
+	DESKTOP_BREAKPOINT_REM,
+	TABLET_BREAKPOINT_REM
+} from 'src/app/core/config/breakpoints';
 import { IMAGE_WIDTHS, ImageWidth } from 'src/app/core/config/images';
 
 /** `480w, 960w, 1920w`: the only widths an image is offered at. */
@@ -19,13 +23,18 @@ const SRCSET = Object.values(IMAGE_WIDTHS)
 	.map((width) => `${width}w`)
 	.join(', ');
 
-const DESKTOP_MEDIA = `(min-width: ${DESKTOP_BREAKPOINT_REM}rem)`;
-
-/** One width for desktop screens and one for narrower ones. */
+/** The width an image loads at on each size of screen. */
 export interface FixedImageWidths {
 	desktop: ImageWidth;
-	belowDesktop: ImageWidth;
+	tablet: ImageWidth;
+	mobile: ImageWidth;
 }
+
+/** The screens `<picture>` sources cover, widest first; mobile is the `<img>`. */
+const SOURCE_SCREENS = [
+	{ screen: 'desktop', media: `(min-width: ${DESKTOP_BREAKPOINT_REM}rem)` },
+	{ screen: 'tablet', media: `(min-width: ${TABLET_BREAKPOINT_REM}rem)` }
+] as const satisfies { screen: keyof FixedImageWidths; media: string }[];
 
 /**
  * Sources whose resized versions failed on this page load. Later images with
@@ -73,18 +82,20 @@ export class OptimizedImage {
 	 */
 	public readonly fixedWidths = input<FixedImageWidths>();
 
-	protected readonly desktopMedia = DESKTOP_MEDIA;
 	protected readonly srcset = computed(() => {
 		const widths = this.fixedWidths();
-		return widths ? `${widths.belowDesktop}w` : SRCSET;
+		return widths ? `${widths.mobile}w` : SRCSET;
 	});
-	/** For a `<picture>` source: a single URL, used at any density. */
-	protected readonly desktopUrl = computed(() => {
+	/** `<picture>` sources: each a single URL, so used at any density. */
+	protected readonly sources = computed(() => {
 		const widths = this.fixedWidths();
 		if (!widths || this.serveOriginal()) {
-			return undefined;
+			return [];
 		}
-		return this.imageLoader({ src: this.src(), width: widths.desktop });
+		return SOURCE_SCREENS.map(({ screen, media }) => ({
+			media,
+			url: this.imageLoader({ src: this.src(), width: widths[screen] })
+		}));
 	});
 	/**
 	 * Read once: `NgOptimizedImage` doesn't allow `loaderParams` to change after
@@ -96,8 +107,8 @@ export class OptimizedImage {
 
 	private readonly image =
 		viewChild.required<ElementRef<HTMLImageElement>>('image');
-	private readonly desktopSource =
-		viewChild<ElementRef<HTMLSourceElement>>('desktopSource');
+	private readonly sourceElements =
+		viewChildren<ElementRef<HTMLSourceElement>>('source');
 
 	constructor() {
 		// A server-rendered image can fail before hydration adds the listener.
@@ -114,7 +125,9 @@ export class OptimizedImage {
 		if (!this.original()) {
 			this.failedSources.add(this.src());
 		}
-		this.desktopSource()?.nativeElement.removeAttribute('srcset');
+		for (const source of this.sourceElements()) {
+			source.nativeElement.removeAttribute('srcset');
+		}
 		this.image().nativeElement.removeAttribute('srcset');
 	}
 }

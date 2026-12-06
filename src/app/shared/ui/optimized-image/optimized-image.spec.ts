@@ -5,7 +5,7 @@ import { cloudflareImageLoader } from 'src/app/shared/utils/image-loaders';
 import { OptimizedImage } from './optimized-image';
 
 const SRC = '/assets/a.webp';
-const FIXED_WIDTHS = { desktop: 960, belowDesktop: 480 };
+const FIXED_WIDTHS = { desktop: 1920, tablet: 960, mobile: 480 };
 const resized = (width: number) =>
 	`/cdn-cgi/image/format=webp,width=${width},onerror=redirect/assets/a.webp`;
 
@@ -39,10 +39,14 @@ describe('OptimizedImage', () => {
 
 	it('offers only the fixed widths, by screen width, when set', () => {
 		const image = render({ fixedWidths: FIXED_WIDTHS });
-		const desktopSource = image.parentElement?.querySelector('source');
+		const sources = [
+			...(image.parentElement?.querySelectorAll('source') ?? [])
+		];
 
-		expect(desktopSource?.getAttribute('media')).toBe('(min-width: 60rem)');
-		expect(desktopSource?.getAttribute('srcset')).toBe(resized(960));
+		expect(sources.map((source) => [source.media, source.srcset])).toEqual([
+			['(min-width: 60rem)', resized(1920)],
+			['(min-width: 40rem)', resized(960)]
+		]);
 		expect(image.getAttribute('srcset')).toBe(`${resized(480)} 480w`);
 	});
 

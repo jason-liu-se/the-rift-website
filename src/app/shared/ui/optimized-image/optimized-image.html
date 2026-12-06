@@ -1,6 +1,6 @@
 <picture>
-	@if (desktopUrl(); as desktopUrl) {
-	<source #desktopSource [media]="desktopMedia" [srcset]="desktopUrl" />
+	@for (source of sources(); track source.media) {
+	<source #source [media]="source.media" [srcset]="source.url" />
 	}
 	<img
 		#image
