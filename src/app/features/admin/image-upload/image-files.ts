@@ -20,7 +20,7 @@ export function findImageFileProblem(file: File): string | undefined {
 }
 
 /**
- * `file` as lossy WebP. Returns `file` itself when it isn't a PNG or JPEG
+ * `file` as WebP, at UPLOAD_WEBP_QUALITY. Returns `file` itself when it isn't a PNG or JPEG
  * (GIFs keep their animation), when the browser can't decode it or encode WebP
  * (Safari makes a PNG), or when WebP isn't smaller.
  */
