@@ -24,7 +24,7 @@ export class CaptionCard implements OnInit {
 	 * density is ignored: soft on dense screens by design.
 	 */
 	protected readonly imageWidths: FixedImageWidths = {
-		desktop: IMAGE_WIDTHS.tablet,
+		desktop: IMAGE_WIDTHS.mobile,
 		tablet: IMAGE_WIDTHS.mobile,
 		mobile: IMAGE_WIDTHS.mobile
 	};
