@@ -30,20 +30,6 @@ $max-image-height: 150px;
 	z-index: 2;
 }
 
-// Under the ::after shade.
-.card > .background {
-	z-index: 0;
-}
-
-// On desktop, the page's fixed background shows through instead. Not
-// `display: none`, which NgOptimizedImage warns about; the home page's
-// background is the same image, so this adds no download.
-@media only screen and (min-width: 60rem) {
-	.card > .background {
-		visibility: hidden;
-	}
-}
-
 .card::after {
 	position: absolute;
 	top: 0;
