@@ -1,16 +1,11 @@
 import {
 	MAX_UPLOAD_BYTES,
 	UPLOAD_IMAGE_TYPES,
-	UPLOAD_MAX_WIDTH,
 	UPLOAD_WEBP_QUALITY
 } from '../../../core/config/uploads';
 
 /** Converted before uploading; GIFs aren't, to keep their animation. */
-const WEBP_CONVERTIBLE_TYPES: readonly string[] = [
-	'image/png',
-	'image/jpeg',
-	'image/webp'
-];
+const WEBP_CONVERTIBLE_TYPES: readonly string[] = ['image/png', 'image/jpeg'];
 
 /** Why the API would refuse `file`, or undefined if it's fine to upload. */
 export function findImageFileProblem(file: File): string | undefined {
@@ -25,10 +20,9 @@ export function findImageFileProblem(file: File): string | undefined {
 }
 
 /**
- * `file` as lossy WebP, at most UPLOAD_MAX_WIDTH wide. Returns `file` itself
- * when it's a GIF, a WebP narrow enough already (it may be animated, and is
- * already compressed), or when the browser can't encode WebP (Safari makes a
- * PNG) or decode the file, or WebP isn't smaller.
+ * `file` as lossy WebP. Returns `file` itself when it isn't a PNG or JPEG
+ * (GIFs keep their animation), when the browser can't decode it or encode WebP
+ * (Safari makes a PNG), or when WebP isn't smaller.
  */
 export async function convertToWebp(file: File): Promise<File> {
 	if (!WEBP_CONVERTIBLE_TYPES.includes(file.type)) {
@@ -36,19 +30,9 @@ export async function convertToWebp(file: File): Promise<File> {
 	}
 	try {
 		const bitmap = await createImageBitmap(file);
-		const scale = Math.min(1, UPLOAD_MAX_WIDTH / bitmap.width);
-		if (scale === 1 && file.type === 'image/webp') {
-			bitmap.close();
-			return file;
-		}
-		const canvas = new OffscreenCanvas(
-			Math.round(bitmap.width * scale),
-			Math.round(bitmap.height * scale)
-		);
+		const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
 		try {
-			const context = canvas.getContext('2d')!;
-			context.imageSmoothingQuality = 'high';
-			context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+			canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
 		} finally {
 			bitmap.close();
 		}
@@ -56,8 +40,7 @@ export async function convertToWebp(file: File): Promise<File> {
 			type: 'image/webp',
 			quality: UPLOAD_WEBP_QUALITY
 		});
-		const isSmallerOrResized = scale < 1 || webp.size < file.size;
-		if (webp.type !== 'image/webp' || !isSmallerOrResized) {
+		if (webp.type !== 'image/webp' || webp.size >= file.size) {
 			return file;
 		}
 		const name = file.name.replace(/\.[^.]*$/, '') + '.webp';

@@ -1,7 +1,4 @@
-import {
-	MAX_UPLOAD_BYTES,
-	UPLOAD_MAX_WIDTH
-} from '../../../core/config/uploads';
+import { MAX_UPLOAD_BYTES } from '../../../core/config/uploads';
 import { convertToWebp, findImageFileProblem } from './image-files';
 
 const file = (name: string, type: string, size = 10) =>
@@ -32,28 +29,20 @@ describe('findImageFileProblem', () => {
 });
 
 describe('convertToWebp', () => {
-	/** Stubs decoding as `width`×`height`, and encoding as `encoded`. */
-	function stubCanvas(width: number, height: number, encoded: Blob) {
-		const canvasSizes: number[][] = [];
+	/** Stubs decoding, and encoding as `encoded`. */
+	function stubCanvas(encoded: Blob) {
 		vi.stubGlobal('createImageBitmap', async () => ({
-			width,
-			height,
+			width: 800,
+			height: 600,
 			close: () => undefined
 		}));
 		vi.stubGlobal(
 			'OffscreenCanvas',
 			class {
-				public constructor(
-					public width: number,
-					public height: number
-				) {
-					canvasSizes.push([width, height]);
-				}
 				public getContext = () => ({ drawImage: () => undefined });
 				public convertToBlob = async () => encoded;
 			}
 		);
-		return canvasSizes;
 	}
 
 	const webp = (size: number) =>
@@ -61,18 +50,20 @@ describe('convertToWebp', () => {
 
 	afterEach(() => vi.unstubAllGlobals());
 
-	it('converts a wide image to WebP at UPLOAD_MAX_WIDTH', async () => {
-		const canvasSizes = stubCanvas(UPLOAD_MAX_WIDTH * 2, 1000, webp(50));
+	it.each(['image/png', 'image/jpeg'])(
+		'converts %s to WebP',
+		async (type) => {
+			stubCanvas(webp(50));
 
-		const converted = await convertToWebp(
-			file('spawn.png', 'image/png', 100)
-		);
+			const converted = await convertToWebp(
+				file('spawn.shot.png', type, 100)
+			);
 
-		expect(canvasSizes).toEqual([[UPLOAD_MAX_WIDTH, 500]]);
-		expect(converted.name).toBe('spawn.webp');
-		expect(converted.type).toBe('image/webp');
-		expect(converted.size).toBe(50);
-	});
+			expect(converted.name).toBe('spawn.shot.webp');
+			expect(converted.type).toBe('image/webp');
+			expect(converted.size).toBe(50);
+		}
+	);
 
 	it.each([
 		{
@@ -81,12 +72,12 @@ describe('convertToWebp', () => {
 			encoded: webp(50)
 		},
 		{
-			case: 'a WebP that needs no resizing',
+			case: 'a WebP',
 			original: file('a.webp', 'image/webp', 100),
 			encoded: webp(50)
 		},
 		{
-			case: 'WebP is larger than a narrow original',
+			case: "WebP isn't smaller",
 			original: file('a.jpg', 'image/jpeg', 100),
 			encoded: webp(200)
 		},
@@ -96,7 +87,7 @@ describe('convertToWebp', () => {
 			encoded: new Blob([new Uint8Array(50)], { type: 'image/png' })
 		}
 	])('keeps the original when $case', async ({ original, encoded }) => {
-		stubCanvas(800, 600, encoded);
+		stubCanvas(encoded);
 
 		expect(await convertToWebp(original)).toBe(original);
 	});

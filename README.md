@@ -136,9 +136,9 @@ Setup:
    through `OptimizedImage` (`src/app/shared/ui/optimized-image/`), as WebP at
    three widths (`src/app/core/config/images.ts`). On the Free plan, once the
    month's 5,000 unique transformations are used, new ones fail and the
-   component shows the original file instead. Admin uploads are converted to
-   WebP in the browser first (`convertToWebp`), as Cloudflare times out resizing
-   large PNGs.
+   component shows the original file instead. PNG and JPEG uploads are converted
+   to WebP in the browser first (`convertToWebp`), as Cloudflare times out
+   resizing large PNGs.
 6. Add a Cache Rule (Caching > Cache Rules) for URI paths starting with
    `/assets/`: eligible for cache, Edge TTL "Ignore cache-control header and use
    this TTL", 1 year. It keeps the files and their resized copies at the edge
