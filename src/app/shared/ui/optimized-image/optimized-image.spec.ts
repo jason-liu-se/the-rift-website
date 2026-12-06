@@ -5,6 +5,7 @@ import { cloudflareImageLoader } from 'src/app/shared/utils/image-loaders';
 import { OptimizedImage } from './optimized-image';
 
 const SRC = '/assets/a.webp';
+const FIXED_WIDTHS = { desktop: 960, belowDesktop: 480 };
 const resized = (width: number) =>
 	`/cdn-cgi/image/format=webp,width=${width},onerror=redirect/assets/a.webp`;
 
@@ -36,20 +37,26 @@ describe('OptimizedImage', () => {
 		expect(image.getAttribute('src')).toBe(SRC);
 	});
 
-	it('offers only the fixed width when one is set', () => {
-		const image = render({ fixedWidth: 960 });
+	it('offers only the fixed widths, by screen width, when set', () => {
+		const image = render({ fixedWidths: FIXED_WIDTHS });
+		const desktopSource = image.parentElement?.querySelector('source');
 
-		expect(image.getAttribute('srcset')).toBe(`${resized(960)} 960w`);
+		expect(desktopSource?.getAttribute('media')).toBe('(min-width: 60rem)');
+		expect(desktopSource?.getAttribute('srcset')).toBe(resized(960));
+		expect(image.getAttribute('srcset')).toBe(`${resized(480)} 480w`);
 	});
 
-	it('shows the original file when a resized version fails', () => {
-		const image = render();
+	it.each([{}, { fixedWidths: FIXED_WIDTHS }])(
+		'shows the original file when a resized version fails (%o)',
+		(inputs) => {
+			const image = render(inputs);
 
-		image.dispatchEvent(new Event('error'));
+			image.dispatchEvent(new Event('error'));
 
-		expect(image.hasAttribute('srcset')).toBe(false);
-		expect(image.getAttribute('src')).toBe(SRC);
-	});
+			expect(image.parentElement?.querySelector('[srcset]')).toBeNull();
+			expect(image.getAttribute('src')).toBe(SRC);
+		}
+	);
 
 	it('starts later images of a failed source on the original file', () => {
 		const failed = '/assets/failed.webp';
@@ -74,8 +81,9 @@ describe('OptimizedImage', () => {
 	});
 
 	it('serves only the original file when original is set', () => {
-		const image = render({ original: true });
+		const image = render({ original: true, fixedWidths: FIXED_WIDTHS });
 
+		expect(image.parentElement?.querySelector('source')).toBeNull();
 		expect(image.getAttribute('srcset')).not.toContain('/cdn-cgi/');
 		expect(image.getAttribute('src')).toBe(SRC);
 	});

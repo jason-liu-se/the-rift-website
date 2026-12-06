@@ -1,11 +1,16 @@
-<img
-	#image
-	[ngSrc]="src()"
-	[ngSrcset]="srcset()"
-	[sizes]="sizes()"
-	[loaderParams]="{ original: serveOriginal() }"
-	[priority]="priority()"
-	fill
-	[alt]="alt()"
-	(error)="useOriginal()"
-/>
+<picture>
+	@if (desktopUrl(); as desktopUrl) {
+	<source #desktopSource [media]="desktopMedia" [srcset]="desktopUrl" />
+	}
+	<img
+		#image
+		[ngSrc]="src()"
+		[ngSrcset]="srcset()"
+		[sizes]="sizes()"
+		[loaderParams]="{ original: serveOriginal() }"
+		[priority]="priority()"
+		fill
+		[alt]="alt()"
+		(error)="useOriginal()"
+	/>
+</picture>

@@ -1,6 +1,9 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { IMAGE_WIDTHS } from 'src/app/core/config/images';
-import { OptimizedImage } from 'src/app/shared/ui/optimized-image/optimized-image';
+import {
+	FixedImageWidths,
+	OptimizedImage
+} from 'src/app/shared/ui/optimized-image/optimized-image';
 
 @Component({
 	selector: 'app-caption-card',
@@ -17,11 +20,13 @@ export class CaptionCard implements OnInit {
 	public visibilityType!: string;
 
 	/**
-	 * Thumbnails needn't be sharp (the slideshow shows the original), so every
-	 * screen loads this one width: it covers a desktop tile at 1x, and is soft
-	 * on denser screens by design.
+	 * Thumbnails needn't be sharp (the slideshow shows the original), so screen
+	 * density is ignored: soft on dense screens by design.
 	 */
-	protected readonly imageWidth = IMAGE_WIDTHS.tablet;
+	protected readonly imageWidths: FixedImageWidths = {
+		desktop: IMAGE_WIDTHS.tablet,
+		belowDesktop: IMAGE_WIDTHS.mobile
+	};
 
 	ngOnInit(): void {
 		switch (this.captionVisibility) {

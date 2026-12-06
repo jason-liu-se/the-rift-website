@@ -1,4 +1,4 @@
-import { NgOptimizedImage } from '@angular/common';
+import { IMAGE_LOADER, NgOptimizedImage } from '@angular/common';
 import {
 	Component,
 	ElementRef,
@@ -11,12 +11,21 @@ import {
 	untracked,
 	viewChild
 } from '@angular/core';
+import { DESKTOP_BREAKPOINT_REM } from 'src/app/core/config/breakpoints';
 import { IMAGE_WIDTHS, ImageWidth } from 'src/app/core/config/images';
 
 /** `480w, 960w, 1920w`: the only widths an image is offered at. */
 const SRCSET = Object.values(IMAGE_WIDTHS)
 	.map((width) => `${width}w`)
 	.join(', ');
+
+const DESKTOP_MEDIA = `(min-width: ${DESKTOP_BREAKPOINT_REM}rem)`;
+
+/** One width for desktop screens and one for narrower ones. */
+export interface FixedImageWidths {
+	desktop: ImageWidth;
+	belowDesktop: ImageWidth;
+}
 
 /**
  * Sources whose resized versions failed on this page load. Later images with
@@ -46,6 +55,9 @@ const FAILED_SOURCES = new InjectionToken('FAILED_SOURCES', {
 	styleUrl: './optimized-image.scss'
 })
 export class OptimizedImage {
+	private readonly imageLoader = inject(IMAGE_LOADER);
+	private readonly failedSources = inject(FAILED_SOURCES);
+
 	public readonly src = input.required<string>();
 	public readonly alt = input('');
 	/** Load first and eagerly: for the page's largest image above the fold (LCP). */
@@ -55,16 +67,25 @@ export class OptimizedImage {
 	/** How wide the image shows, as in `<img sizes>`, so a small one loads small. */
 	public readonly sizes = input('100vw');
 	/**
-	 * Load only this width, on every screen however dense: for thumbnails. Set
-	 * once; `NgOptimizedImage` doesn't allow the srcset to change after init.
+	 * Load only these widths, picked by screen width however dense the screen:
+	 * for thumbnails. Set once; `NgOptimizedImage` doesn't allow the srcset to
+	 * change after init.
 	 */
-	public readonly fixedWidth = input<ImageWidth>();
+	public readonly fixedWidths = input<FixedImageWidths>();
 
+	protected readonly desktopMedia = DESKTOP_MEDIA;
 	protected readonly srcset = computed(() => {
-		const width = this.fixedWidth();
-		return width ? `${width}w` : SRCSET;
+		const widths = this.fixedWidths();
+		return widths ? `${widths.belowDesktop}w` : SRCSET;
 	});
-	private readonly failedSources = inject(FAILED_SOURCES);
+	/** For a `<picture>` source: a single URL, used at any density. */
+	protected readonly desktopUrl = computed(() => {
+		const widths = this.fixedWidths();
+		if (!widths || this.serveOriginal()) {
+			return undefined;
+		}
+		return this.imageLoader({ src: this.src(), width: widths.desktop });
+	});
 	/**
 	 * Read once: `NgOptimizedImage` doesn't allow `loaderParams` to change after
 	 * init, so neither a later failure nor a new `src` may flip it.
@@ -75,6 +96,8 @@ export class OptimizedImage {
 
 	private readonly image =
 		viewChild.required<ElementRef<HTMLImageElement>>('image');
+	private readonly desktopSource =
+		viewChild<ElementRef<HTMLSourceElement>>('desktopSource');
 
 	constructor() {
 		// A server-rendered image can fail before hydration adds the listener.
@@ -86,11 +109,12 @@ export class OptimizedImage {
 		});
 	}
 
-	/** Without `srcset`, the browser loads `src`: the original file. */
+	/** Without any `srcset`, the browser loads `src`: the original file. */
 	protected useOriginal(): void {
 		if (!this.original()) {
 			this.failedSources.add(this.src());
 		}
+		this.desktopSource()?.nativeElement.removeAttribute('srcset');
 		this.image().nativeElement.removeAttribute('srcset');
 	}
 }
