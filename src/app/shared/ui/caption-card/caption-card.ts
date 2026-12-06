@@ -25,8 +25,8 @@ export class CaptionCard implements OnInit {
 	 */
 	protected readonly imageWidths: FixedImageWidths = {
 		desktop: IMAGE_WIDTHS.tablet,
-		tablet: IMAGE_WIDTHS.mobile,
-		mobile: IMAGE_WIDTHS.mobile
+		tablet: IMAGE_WIDTHS.tablet,
+		mobile: IMAGE_WIDTHS.tablet
 	};
 
 	ngOnInit(): void {

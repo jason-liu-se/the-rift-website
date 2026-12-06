@@ -23,25 +23,27 @@ $edge-padding-horizontal: min(3em, 1vw);
 }
 
 .content-container {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	flex-direction: column;
+	position: relative;
+	align-self: stretch;
 	flex: 1;
 }
 
+// Fills the space between the arrows, so the image is centred on screen.
 .image-frame {
 	--image-fit: contain;
-	position: relative;
-	width: 100%;
-	height: 70vh;
+	position: absolute;
+	inset: 0;
 }
 
+// In the bottom padding, so it doesn't push the image off centre.
 .caption {
+	position: absolute;
+	top: 100%;
+	left: 10%;
+	right: 10%;
 	color: $colour-light-text;
 	margin: 0.5em 0;
 	text-align: center;
-	max-width: 80%;
 	white-space: pre-line;
 	word-break: break-word;
 }
