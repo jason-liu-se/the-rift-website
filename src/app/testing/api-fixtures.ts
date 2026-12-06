@@ -68,25 +68,26 @@ export const GALLERY_COLLECTIONS: GalleryCollectionFixture[] = [
 		dimensions: [
 			{
 				name: 'Overworld',
-				imageUrl: '/assets/general-background-images/fancy-tree-1.webp'
+				imageUrl:
+					'/assets/general-background-images/fancy-tree-1.v1.webp'
 			},
 			{
 				name: 'Nether',
-				imageUrl: '/assets/general-background-images/sunrise-1.webp'
+				imageUrl: '/assets/general-background-images/sunrise-1.v1.webp'
 			}
 		],
 		images: [
-			image('spawn-walkway-1.webp', 'Spawn walkway', ['spawn']),
-			image('iron-farm-1.webp', 'Iron farm', ['farm']),
-			image('water-tower-1.webp', 'Water tower', ['night', 'spawn'])
+			image('spawn-walkway-1.v1.webp', 'Spawn walkway', ['spawn']),
+			image('iron-farm-1.v1.webp', 'Iron farm', ['farm']),
+			image('water-tower-1.v1.webp', 'Water tower', ['night', 'spawn'])
 		]
 	},
 	{
 		slug: 'season6',
 		title: 'Season 6',
 		images: [
-			image('sunrise-1.webp', 'Sunrise'),
-			image('fancy-tree-1.webp', 'Fancy tree')
+			image('sunrise-1.v1.webp', 'Sunrise'),
+			image('fancy-tree-1.v1.webp', 'Fancy tree')
 		]
 	}
 ];
@@ -102,13 +103,14 @@ export const DOWNLOAD_COLLECTIONS: DownloadCollection[] = [
 				desc: 'The full season 5 world.',
 				downloadUrl: 'https://example.com/season-5.zip',
 				imageUrl:
-					'/assets/general-background-images/mountain-side-1.webp'
+					'/assets/general-background-images/mountain-side-1.v1.webp'
 			}
 		]
 	}
 ];
 
-const SEASON_5_IMAGE = '/assets/general-background-images/season-5-circle.webp';
+const SEASON_5_IMAGE =
+	'/assets/general-background-images/season-5-circle.v1.webp';
 
 export const MAP_SEASONS: MapSeason[] = [
 	{
@@ -144,7 +146,7 @@ const EDITOR = { id: '1', username: 'editor' };
 /** The same editor with an avatar (a local image: e2e blocks other hosts). */
 const EDITOR_WITH_AVATAR = {
 	...EDITOR,
-	avatarUrl: '/assets/home/grass-block.png'
+	avatarUrl: '/assets/home/grass-block.v1.png'
 };
 const LATEST_UPDATE_MS = Date.UTC(2026, 0, 31, 12);
 const DAY_MS = 24 * 60 * 60 * 1000;

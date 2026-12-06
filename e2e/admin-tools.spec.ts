@@ -360,7 +360,9 @@ test.describe('gallery images', () => {
 		await page.route(`${API_URL}/editor/gallery/images/bulk`, (route) => {
 			body = route.request().postDataJSON();
 			route.fulfill({
-				json: { results: [{ id: 'iron-farm-1.webp', outcome: 'ok' }] }
+				json: {
+					results: [{ id: 'iron-farm-1.v1.webp', outcome: 'ok' }]
+				}
 			});
 		});
 		await page
@@ -373,7 +375,7 @@ test.describe('gallery images', () => {
 		expect(body).toEqual({
 			action: 'move',
 			collection: 'season6',
-			items: [{ id: 'iron-farm-1.webp', startingRevision: 2 }]
+			items: [{ id: 'iron-farm-1.v1.webp', startingRevision: 2 }]
 		});
 	});
 
@@ -544,7 +546,7 @@ test.describe('list quality of life', () => {
 						fields: {
 							caption: 'Draft image',
 							imageUrl:
-								'/assets/general-background-images/sunrise-1.webp'
+								'/assets/general-background-images/sunrise-1.v1.webp'
 						},
 						revision: 1,
 						createdAt: '2026-01-01T00:00:00.000Z',
@@ -560,7 +562,7 @@ test.describe('list quality of life', () => {
 			.filter({ hasText: 'Draft image' });
 		await expect(draftRow.locator('img')).toHaveAttribute(
 			'src',
-			/sunrise-1\.webp$/
+			/sunrise-1\.v1\.webp$/
 		);
 		await page
 			.getByRole('checkbox', { name: 'Select Draft image' })

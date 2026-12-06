@@ -218,7 +218,8 @@ describe('CollectionsManager', () => {
 		expect(save.fields.dimensions).toEqual([
 			{
 				name: 'Overworld',
-				imageUrl: '/assets/general-background-images/fancy-tree-1.webp'
+				imageUrl:
+					'/assets/general-background-images/fancy-tree-1.v1.webp'
 			}
 		]);
 		httpTesting.match({ method: 'POST' });
