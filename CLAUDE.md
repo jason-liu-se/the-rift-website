@@ -28,6 +28,8 @@ Scaffold with `npm run ng -- generate component features/<feature>/<name>` (or
 templates and styles, tests, SEO, environment variables); each sets `paths`
 frontmatter so it loads only when matching files are read or edited.
 
+Before UI, copy, or code comment work, read `.claude/rules/antislop.md`.
+
 @.claude/docs/rendering.md
 
 ## Architecture
