@@ -7,3 +7,4 @@ package-lock.json
 src/app/core/api/api-*.ts
 .agents/skills/color-expert/*
 .agents/skills/stageshow/*
+.claude/skills/antislop*/
