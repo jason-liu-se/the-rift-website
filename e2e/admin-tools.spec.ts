@@ -427,9 +427,11 @@ test.describe('gallery images', () => {
 			})
 			.fill('https://i.ibb.co/a/one.png\nhttps://i.ibb.co/a/two.png');
 		await page.getByRole('button', { name: 'Add links' }).click();
+		// By keyboard: with a wide system font, the empty field's label covers its
+		// centre, and Playwright won't click through it.
 		await page
 			.getByRole('combobox', { name: 'Collection', exact: true })
-			.click();
+			.press('Enter');
 		await page.getByRole('option', { name: 'Season 5' }).click();
 		await page
 			.getByRole('textbox', { name: 'Caption for image 1' })
