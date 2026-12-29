@@ -3,11 +3,11 @@
 		@for (item of items; track item) {
 		<div class="collection-card-grid collection-card">
 			@if (item.imageUrl) {
-			<!-- sizes: $collection-card-width -->
+			<!-- A 16:9 image at $collection-card-height -->
 			<app-optimized-image
 				class="background-content"
 				[src]="item.imageUrl"
-				sizes="15rem"
+				uncroppedSizes="calc(25rem * 16 / 9)"
 			/>
 			}
 			<a

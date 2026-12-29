@@ -1,4 +1,10 @@
-<app-optimized-image class="page-background" [src]="backgroundPath" priority />
+<!-- A 16:9 image covering the screen, portrait ones too -->
+<app-optimized-image
+	class="page-background"
+	[src]="backgroundPath"
+	sizes="max(100vw, 100vh * 16 / 9)"
+	priority
+/>
 <app-welcome-card
 	[headerUrl]="logoPath"
 	headerAlt="The Rift"

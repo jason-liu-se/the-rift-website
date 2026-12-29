@@ -3,10 +3,12 @@
 		@for (image of captionedImages; track image.id; let i = $index) {
 		<li class="caption-card">
 			<button class="image-button" (click)="handleImageClick(i)">
+				<!-- Two or more tiles a row from about 72rem -->
 				<app-caption-card
 					[src]="image.imageUrl"
 					[caption]="image.caption"
 					[captionVisibility]="'hover'"
+					imageSizes="(min-width: 72rem) 50vw, 100vw"
 				/>
 			</button>
 			<app-edit-button
