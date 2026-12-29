@@ -18,7 +18,8 @@ import {
 	GalleryImage,
 	MapSeason,
 	NewsPost,
-	PaginatedResponse
+	PaginatedResponse,
+	SiteAnalytics
 } from '../core/api/api-responses';
 
 export const CONTENT_VERSION: ContentVersion = { version: 1763580000000 };
@@ -233,3 +234,48 @@ export const EDITOR_MAP_SEASONS: EditorMapSeasonSummary[] =
 		...season,
 		dimensionCount: dimensions.length
 	}));
+
+/** Analytics for the `days` days up to 30 June 2026. */
+export function siteAnalytics(days: number): SiteAnalytics {
+	const daily = Array.from({ length: days }, (_, index) => {
+		const visits = 20 + ((index * 7) % 15);
+		return {
+			date: new Date(Date.UTC(2026, 5, 30 - (days - 1 - index)))
+				.toISOString()
+				.slice(0, 10),
+			visits,
+			pageViews: visits * 2 + (index % 9)
+		};
+	});
+	const sum = (counts: number[]) => counts.reduce((a, b) => a + b, 0);
+	const totals = {
+		visits: sum(daily.map(({ visits }) => visits)),
+		pageViews: sum(daily.map(({ pageViews }) => pageViews))
+	};
+	const breakdown = (names: string[]) =>
+		names.map((name, index) => ({
+			name,
+			visits: Math.round(totals.visits / 2 ** (index + 1)),
+			pageViews: Math.round(totals.pageViews / 2 ** (index + 1))
+		}));
+	return {
+		isEstimate: days === 90,
+		totals,
+		previousTotals: {
+			visits: Math.round(totals.visits * 0.8),
+			pageViews: Math.round(totals.pageViews * 1.1),
+			isEstimate: true
+		},
+		daily,
+		pages: breakdown(['/', '/news', '/gallery', '/gallery/season5']),
+		referrers: breakdown(['', 'www.google.com', 'discord.com']),
+		countries: breakdown(['CA', 'US', 'GB', 'XX']),
+		devices: breakdown(['desktop', 'mobile', 'tablet']),
+		browsers: breakdown(['Chrome', 'ChromeMobile', 'Firefox']),
+		operatingSystems: breakdown(['Windows', 'Android', 'iOS']),
+		pageFlows: [
+			{ from: '/', to: '/gallery', pageViews: 42 },
+			{ from: '/gallery', to: '/gallery/season5', pageViews: 31 }
+		]
+	};
+}

@@ -23,7 +23,8 @@ import {
 	MAP_SEASONS,
 	NEWS_DETAIL_VERSION,
 	NEWS_POSTS,
-	paginate
+	paginate,
+	siteAnalytics
 } from '../../src/app/testing/api-fixtures';
 
 const { API_URL, BLUEMAP_URL } = environment;
@@ -209,6 +210,9 @@ export function respondTo(url: URL): IMockResponse {
 	}
 	if (url.pathname in EDITOR_COLLECTIONS) {
 		return ok(EDITOR_COLLECTIONS[url.pathname]);
+	}
+	if (url.pathname === '/editor/analytics') {
+		return ok(siteAnalytics(Number(url.searchParams.get('days') ?? 30)));
 	}
 	if (url.pathname === '/editor/drafts') {
 		return ok([]);

@@ -1,0 +1,82 @@
+<app-tool-header [label]="tool.label">
+	<mat-button-toggle-group
+		hideSingleSelectionIndicator
+		aria-label="Period"
+		[value]="days()"
+		(change)="choosePeriod($event.value)"
+	>
+		@for (period of periods; track period) {
+		<mat-button-toggle [value]="period"
+			>{{ period }} days</mat-button-toggle
+		>
+		}
+	</mat-button-toggle-group>
+	<button
+		mat-icon-button
+		type="button"
+		aria-label="Refresh"
+		matTooltip="Refresh"
+		disabledInteractive
+		[disabled]="isLoading()"
+		(click)="reload()"
+	>
+		<mat-icon>refresh</mat-icon>
+	</button>
+</app-tool-header>
+<p class="delay">New visits can take a few minutes to appear.</p>
+@if (loadState.failed()) {
+<app-fallback-panel
+	heading="Couldn't load the analytics"
+	[busy]="loadState.retrying()"
+	(action)="reload()"
+>
+	The server or Cloudflare didn't answer. Try again in a moment.
+</app-fallback-panel>
+} @else if (loaded(); as loaded) {
+<div class="progress">
+	@if (isLoading()) {
+	<mat-progress-bar mode="indeterminate" aria-label="Updating" />
+	}
+</div>
+@let analytics = loaded.analytics;
+<section class="traffic" aria-label="Traffic">
+	<div class="totals">
+		<app-total-tile
+			[label]="measureLabels.visits"
+			[count]="analytics.totals.visits"
+			[previousCount]="analytics.previousTotals.visits"
+			[isEstimate]="analytics.isEstimate"
+			[isPreviousEstimate]="analytics.previousTotals.isEstimate"
+			[days]="loaded.days"
+		/>
+		<app-total-tile
+			[label]="measureLabels.pageViews"
+			[count]="analytics.totals.pageViews"
+			[previousCount]="analytics.previousTotals.pageViews"
+			[isEstimate]="analytics.isEstimate"
+			[isPreviousEstimate]="analytics.previousTotals.isEstimate"
+			[days]="loaded.days"
+		/>
+	</div>
+	@if (analytics.totals.pageViews > 0) {
+	<app-daily-chart [daily]="analytics.daily" />
+	} @else {
+	<p class="empty">
+		Nobody visited the site in the last {{ loaded.days }} days.
+	</p>
+	}
+</section>
+@if (analytics.totals.pageViews > 0) {
+<div class="breakdowns">
+	@for (breakdown of breakdowns(); track breakdown.heading) {
+	<app-breakdown-card
+		[heading]="breakdown.heading"
+		[measure]="breakdown.measure"
+		[rows]="breakdown.rows"
+	/>
+	}
+</div>
+} } @else {
+<p class="loading" role="status">Loading analytics…</p>
+<div class="skeleton" aria-hidden="true"></div>
+}

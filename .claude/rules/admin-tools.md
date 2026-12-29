@@ -11,8 +11,9 @@ The decisions are in issue #101; the API's side is in the web-server's
 
 - **Shell:** admin routes hide the site navbar (`data.showNavbar: false`) for
   the slim `admin-bar/`; tools are a sidebar on desktop and a bottom tab bar on
-  mobile. Without the navbar, `PageTemplate` leaves `<main>` to the page, so the
-  admin bar and tools sit outside it.
+  mobile (`ADMIN_TOOLS`), and each tool's heading is a `tool-header/`, which
+  `AdminPage` focuses when the tool changes. Without the navbar, `PageTemplate`
+  leaves `<main>` to the page, so the admin bar and tools sit outside it.
 - **Routes** (`features/admin/admin.routes.ts`, under `/admin`): each tool's
   list at `/admin/<type>` (`editor-list-page/`), with routed modals over it:
   `new`, `drafts/<draftId>`, `<id>` (`editor-modal/`, the shared `draft-editor/`
@@ -83,6 +84,11 @@ The decisions are in issue #101; the API's side is in the web-server's
   none.
 - **Uploads:** drop zones use the `appFileDrop` directive
   (`image-upload/file-drop.ts`).
+- **Analytics** (`analytics/`, at `/admin/analytics?days=7|30|90`) reads
+  Cloudflare Web Analytics through the API (`AnalyticsApi`). Its ranked lists
+  are declared in `ANALYTICS_BREAKDOWNS`; only the daily chart uses Chart.js
+  (through `ng2-charts`), so its route loads lazily and registers just the line
+  chart's parts.
 - **Writes** (confirm, send, snackbar) go through `EditorWriter.run()`.
 - **API:** `EditorContentApi` (items, bulk actions, collections), `DraftsApi`,
   and `ImageUploader`, typed per content type by `EditorContentTypes`

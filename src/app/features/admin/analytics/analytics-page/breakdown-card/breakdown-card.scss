@@ -1,0 +1,79 @@
+@use "../../../../../../theme-colours" as *;
+@use "../../../../../../font-sizes" as *;
+
+// The bars match their measure's line in the daily chart.
+:host {
+	--bar-colour: #{$colour-primary};
+
+	display: block;
+	min-width: 0;
+	padding: 20px;
+	border: 1px solid $colour-light-grey;
+	border-radius: 12px;
+	background-color: $colour-light-background;
+}
+
+:host(.page-views) {
+	--bar-colour: #{$colour-secondary};
+}
+
+.head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.heading {
+	margin: 0;
+	font-size: $font-size-medium;
+	font-weight: 600;
+}
+
+.measure,
+.empty {
+	margin: 0;
+	color: rgba($colour-dark-text, 0.75);
+	font-size: $font-size-small;
+}
+
+.measure {
+	flex: none;
+}
+
+.rows {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 4px 16px;
+}
+
+.name,
+.count {
+	font-size: $font-size-small;
+}
+
+.name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.count {
+	font-variant-numeric: tabular-nums;
+}
+
+.bar {
+	grid-column: 1 / -1;
+	min-width: 2px;
+	height: 6px;
+	border-radius: 0 3px 3px 0;
+	background-color: var(--bar-colour);
+}
