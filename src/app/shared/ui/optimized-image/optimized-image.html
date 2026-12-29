@@ -1,11 +1,11 @@
 <picture>
-	@for (source of sources(); track source.media) {
-	<source #source [media]="source.media" [srcset]="source.url" />
+	@if (uncroppedSrcset(); as srcset) {
+	<source #source [srcset]="srcset" [sizes]="uncroppedSizes()" />
 	}
 	<img
 		#image
 		[ngSrc]="src()"
-		[ngSrcset]="srcset()"
+		[ngSrcset]="srcset"
 		[sizes]="sizes()"
 		[loaderParams]="{ original: serveOriginal() }"
 		[priority]="priority()"

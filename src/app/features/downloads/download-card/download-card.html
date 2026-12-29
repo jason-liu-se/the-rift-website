@@ -1,6 +1,11 @@
 <div class="download-card-wrapper">
 	@if (imgSrc) {
-	<app-optimized-image class="background" [src]="imgSrc" />
+	<!-- Up to 50rem wide; about a 27rem wide 16:9 image at a phone card's height -->
+	<app-optimized-image
+		class="background"
+		[src]="imgSrc"
+		uncroppedSizes="clamp(27rem, 100vw, 50rem)"
+	/>
 	}
 	<div class="download-card">
 		<div class="containers">

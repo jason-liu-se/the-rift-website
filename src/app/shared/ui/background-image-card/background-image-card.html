@@ -1,7 +1,12 @@
 <div class="background-image-card">
 	<!-- Every use is a page banner, at the top of the page. -->
 	@if (src) {
-	<app-optimized-image [src]="src" priority />
+	<!-- At least a 16:9 image at the banner's 350px height -->
+	<app-optimized-image
+		[src]="src"
+		sizes="max(100vw, 350px * 16 / 9)"
+		priority
+	/>
 	}
 	<div class="overlay-content">
 		<div class="text-container">

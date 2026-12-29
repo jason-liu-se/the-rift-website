@@ -5,7 +5,7 @@ import { cloudflareImageLoader } from 'src/app/shared/utils/image-loaders';
 import { OptimizedImage } from './optimized-image';
 
 const SRC = '/assets/a.webp';
-const FIXED_WIDTHS = { desktop: 1920, tablet: 960, mobile: 480 };
+const UNCROPPED = { uncroppedSizes: '40rem' };
 const resized = (width: number) =>
 	`/cdn-cgi/image/format=webp,width=${width},onerror=redirect/assets/a.webp`;
 
@@ -37,20 +37,15 @@ describe('OptimizedImage', () => {
 		expect(image.getAttribute('src')).toBe(SRC);
 	});
 
-	it('offers only the fixed widths, by screen width, when set', () => {
-		const image = render({ fixedWidths: FIXED_WIDTHS });
-		const sources = [
-			...(image.parentElement?.querySelectorAll('source') ?? [])
-		];
+	it('sizes a cropped image by its uncropped width, not its box', () => {
+		const image = render(UNCROPPED);
+		const source = image.parentElement?.querySelector('source');
 
-		expect(sources.map((source) => [source.media, source.srcset])).toEqual([
-			['(min-width: 60rem)', resized(1920)],
-			['(min-width: 40rem)', resized(960)]
-		]);
-		expect(image.getAttribute('srcset')).toBe(`${resized(480)} 480w`);
+		expect(source?.sizes).toBe('40rem');
+		expect(source?.srcset).toBe(image.getAttribute('srcset'));
 	});
 
-	it.each([{}, { fixedWidths: FIXED_WIDTHS }])(
+	it.each([{}, UNCROPPED])(
 		'shows the original file when a resized version fails (%o)',
 		(inputs) => {
 			const image = render(inputs);
@@ -85,7 +80,7 @@ describe('OptimizedImage', () => {
 	});
 
 	it('serves only the original file when original is set', () => {
-		const image = render({ original: true, fixedWidths: FIXED_WIDTHS });
+		const image = render({ original: true, ...UNCROPPED });
 
 		expect(image.parentElement?.querySelector('source')).toBeNull();
 		expect(image.getAttribute('srcset')).not.toContain('/cdn-cgi/');

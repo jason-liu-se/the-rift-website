@@ -9,32 +9,14 @@ import {
 	inject,
 	input,
 	untracked,
-	viewChild,
-	viewChildren
+	viewChild
 } from '@angular/core';
-import {
-	DESKTOP_BREAKPOINT_REM,
-	TABLET_BREAKPOINT_REM
-} from 'src/app/core/config/breakpoints';
-import { IMAGE_WIDTHS, ImageWidth } from 'src/app/core/config/images';
+import { IMAGE_WIDTHS } from 'src/app/core/config/images';
 
 /** `480w, 960w, 1920w`: the only widths an image is offered at. */
 const SRCSET = Object.values(IMAGE_WIDTHS)
 	.map((width) => `${width}w`)
 	.join(', ');
-
-/** The width an image loads at on each size of screen. */
-export interface FixedImageWidths {
-	desktop: ImageWidth;
-	tablet: ImageWidth;
-	mobile: ImageWidth;
-}
-
-/** The screens `<picture>` sources cover, widest first; mobile is the `<img>`. */
-const SOURCE_SCREENS = [
-	{ screen: 'desktop', media: `(min-width: ${DESKTOP_BREAKPOINT_REM}rem)` },
-	{ screen: 'tablet', media: `(min-width: ${TABLET_BREAKPOINT_REM}rem)` }
-] as const satisfies { screen: keyof FixedImageWidths; media: string }[];
 
 /**
  * Sources whose resized versions failed on this page load. Later images with
@@ -73,30 +55,30 @@ export class OptimizedImage {
 	public readonly priority = input(false, { transform: booleanAttribute });
 	/** Serve the original file, unresized: for full-screen views. */
 	public readonly original = input(false, { transform: booleanAttribute });
-	/** How wide the image shows, as in `<img sizes>`, so a small one loads small. */
+	/**
+	 * How wide the image shows, as in `<img sizes>`. Only a fallback for a
+	 * lazy image: browsers that can measure its box (`sizes="auto"`) do.
+	 */
 	public readonly sizes = input('100vw');
 	/**
-	 * Load only these widths, picked by screen width however dense the screen:
-	 * for thumbnails. Set once; `NgOptimizedImage` doesn't allow the srcset to
-	 * change after init.
+	 * How wide the image is drawn before cropping, for a box much narrower than
+	 * the image's shape. Replaces `sizes` and the browser's own measurement,
+	 * which only sees the box and would load a file too small.
 	 */
-	public readonly fixedWidths = input<FixedImageWidths>();
+	public readonly uncroppedSizes = input<string>();
 
-	protected readonly srcset = computed(() => {
-		const widths = this.fixedWidths();
-		return widths ? `${widths.mobile}w` : SRCSET;
-	});
-	/** `<picture>` sources: each a single URL, so used at any density. */
-	protected readonly sources = computed(() => {
-		const widths = this.fixedWidths();
-		if (!widths || this.serveOriginal()) {
-			return [];
-		}
-		return SOURCE_SCREENS.map(({ screen, media }) => ({
-			media,
-			url: this.imageLoader({ src: this.src(), width: widths[screen] })
-		}));
-	});
+	protected readonly srcset = SRCSET;
+	/** On a `<source>`, as `NgOptimizedImage` adds `auto` to a lazy `<img>`. */
+	protected readonly uncroppedSrcset = computed(() =>
+		this.uncroppedSizes() && !this.serveOriginal()
+			? Object.values(IMAGE_WIDTHS)
+					.map(
+						(width) =>
+							`${this.imageLoader({ src: this.src(), width })} ${width}w`
+					)
+					.join(', ')
+			: undefined
+	);
 	/**
 	 * Read once: `NgOptimizedImage` doesn't allow `loaderParams` to change after
 	 * init, so neither a later failure nor a new `src` may flip it.
@@ -107,8 +89,8 @@ export class OptimizedImage {
 
 	private readonly image =
 		viewChild.required<ElementRef<HTMLImageElement>>('image');
-	private readonly sourceElements =
-		viewChildren<ElementRef<HTMLSourceElement>>('source');
+	private readonly source =
+		viewChild<ElementRef<HTMLSourceElement>>('source');
 
 	constructor() {
 		// A server-rendered image can fail before hydration adds the listener.
@@ -125,9 +107,7 @@ export class OptimizedImage {
 		if (!this.original()) {
 			this.failedSources.add(this.src());
 		}
-		for (const source of this.sourceElements()) {
-			source.nativeElement.removeAttribute('srcset');
-		}
+		this.source()?.nativeElement.removeAttribute('srcset');
 		this.image().nativeElement.removeAttribute('srcset');
 	}
 }

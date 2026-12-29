@@ -105,7 +105,9 @@ The whole site works by keyboard alone:
 - Compressed WebP images sized for their use; nothing render-blocking.
 - Content and background images use `<app-optimized-image>`
   (`src/app/shared/ui/optimized-image/`), not `<img>` or CSS `background-image`,
-  so they're resized. Mark the page's LCP image (e.g. its banner) `priority`,
+  so they're resized. The browser loads the smallest width that covers the
+  image's drawn size, so give `sizes`, or `uncroppedSizes` where a narrow box
+  crops a wider image. Mark the page's LCP image (e.g. its banner) `priority`,
   and full-screen views `original`. The admin page serves originals (its own
   `IMAGE_LOADER`), and Discord avatars stay plain `<img src>`.
 - Route titles and descriptions: see [seo.md](./seo.md).
