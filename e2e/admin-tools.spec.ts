@@ -581,11 +581,11 @@ test.describe('analytics', () => {
 		await expect(
 			page.getByRole('heading', { name: 'Analytics', level: 1 })
 		).toBeFocused();
-		await expect(page.getByText('previous 30 days').first()).toBeVisible();
+		await expect(page.getByText('previous 7 days').first()).toBeVisible();
 		expect(await scanForViolations(page)).toEqual([]);
 
-		await page.getByRole('radio', { name: '7 days' }).click();
-		await expect(page).toHaveURL(/\/admin\/analytics\?days=7$/);
-		await expect(page.getByText('previous 7 days').first()).toBeVisible();
+		await page.getByRole('radio', { name: '30 days' }).click();
+		await expect(page).toHaveURL(/\/admin\/analytics\?days=30$/);
+		await expect(page.getByText('previous 30 days').first()).toBeVisible();
 	});
 });

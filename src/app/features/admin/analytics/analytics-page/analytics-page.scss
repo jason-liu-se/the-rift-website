@@ -1,9 +1,18 @@
 @use "../../../../../theme-colours" as *;
+@use "../../../../../font-sizes" as *;
 
 :host {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
+}
+
+// Cloudflare's own wording for Web Analytics; it publishes no exact figure:
+// https://developers.cloudflare.com/web-analytics/get-started/
+.delay {
+	margin: 0;
+	color: rgba($colour-dark-text, 0.75);
+	font-size: $font-size-small;
 }
 
 // Reserves the bar's height, so it appearing doesn't move the page.

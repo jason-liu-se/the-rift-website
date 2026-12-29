@@ -11,7 +11,19 @@
 		>
 		}
 	</mat-button-toggle-group>
+	<button
+		mat-icon-button
+		type="button"
+		aria-label="Refresh"
+		matTooltip="Refresh"
+		disabledInteractive
+		[disabled]="isLoading()"
+		(click)="reload()"
+	>
+		<mat-icon>refresh</mat-icon>
+	</button>
 </app-tool-header>
+<p class="delay">New visits can take a few minutes to appear.</p>
 @if (loadState.failed()) {
 <app-fallback-panel
 	heading="Couldn't load the analytics"

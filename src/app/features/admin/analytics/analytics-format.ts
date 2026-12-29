@@ -43,19 +43,20 @@ export function formatDevice(device: string): string {
 }
 
 /**
- * How a count compares with the previous period's, to read before "in the
- * previous 30 days": "Up 12% from 1,240".
+ * How a count compares with the previous period's: "Up 12% from 1,240 in the
+ * previous 7 days".
  */
 export function describeChange(
 	count: number,
 	previousCount: number,
-	isPreviousEstimate: boolean
+	isPreviousEstimate: boolean,
+	days: number
 ): string {
 	if (previousCount === 0) {
-		return 'None';
+		return `No results for the previous ${days} days`;
 	}
 	const percent = Math.round((count / previousCount - 1) * 100);
-	const previous = `${isPreviousEstimate ? 'about ' : ''}${formatCount(previousCount)}`;
+	const previous = `${isPreviousEstimate ? 'about ' : ''}${formatCount(previousCount)} in the previous ${days} days`;
 	if (percent === 0) {
 		return `Level with ${previous}`;
 	}

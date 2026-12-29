@@ -23,7 +23,8 @@ export class TotalTile {
 		describeChange(
 			this.count(),
 			this.previousCount(),
-			this.isPreviousEstimate()
+			this.isPreviousEstimate(),
+			this.days()
 		)
 	);
 }

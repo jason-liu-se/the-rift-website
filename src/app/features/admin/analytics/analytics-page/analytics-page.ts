@@ -1,10 +1,13 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { MatIconButton } from '@angular/material/button';
 import {
 	MatButtonToggle,
 	MatButtonToggleGroup
 } from '@angular/material/button-toggle';
+import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
+import { MatTooltip } from '@angular/material/tooltip';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
 	EMPTY,
@@ -44,7 +47,10 @@ import { TotalTile } from './total-tile/total-tile';
 		FallbackPanel,
 		MatButtonToggle,
 		MatButtonToggleGroup,
+		MatIcon,
+		MatIconButton,
 		MatProgressBar,
+		MatTooltip,
 		ToolHeader,
 		TotalTile
 	]

@@ -47,9 +47,9 @@ describe('AnalyticsPage', () => {
 	};
 
 	it.each([
-		['7', 7],
-		['12', 30],
-		[undefined, 30]
+		['90', 90],
+		['12', 7],
+		[undefined, 7]
 	])('asks for the period in the URL: %s is %i days', (days, sent) => {
 		open(days);
 
@@ -59,7 +59,7 @@ describe('AnalyticsPage', () => {
 
 	it('names direct visits', () => {
 		open();
-		http.expectOne(`${ANALYTICS_URL}?days=30`).flush(siteAnalytics(30));
+		http.expectOne(`${ANALYTICS_URL}?days=7`).flush(siteAnalytics(7));
 
 		expect(text()).toContain('Direct visit');
 	});
@@ -76,7 +76,7 @@ describe('AnalyticsPage', () => {
 
 	it('loads again after a failure', () => {
 		open();
-		http.expectOne(`${ANALYTICS_URL}?days=30`).flush(null, {
+		http.expectOne(`${ANALYTICS_URL}?days=7`).flush(null, {
 			status: 500,
 			statusText: 'Server Error'
 		});
@@ -85,9 +85,21 @@ describe('AnalyticsPage', () => {
 		fixture.nativeElement
 			.querySelector('app-fallback-panel button')
 			.click();
-		http.expectOne(`${ANALYTICS_URL}?days=30`).flush(siteAnalytics(30));
+		http.expectOne(`${ANALYTICS_URL}?days=7`).flush(siteAnalytics(7));
 
 		expect(text()).not.toContain("Couldn't load");
 		expect(text()).toContain('Direct visit');
+	});
+
+	it('asks again on refresh', () => {
+		open();
+		http.expectOne(`${ANALYTICS_URL}?days=7`).flush(siteAnalytics(7));
+		fixture.detectChanges();
+
+		fixture.nativeElement
+			.querySelector('button[aria-label="Refresh"]')
+			.click();
+
+		http.expectOne(`${ANALYTICS_URL}?days=7`);
 	});
 });
