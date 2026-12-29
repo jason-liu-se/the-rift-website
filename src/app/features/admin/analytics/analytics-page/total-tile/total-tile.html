@@ -1,0 +1,7 @@
+<h2 class="label">
+	{{ label() }} @if (isEstimate()) {
+	<span class="estimate">(approximate)</span>
+	}
+</h2>
+<p class="count">{{ formattedCount() }}</p>
+<p class="change">{{ change() }} in the previous {{ days() }} days</p>

@@ -1,0 +1,81 @@
+@use "../../../../../../theme-colours" as *;
+@use "../../../../../../font-sizes" as *;
+
+// The --chart-* colours are read by the component, for the canvas.
+:host {
+	--chart-visits: #{$colour-primary};
+	--chart-page-views: #{$colour-secondary};
+	--chart-text: #{$colour-dark-text};
+	--chart-grid: #{$colour-light-grey};
+	--chart-surface: #{$colour-light-background};
+
+	display: block;
+}
+
+.heading {
+	margin: 0;
+	font-size: $font-size-medium;
+	font-weight: 600;
+}
+
+.note {
+	margin: 4px 0 16px;
+	color: rgba($colour-dark-text, 0.75);
+	font-size: $font-size-small;
+}
+
+// Chart.js sizes the canvas to this box, which it needs positioned.
+.plot {
+	position: relative;
+	height: 16rem;
+}
+
+.numbers {
+	margin-top: 8px;
+}
+
+.numbers-toggle {
+	width: fit-content;
+	padding: 10px 4px;
+	border-radius: 4px;
+	font-size: $font-size-small;
+	cursor: pointer;
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $colour-primary;
+		outline-offset: 2px;
+	}
+}
+
+.table {
+	width: 100%;
+	max-width: 30rem;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+
+	th,
+	td {
+		padding: 8px 4px;
+		font-size: $font-size-small;
+		border-bottom: 1px solid $colour-light-grey;
+		text-align: right;
+	}
+
+	th:first-child {
+		text-align: left;
+	}
+
+	tbody th {
+		font-weight: 400;
+	}
+}
+
+@media (min-width: 60rem) {
+	.plot {
+		height: 20rem;
+	}
+}

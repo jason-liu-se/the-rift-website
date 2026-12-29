@@ -570,3 +570,22 @@ test.describe('list quality of life', () => {
 		await expect(page.getByText('1 selected').first()).toBeVisible();
 	});
 });
+
+test.describe('analytics', () => {
+	test('opens from the tools, and shows the chosen period', async ({
+		page
+	}) => {
+		await openTool(page, 'news', EDITOR_NEWS_POSTS[0].title);
+		await page.getByRole('link', { name: 'Analytics' }).click();
+
+		await expect(
+			page.getByRole('heading', { name: 'Analytics', level: 1 })
+		).toBeFocused();
+		await expect(page.getByText('previous 30 days').first()).toBeVisible();
+		expect(await scanForViolations(page)).toEqual([]);
+
+		await page.getByRole('radio', { name: '7 days' }).click();
+		await expect(page).toHaveURL(/\/admin\/analytics\?days=7$/);
+		await expect(page.getByText('previous 7 days').first()).toBeVisible();
+	});
+});

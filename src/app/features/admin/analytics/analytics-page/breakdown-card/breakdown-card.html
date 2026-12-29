@@ -1,0 +1,23 @@
+<div class="head">
+	<h2 class="heading">{{ heading() }}</h2>
+	@if (bars().length > 0) {
+	<span class="measure">{{ measureLabel() }}</span>
+	}
+</div>
+@if (bars().length > 0) {
+<ol class="rows">
+	@for (bar of bars(); track $index) {
+	<li class="row">
+		<span class="name">{{ bar.name }}</span>
+		<span class="count">{{ bar.count }}</span>
+		<span
+			class="bar"
+			aria-hidden="true"
+			[style.width.%]="bar.widthPercent"
+		></span>
+	</li>
+	}
+</ol>
+} @else {
+<p class="empty">None in this period.</p>
+}

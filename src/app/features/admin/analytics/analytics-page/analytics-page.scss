@@ -1,0 +1,70 @@
+@use "../../../../../theme-colours" as *;
+
+:host {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+// Reserves the bar's height, so it appearing doesn't move the page.
+.progress {
+	height: 4px;
+	margin: -10px 0;
+}
+
+.traffic {
+	padding: 20px;
+	border: 1px solid $colour-light-grey;
+	border-radius: 12px;
+	background-color: $colour-light-background;
+}
+
+.totals {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: 20px 32px;
+	margin-bottom: 28px;
+}
+
+.empty,
+.loading {
+	margin: 0;
+}
+
+.breakdowns {
+	display: grid;
+	gap: 16px;
+}
+
+.skeleton {
+	height: 24rem;
+	border-radius: 12px;
+	background-color: rgba($colour-light-grey, 0.6);
+}
+
+@media (min-width: 60rem) {
+	:host {
+		gap: 24px;
+	}
+
+	.progress {
+		margin: -14px 0;
+	}
+
+	.traffic {
+		padding: 32px;
+	}
+
+	// Two to a row for the lists with long names, then three.
+	.breakdowns {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+
+		app-breakdown-card {
+			grid-column: span 3;
+
+			&:nth-child(n + 5) {
+				grid-column: span 2;
+			}
+		}
+	}
+}

@@ -14,6 +14,7 @@ import { BulkCreateModal } from './bulk-create-modal/bulk-create-modal';
 import { EditorListPage } from './editor-list-page/editor-list-page';
 import { EditorModal } from './editor-modal/editor-modal';
 import { EDITOR_TYPES, EDITOR_TYPE_ORDER } from './editor-type-configs';
+import { ANALYTICS_TOOL } from './analytics/analytics-tool';
 import { ADMIN_PATH } from 'src/app/core/config/site-paths';
 
 const isEditorType: CanMatchFn = (_, [segment]) =>
@@ -51,9 +52,21 @@ const matchEditorItem: UrlMatcher = (segments): UrlMatchResult | null => {
 	return null;
 };
 
-/** Under /admin: each tool's list, with creating and editing in modals over it. */
+/**
+ * Under /admin: each content type's list, with creating and editing in modals
+ * over it, and the site's analytics.
+ */
 export default [
 	{ path: '', pathMatch: 'full', redirectTo: EDITOR_TYPE_ORDER[0] },
+	{
+		path: ANALYTICS_TOOL.id,
+		title: `${ANALYTICS_TOOL.label} · Admin`,
+		// Loaded when opened, so the other tools don't download Chart.js.
+		loadComponent: () =>
+			import('./analytics/analytics-page/analytics-page').then(
+				(m) => m.AnalyticsPage
+			)
+	},
 	{
 		path: ':type',
 		canMatch: [isEditorType],

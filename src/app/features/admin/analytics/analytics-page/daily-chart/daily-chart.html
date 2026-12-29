@@ -1,0 +1,35 @@
+<h2 class="heading">By day</h2>
+<p class="note">Days are in UTC, and today is still being counted.</p>
+<div class="plot">
+	@if (chart(); as chart) {
+	<canvas
+		baseChart
+		type="line"
+		role="img"
+		aria-label="Line chart of visits and page views by day. The same numbers are in the table below."
+		[data]="chart.data"
+		[options]="chart.options"
+	></canvas>
+	}
+</div>
+<details class="numbers">
+	<summary class="numbers-toggle">Daily numbers</summary>
+	<table class="table">
+		<thead>
+			<tr>
+				<th scope="col">Day</th>
+				<th scope="col">{{ measureLabels.visits }}</th>
+				<th scope="col">{{ measureLabels.pageViews }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			@for (day of days(); track day.date) {
+			<tr>
+				<th scope="row">{{ day.label }}</th>
+				<td>{{ day.visits }}</td>
+				<td>{{ day.pageViews }}</td>
+			</tr>
+			}
+		</tbody>
+	</table>
+</details>
