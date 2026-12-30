@@ -5,12 +5,16 @@ import {
 	afterNextRender,
 	computed,
 	inject,
+	isDevMode,
 	signal,
 	viewChild
 } from '@angular/core';
+import { NgxTurnstileComponent } from 'ngx-turnstile';
 import {
 	CONTACT_TOPICS,
-	CONTACT_TURNSTILE_ACTION
+	CONTACT_TURNSTILE_ACTION,
+	TURNSTILE_SITE_KEY,
+	TURNSTILE_TEST_SITE_KEY
 } from '../../../../core/config/contact';
 import { CONTACT_EMAIL } from '../../../../core/config/site';
 import {
@@ -19,12 +23,8 @@ import {
 	ContactResult,
 	ReplyMethod
 } from '../../../../core/contact/contact-api';
-import { TurnstileState } from '../../../../core/turnstile/turnstile';
-import { TurnstileWidget } from './turnstile-widget/turnstile-widget';
 
-const STILL_CHECKING_MESSAGE =
-	"We're still checking that you're a person. Try again in a moment.";
-const CHECK_FAILED_MESSAGE = `We couldn't check that you're a person. Try again, or email us at ${CONTACT_EMAIL}.`;
+const NOT_CHECKED_MESSAGE = `We couldn't check that you're a person yet. Try again in a moment, or email us at ${CONTACT_EMAIL}.`;
 
 type SubmissionState =
 	{ status: 'editing' } | { status: 'sending' } | ContactResult;
@@ -37,14 +37,14 @@ type SubmissionState =
 	selector: 'app-contact-form',
 	templateUrl: './contact-form.html',
 	styleUrl: './contact-form.scss',
-	imports: [TurnstileWidget]
+	imports: [NgxTurnstileComponent]
 })
 export class ContactForm {
 	private contactApi = inject(ContactApi);
 	private injector = inject(Injector);
 
 	private form = viewChild.required<ElementRef<HTMLFormElement>>('form');
-	private check = signal<TurnstileState>({ status: 'checking' });
+	private turnstile = viewChild<NgxTurnstileComponent>('turnstile');
 
 	protected readonly replyBy = signal<ReplyMethod>('email');
 	protected readonly submission = signal<SubmissionState>({
@@ -52,7 +52,8 @@ export class ContactForm {
 	});
 	/** Until then, submitting would reload the page and lose the message. */
 	protected readonly isHydrated = signal(false);
-	protected readonly checkAttempt = signal(0);
+	/** Null until Turnstile passes the visitor, and while it checks again. */
+	protected readonly turnstileToken = signal<string | null>(null);
 
 	protected readonly isSending = computed(
 		() => this.submission().status === 'sending'
@@ -71,6 +72,9 @@ export class ContactForm {
 	});
 
 	protected readonly topics = CONTACT_TOPICS;
+	protected readonly turnstileSiteKey = isDevMode()
+		? TURNSTILE_TEST_SITE_KEY
+		: TURNSTILE_SITE_KEY;
 	protected readonly turnstileAction = CONTACT_TURNSTILE_ACTION;
 
 	constructor() {
@@ -86,18 +90,18 @@ export class ContactForm {
 		this.submission.set({ status: 'editing' });
 	}
 
-	protected updateCheck(state: TurnstileState): void {
-		this.check.set(state);
-	}
-
 	protected sendQuestion(event: Event): void {
 		event.preventDefault();
 		if (this.isSending()) {
 			return;
 		}
-		const check = this.check();
-		if (check.status !== 'passed') {
-			this.refuseUncheckedVisitor(check.status);
+		const turnstileToken = this.turnstileToken();
+		if (!turnstileToken) {
+			this.submission.set({
+				status: 'failed',
+				message: NOT_CHECKED_MESSAGE,
+				fieldErrors: {}
+			});
 			return;
 		}
 
@@ -108,36 +112,21 @@ export class ContactForm {
 				contact: this.readField('contact'),
 				topic: this.readField('topic'),
 				message: this.readField('message'),
-				turnstileToken: check.token
+				turnstileToken
 			})
 			.subscribe((result) => this.finishSending(result));
 	}
 
-	private refuseUncheckedVisitor(status: 'checking' | 'failed'): void {
-		const hasFailed = status === 'failed';
-		this.submission.set({
-			status: 'failed',
-			message: hasFailed ? CHECK_FAILED_MESSAGE : STILL_CHECKING_MESSAGE,
-			fieldErrors: {}
-		});
-		if (hasFailed) {
-			this.startNewCheck();
-		}
-	}
-
 	private finishSending(result: ContactResult): void {
 		this.submission.set(result);
-		this.startNewCheck();
+		// Each token works once.
+		this.turnstile()?.reset();
 		if (result.status === 'sent') {
 			this.form().nativeElement.reset();
 			this.replyBy.set('email');
 		} else {
 			this.focusFirstInvalidField();
 		}
-	}
-
-	private startNewCheck(): void {
-		this.checkAttempt.update((attempt) => attempt + 1);
 	}
 
 	private focusFirstInvalidField(): void {

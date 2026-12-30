@@ -10,10 +10,6 @@ import {
 	TestBed
 } from '@angular/core/testing';
 
-import {
-	Turnstile,
-	TurnstileState
-} from '../../../../core/turnstile/turnstile';
 import { renderComponent } from '../../../../testing/render-component';
 import { ContactForm } from './contact-form';
 
@@ -21,23 +17,25 @@ describe('ContactForm', () => {
 	let fixture: ComponentFixture<ContactForm>;
 	let form: HTMLElement;
 	let http: HttpTestingController;
-	let reportCheck: (state: TurnstileState) => void;
-	const showCheck = vi.fn<Turnstile['showCheck']>();
+	let passCheck: (token: string) => void;
+	const resetCheck = vi.fn();
 
 	beforeEach(async () => {
-		showCheck
-			.mockReset()
-			.mockImplementation((_container, _action, report) => {
-				reportCheck = report;
-				return () => undefined;
-			});
+		// Stands in for Cloudflare's script.
+		vi.stubGlobal('turnstile', {
+			render: (
+				_container: HTMLElement,
+				options: { callback: (token: string) => void }
+			) => {
+				passCheck = options.callback;
+				return 'widget-1';
+			},
+			reset: resetCheck.mockReset(),
+			remove: vi.fn()
+		});
 		TestBed.configureTestingModule({
 			deferBlockBehavior: DeferBlockBehavior.Manual,
-			providers: [
-				provideHttpClient(),
-				provideHttpClientTesting(),
-				{ provide: Turnstile, useValue: { showCheck } }
-			]
+			providers: [provideHttpClient(), provideHttpClientTesting()]
 		});
 		http = TestBed.inject(HttpTestingController);
 		fixture = renderComponent(ContactForm);
@@ -46,12 +44,13 @@ describe('ContactForm', () => {
 		document.body.append(form);
 		const [check] = await fixture.getDeferBlocks();
 		await check.render(DeferBlockState.Complete);
-		reportCheck({ status: 'passed', token: 'token-1' });
+		await settle();
 	});
 
 	afterEach(() => {
 		http.verify();
-		form.remove();
+		fixture.destroy();
+		vi.unstubAllGlobals();
 	});
 
 	const getField = (name: string) =>
@@ -81,6 +80,7 @@ describe('ContactForm', () => {
 	}
 
 	it('sends the question once, then thanks the visitor and clears the form', async () => {
+		passCheck('token-1');
 		await submit();
 		await submit();
 
@@ -102,6 +102,7 @@ describe('ContactForm', () => {
 	});
 
 	it('shows a field error with its field, keeping what was typed', async () => {
+		passCheck('token-1');
 		await submit();
 		await answer(400, {
 			error: {
@@ -122,6 +123,7 @@ describe('ContactForm', () => {
 	});
 
 	it("shows the Worker's message and starts a new check after a failure", async () => {
+		passCheck('token-1');
 		await submit();
 		await answer(403, {
 			error: { code: 'CAPTCHA_FAILED', message: 'Not a person?' }
@@ -130,10 +132,11 @@ describe('ContactForm', () => {
 		expect(form.querySelector('[role="alert"]')?.textContent).toContain(
 			'Not a person?'
 		);
-		expect(showCheck).toHaveBeenCalledTimes(2);
+		expect(resetCheck).toHaveBeenCalledOnce();
 	});
 
 	it('suggests emailing when the Worker never answers', async () => {
+		passCheck('token-1');
 		await submit();
 		http.expectOne('/api/contact').error(new ProgressEvent('error'));
 		await settle();
@@ -143,16 +146,12 @@ describe('ContactForm', () => {
 		);
 	});
 
-	it.each(['checking', 'failed'] as const)(
-		'sends nothing while the check is %s',
-		async (status) => {
-			reportCheck({ status });
-			await submit();
+	it('sends nothing until the check passes', async () => {
+		await submit();
 
-			http.expectNone('/api/contact');
-			expect(form.querySelector('[role="alert"]')?.textContent).toContain(
-				"you're a person"
-			);
-		}
-	);
+		http.expectNone('/api/contact');
+		expect(form.querySelector('[role="alert"]')?.textContent).toContain(
+			"you're a person"
+		);
+	});
 });

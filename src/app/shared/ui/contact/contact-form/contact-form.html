@@ -1,6 +1,11 @@
 <form #form class="form" (submit)="sendQuestion($event)">
+	<p class="required-note">Fields marked * are required.</p>
+
 	<fieldset class="reply-methods">
-		<legend class="label">How should we reply?</legend>
+		<legend class="label">
+			How should we reply?
+			<span class="required-mark" aria-hidden="true">*</span>
+		</legend>
 		<label class="reply-method">
 			<input
 				type="radio"
@@ -25,6 +30,7 @@
 	<div class="field">
 		<label class="label" for="contact-contact">
 			{{ replyBy() === 'email' ? 'Email' : 'Discord username' }}
+			<span class="required-mark" aria-hidden="true">*</span>
 		</label>
 		<input
 			id="contact-contact"
@@ -46,7 +52,10 @@
 	</div>
 
 	<div class="field">
-		<label class="label" for="contact-topic">Topic</label>
+		<label class="label" for="contact-topic"
+			>Topic
+			<span class="required-mark" aria-hidden="true">*</span></label
+		>
 		<select
 			id="contact-topic"
 			class="control"
@@ -68,7 +77,10 @@
 	</div>
 
 	<div class="field">
-		<label class="label" for="contact-message">Message</label>
+		<label class="label" for="contact-message"
+			>Message
+			<span class="required-mark" aria-hidden="true">*</span></label
+		>
 		<textarea
 			id="contact-message"
 			class="control message"
@@ -88,12 +100,16 @@
 
 	<!-- Loads Cloudflare's script only once the visitor reaches the form. -->
 	@defer (on viewport) {
-	<app-turnstile-widget
+	<ngx-turnstile
+		#turnstile
 		class="check"
+		theme="light"
+		size="flexible"
+		[siteKey]="turnstileSiteKey"
 		[action]="turnstileAction"
-		[attempt]="checkAttempt()"
-		(stateChange)="updateCheck($event)"
-	></app-turnstile-widget>
+		[responseField]="false"
+		(resolved)="turnstileToken.set($event)"
+	></ngx-turnstile>
 	} @placeholder {
 	<div class="check"></div>
 	}

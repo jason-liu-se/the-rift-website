@@ -93,8 +93,7 @@ src/
 │   │   ├── config/   Tunable values (links, page sizes, limits)
 │   │   ├── contact/  Sends the contact form to the contact Worker
 │   │   ├── layout/   Shell every route renders (page template, navbar, footer)
-│   │   ├── seo/      Page titles, meta tags, and structured data
-│   │   └── turnstile/  Cloudflare's check that a visitor is a person
+│   │   └── seo/      Page titles, meta tags, and structured data
 │   ├── shared/       Reusable UI (ui/) and pure utilities (utils/), no business logic
 │   ├── features/     One folder per product area: its pages, their children, its services
 │   │   └── admin/    Admin tools; may import public features to preview them
