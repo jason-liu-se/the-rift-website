@@ -44,6 +44,7 @@
 		"chart.js": "^4.6.4",
 		"marked": "18.2.1",
 		"ng2-charts": "^12.0.0",
+		"ngx-turnstile": "^1.0.0",
 		"rxjs": "~7.8.0",
 		"tslib": "^2.3.0",
 		"zone.js": "~0.15.1"

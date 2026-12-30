@@ -1,0 +1,145 @@
+<form #form class="form" (submit)="sendQuestion($event)">
+	<p class="required-note">Fields marked * are required.</p>
+
+	<fieldset class="reply-methods">
+		<legend class="label">
+			How should we reply?
+			<span class="required-mark" aria-hidden="true">*</span>
+		</legend>
+		<label class="reply-method">
+			<input
+				type="radio"
+				name="replyBy"
+				value="email"
+				checked
+				(change)="chooseReplyMethod('email')"
+			/>
+			Email
+		</label>
+		<label class="reply-method">
+			<input
+				type="radio"
+				name="replyBy"
+				value="discord"
+				(change)="chooseReplyMethod('discord')"
+			/>
+			Discord
+		</label>
+	</fieldset>
+
+	<div class="field">
+		<label class="label" for="contact-contact">
+			{{ replyBy() === 'email' ? 'Email' : 'Discord username' }}
+			<span class="required-mark" aria-hidden="true">*</span>
+		</label>
+		<input
+			id="contact-contact"
+			class="control"
+			name="contact"
+			required
+			autocapitalize="none"
+			spellcheck="false"
+			[type]="replyBy() === 'email' ? 'email' : 'text'"
+			[autocomplete]="replyBy() === 'email' ? 'email' : 'off'"
+			[attr.aria-invalid]="!!fieldErrors().contact"
+			aria-describedby="contact-contact-error"
+		/>
+		<p
+			id="contact-contact-error"
+			class="error"
+			[textContent]="fieldErrors().contact ?? ''"
+		></p>
+	</div>
+
+	<div class="field">
+		<label class="label" for="contact-topic"
+			>Topic
+			<span class="required-mark" aria-hidden="true">*</span></label
+		>
+		<select
+			id="contact-topic"
+			class="control"
+			name="topic"
+			required
+			[attr.aria-invalid]="!!fieldErrors().topic"
+			aria-describedby="contact-topic-error"
+		>
+			<option value="" disabled selected>Choose a topic</option>
+			@for (topic of topics; track topic) {
+			<option [value]="topic">{{ topic }}</option>
+			}
+		</select>
+		<p
+			id="contact-topic-error"
+			class="error"
+			[textContent]="fieldErrors().topic ?? ''"
+		></p>
+	</div>
+
+	<div class="field">
+		<label class="label" for="contact-message"
+			>Message
+			<span class="required-mark" aria-hidden="true">*</span></label
+		>
+		<textarea
+			id="contact-message"
+			class="control message"
+			name="message"
+			rows="6"
+			placeholder="Ask away."
+			required
+			[attr.aria-invalid]="!!fieldErrors().message"
+			aria-describedby="contact-message-count contact-message-error"
+			(input)="countMessage()"
+		></textarea>
+		<!-- No maxlength: it would silently cut off a long paste. -->
+		<p
+			id="contact-message-count"
+			class="message-count"
+			[class.error]="excessCharacters() > 0"
+		>
+			{{ messageLength() }} / {{ maxMessageLength }} characters @if
+			(excessCharacters()) { ({{ excessCharacters() }} too many) }
+		</p>
+		<p
+			id="contact-message-error"
+			class="error"
+			[textContent]="fieldErrors().message ?? ''"
+		></p>
+	</div>
+
+	<!-- Loads Cloudflare's script only once the visitor reaches the form. -->
+	@defer (on viewport) {
+	<ngx-turnstile
+		#turnstile
+		class="check"
+		theme="light"
+		size="flexible"
+		[siteKey]="turnstileSiteKey"
+		[action]="turnstileAction"
+		[responseField]="false"
+		(resolved)="turnstileToken.set($event)"
+	></ngx-turnstile>
+	} @placeholder {
+	<div class="check"></div>
+	}
+
+	<!-- aria-disabled while sending: disabling it would drop keyboard focus. -->
+	<button
+		class="send-button"
+		type="submit"
+		[disabled]="!isHydrated()"
+		[attr.aria-disabled]="isSending()"
+	>
+		{{ isSending() ? 'Sending' : 'Send it' }}
+	</button>
+
+	<!-- Always in the page, so screen readers announce what appears in them. -->
+	<div>
+		<p class="error" role="alert">{{ failureMessage() }}</p>
+		<p class="success" role="status">
+			@if (submission().status === 'sent') { Got it. We'll get back to you
+			soon. }
+		</p>
+	</div>
+</form>

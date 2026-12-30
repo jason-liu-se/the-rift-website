@@ -12,4 +12,4 @@ export const SHARE_IMAGE_PATH =
 /** Google Form that applicants fill out to join the server. */
 export const JOIN_FORM_URL = 'https://exampleform.com';
 
-export const CONTACT_EMAIL = 'johndoe@therift.com';
+export const CONTACT_EMAIL = 'support@riftsmp.ca';
