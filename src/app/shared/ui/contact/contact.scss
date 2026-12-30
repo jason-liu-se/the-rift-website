@@ -41,6 +41,15 @@
 	margin: 30px 0;
 }
 
+.contact-form {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 32rem;
+	margin-bottom: 40px;
+	padding: 0 10px;
+	text-align: left;
+}
+
 .email {
 	margin: 0;
 	font-size: $font-size-small;

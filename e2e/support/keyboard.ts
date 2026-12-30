@@ -16,6 +16,8 @@ export async function markTabStops(page: Page): Promise<number> {
 			(element) =>
 				element.tabIndex >= 0 &&
 				!element.matches(':disabled') &&
+				// A radio group is one stop: its selected radio.
+				!element.matches('[type="radio"]:not(:checked)') &&
 				element.checkVisibility({ visibilityProperty: true })
 		);
 		stops.forEach((element, index) =>

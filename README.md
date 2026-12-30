@@ -11,6 +11,10 @@ Aria.
 - [**The Rift API**](https://github.com/jason-liu-se/the-rift-web-server) for
   news, gallery, downloads, map seasons, and admin login, and **BlueMap** for
   the map pages. Neither is started by this repo; other pages work without them.
+- [**The contact Worker**](https://github.com/jason-liu-se/the-rift-contact-worker)
+  to send the contact form. Locally, run it with `npm run dev` in its repo:
+  `npm start` passes `/api/contact` to port 8787 (`proxy.conf.json`), and both
+  use Turnstile's test keys.
 
 ## Getting started
 
@@ -87,8 +91,10 @@ src/
 │   │   ├── api/      API types (api-*.ts synced from web-server), status, caching
 │   │   ├── auth/     Session, login guards, token refresh
 │   │   ├── config/   Tunable values (links, page sizes, limits)
+│   │   ├── contact/  Sends the contact form to the contact Worker
 │   │   ├── layout/   Shell every route renders (page template, navbar, footer)
-│   │   └── seo/      Page titles, meta tags, and structured data
+│   │   ├── seo/      Page titles, meta tags, and structured data
+│   │   └── turnstile/  Cloudflare's check that a visitor is a person
 │   ├── shared/       Reusable UI (ui/) and pure utilities (utils/), no business logic
 │   ├── features/     One folder per product area: its pages, their children, its services
 │   │   └── admin/    Admin tools; may import public features to preview them
