@@ -7,7 +7,10 @@ export const TURNSTILE_TEST_SITE_KEY = '1x00000000000000000000AA';
 /** The contact Worker only accepts tokens made for this action. */
 export const CONTACT_TURNSTILE_ACTION = 'contact';
 
-/** Copied from the contact Worker (its src/contact-form.ts), which rejects others. */
+/**
+ * Copied from the contact Worker (its src/contact-form/contact-form.ts), which
+ * rejects others.
+ */
 export const CONTACT_TOPICS = [
 	'Joining',
 	'The server',
