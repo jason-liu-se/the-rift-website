@@ -28,7 +28,7 @@ import {
 const NOT_CHECKED_MESSAGE = `We couldn't check that you're a person yet. Try again in a moment, or email us at ${CONTACT_EMAIL}.`;
 
 type SubmissionState =
-	{ status: 'editing' } | { status: 'sending' } | ContactResult;
+	{ status: 'idle' } | { status: 'sending' } | ContactResult;
 
 /**
  * Sends a question to the contact Worker. The fields are plain inputs read on
@@ -49,7 +49,7 @@ export class ContactForm {
 
 	protected readonly replyBy = signal<ReplyMethod>('email');
 	protected readonly submission = signal<SubmissionState>({
-		status: 'editing'
+		status: 'idle'
 	});
 	protected readonly messageLength = signal(0);
 	/** Until then, submitting would reload the page and lose the message. */
@@ -95,7 +95,7 @@ export class ContactForm {
 
 	protected chooseReplyMethod(replyBy: ReplyMethod): void {
 		this.replyBy.set(replyBy);
-		this.submission.set({ status: 'editing' });
+		this.submission.set({ status: 'idle' });
 	}
 
 	protected countMessage(): void {
