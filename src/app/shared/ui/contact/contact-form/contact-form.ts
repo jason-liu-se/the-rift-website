@@ -13,6 +13,7 @@ import { NgxTurnstileComponent } from 'ngx-turnstile';
 import {
 	CONTACT_TOPICS,
 	CONTACT_TURNSTILE_ACTION,
+	MAX_CONTACT_MESSAGE_LENGTH,
 	TURNSTILE_SITE_KEY,
 	TURNSTILE_TEST_SITE_KEY
 } from '../../../../core/config/contact';
@@ -50,6 +51,7 @@ export class ContactForm {
 	protected readonly submission = signal<SubmissionState>({
 		status: 'editing'
 	});
+	protected readonly messageLength = signal(0);
 	/** Until then, submitting would reload the page and lose the message. */
 	protected readonly isHydrated = signal(false);
 	/** Null until Turnstile passes the visitor, and while it checks again. */
@@ -71,6 +73,11 @@ export class ContactForm {
 			: '';
 	});
 
+	protected readonly excessCharacters = computed(() =>
+		Math.max(0, this.messageLength() - MAX_CONTACT_MESSAGE_LENGTH)
+	);
+
+	protected readonly maxMessageLength = MAX_CONTACT_MESSAGE_LENGTH;
 	protected readonly topics = CONTACT_TOPICS;
 	protected readonly turnstileSiteKey = isDevMode()
 		? TURNSTILE_TEST_SITE_KEY
@@ -79,8 +86,9 @@ export class ContactForm {
 
 	constructor() {
 		afterNextRender(() => {
-			// The visitor, or the browser restoring the form, may have chosen.
+			// The visitor, or the browser restoring the form, may have filled it.
 			this.replyBy.set(this.readField('replyBy') as ReplyMethod);
+			this.countMessage();
 			this.isHydrated.set(true);
 		});
 	}
@@ -88,6 +96,11 @@ export class ContactForm {
 	protected chooseReplyMethod(replyBy: ReplyMethod): void {
 		this.replyBy.set(replyBy);
 		this.submission.set({ status: 'editing' });
+	}
+
+	protected countMessage(): void {
+		const message = this.form().nativeElement.querySelector('textarea');
+		this.messageLength.set(message?.value.length ?? 0);
 	}
 
 	protected sendQuestion(event: Event): void {
@@ -124,6 +137,7 @@ export class ContactForm {
 		if (result.status === 'sent') {
 			this.form().nativeElement.reset();
 			this.replyBy.set('email');
+			this.countMessage();
 		} else {
 			this.focusFirstInvalidField();
 		}

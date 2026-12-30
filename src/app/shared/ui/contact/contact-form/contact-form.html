@@ -89,8 +89,18 @@
 			placeholder="Ask away."
 			required
 			[attr.aria-invalid]="!!fieldErrors().message"
-			aria-describedby="contact-message-error"
+			aria-describedby="contact-message-count contact-message-error"
+			(input)="countMessage()"
 		></textarea>
+		<!-- No maxlength: it would silently cut off a long paste. -->
+		<p
+			id="contact-message-count"
+			class="message-count"
+			[class.error]="excessCharacters() > 0"
+		>
+			{{ messageLength() }} / {{ maxMessageLength }} characters @if
+			(excessCharacters()) { ({{ excessCharacters() }} too many) }
+		</p>
 		<p
 			id="contact-message-error"
 			class="error"

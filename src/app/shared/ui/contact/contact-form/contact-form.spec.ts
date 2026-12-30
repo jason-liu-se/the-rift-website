@@ -10,6 +10,7 @@ import {
 	TestBed
 } from '@angular/core/testing';
 
+import { MAX_CONTACT_MESSAGE_LENGTH } from '../../../../core/config/contact';
 import { renderComponent } from '../../../../testing/render-component';
 import { ContactForm } from './contact-form';
 
@@ -99,6 +100,7 @@ describe('ContactForm', () => {
 			"Got it. We'll get back to you soon."
 		);
 		expect(getField('message').value).toBe('');
+		expect(form.textContent).toContain('0 / 4000 characters');
 	});
 
 	it('shows a field error with its field, keeping what was typed', async () => {
@@ -144,6 +146,16 @@ describe('ContactForm', () => {
 		expect(form.querySelector('[role="alert"]')?.textContent).toContain(
 			"That didn't go through."
 		);
+	});
+
+	it('counts the message as it is typed, and says when it is too long', async () => {
+		const message = getField('message');
+		message.value = 'a'.repeat(MAX_CONTACT_MESSAGE_LENGTH + 5);
+		message.dispatchEvent(new Event('input'));
+		await settle();
+
+		expect(form.textContent).toContain('4005 / 4000 characters');
+		expect(form.textContent).toContain('5 too many');
 	});
 
 	it('sends nothing until the check passes', async () => {

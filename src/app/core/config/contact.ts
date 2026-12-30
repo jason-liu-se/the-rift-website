@@ -7,6 +7,9 @@ export const TURNSTILE_TEST_SITE_KEY = '1x00000000000000000000AA';
 /** The contact Worker only accepts tokens made for this action. */
 export const CONTACT_TURNSTILE_ACTION = 'contact';
 
+/** Copied from the contact Worker (its src/config.ts), which enforces it. */
+export const MAX_CONTACT_MESSAGE_LENGTH = 4000;
+
 /**
  * Copied from the contact Worker (its src/contact-form/contact-form.ts), which
  * rejects others.
