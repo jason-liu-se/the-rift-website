@@ -41,8 +41,9 @@ Every colour comes from the palette in `src/theme-colours.scss`.
   set a negative `outline-offset`.
 - A section or card that stays dark or coloured in both themes includes
   `coloured-surface`; a page-coloured card inside one includes `theme-surface`.
-- Icons are `@lucide/angular`, one import per icon
-  (`<svg lucideArrowRight></svg>`), without a wrapper.
+- Icons are data from `lucide`, drawn by `Icon` (`src/app/shared/ui/icon/`):
+  `<svg [appIcon]="ArrowRight"></svg>`. Don't switch to `@lucide/angular`: the
+  dev server loads all of its one 12.5 MB file, which hangs server rendering.
 
 #### Motion
 
