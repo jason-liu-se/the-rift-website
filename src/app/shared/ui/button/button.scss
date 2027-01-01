@@ -5,6 +5,9 @@
 	@include control.filled;
 	--fill: var(--rift-purple);
 	--edge: var(--rift-purple);
+	--fill-hover: var(--rift-purple-hover);
+	--edge-hover: var(--rift-purple);
+	--ink-hover: var(--button-hover-ink);
 	gap: var(--space-8);
 	max-width: 100%;
 	min-height: 48px;
@@ -15,7 +18,7 @@
 	line-height: 1.2;
 	letter-spacing: normal;
 	text-align: center;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
 }
 
 // Icons come from the caller's template.
@@ -41,38 +44,23 @@
 	}
 }
 
-:host([data-variant="main"]) {
-	@include control.highlighted {
-		--fill: var(--rift-purple-hover);
-		color: var(--button-hover-ink);
-	}
-}
-
 // The fill clears, so the label takes the surface's text colour.
 :host([data-variant="main-outline"]) {
-	@include control.highlighted {
-		--fill: transparent;
-		--edge: var(--line);
-		color: var(--text);
-	}
+	--fill-hover: transparent;
+	--edge-hover: var(--line);
+	--ink-hover: var(--text);
 }
 
 :host([data-variant="second"]) {
 	@include control.second;
-
-	@include control.highlighted {
-		@include control.second-highlighted;
-	}
 }
 
 :host([data-variant="delete"]) {
 	--fill: var(--delete-red);
 	--edge: var(--delete-red);
-
-	@include control.highlighted {
-		--fill: var(--section-crimson);
-		--edge: var(--section-crimson);
-	}
+	--fill-hover: var(--delete-red-hover);
+	--edge-hover: var(--delete-red-hover);
+	--ink-hover: var(--warm-white);
 }
 
 :host {

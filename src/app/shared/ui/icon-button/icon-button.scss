@@ -10,11 +10,7 @@
 :host([data-variant="filled"]) {
 	@include control.filled;
 	@include control.second;
-
-	@include control.highlighted {
-		@include control.second-highlighted;
-		--edge: var(--rift-purple);
-	}
+	--edge-hover: var(--rift-purple);
 
 	@include control.filled-disabled;
 }
@@ -29,7 +25,18 @@
 	}
 
 	// Only the icon fades, leaving the focus ring of an `aria-disabled` one.
-	&:is(:disabled, [aria-disabled="true"]) ::ng-deep > * {
+	&:is(#{control.$disabled}) ::ng-deep > * {
 		opacity: 0.4;
+	}
+
+	// Faded GrayText nearly vanishes.
+	@media (forced-colors: active) {
+		&:is(#{control.$disabled}) {
+			color: GrayText;
+
+			::ng-deep > * {
+				opacity: 1;
+			}
+		}
 	}
 }

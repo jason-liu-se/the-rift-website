@@ -8,6 +8,7 @@ $colour-rift-violet-line: #ab65fe;
 $colour-warm-white: #fbfaf5;
 $colour-near-black: #0d0a13;
 $colour-deep-crimson-red: #a82a3c;
+$colour-crimson: #801b34;
 $colour-mauve-grey: #363140;
 $colour-honey: #fddb91;
 $colour-lavender-grey: #d5d0e0;
@@ -26,9 +27,10 @@ $tokens-shared: (
 	second-blue-hover: #c4d8fd,
 	second-blue-hover-ink: #0f1e3b,
 	delete-red: $colour-deep-crimson-red,
+	delete-red-hover: $colour-crimson,
 	// Sections: text on them is warm-white, highlighted words honey
 	section-blue: #152d66,
-	section-crimson: #801b34,
+	section-crimson: $colour-crimson,
 	section-deep-red: #1f0908,
 	section-green: #142c20,
 	section-plum: #3a1d4d,

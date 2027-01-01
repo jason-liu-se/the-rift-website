@@ -11,8 +11,6 @@ $-purple: "%23" + string.slice("#{colours.$colour-rift-purple}", 2);
 $-chevron: url("#{$-svg}'#{$-purple}'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 $-alert: url("#{$-svg}'black'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
 
-$-disabled: ':disabled, [aria-disabled="true"]';
-
 @mixin field-label {
 	display: block;
 	margin: 0 0 var(--space-8);
@@ -71,17 +69,19 @@ $-disabled: ':disabled, [aria-disabled="true"]';
 	}
 
 	@media (hover: hover) {
-		&:hover:not(#{$-disabled}, [readonly]) {
+		&:hover:not(:disabled, [readonly]) {
 			background-color: var(--field-on-blue-hover);
 		}
 	}
 
 	&[aria-invalid="true"] {
 		border-image-source: linear-gradient(var(--error), var(--error));
-		box-shadow: inset 0 0 0 2px var(--error);
+		// Outside the pale fill, so it contrasts with the surface.
+		box-shadow: 0 0 0 2px var(--error);
 	}
 
-	&:is(#{$-disabled}) {
+	// `aria-disabled` isn't styled: such a field can still be edited.
+	&:disabled {
 		border: 2px solid var(--text-soft);
 		border-image: none;
 		background-color: transparent;
@@ -90,6 +90,12 @@ $-disabled: ':disabled, [aria-disabled="true"]';
 
 		&::placeholder {
 			color: var(--text-soft);
+		}
+
+		// Or they'd inherit the soft text colour.
+		option {
+			background-color: var(--field-on-blue);
+			color: var(--field-ink);
 		}
 	}
 
@@ -108,7 +114,7 @@ $-disabled: ':disabled, [aria-disabled="true"]';
 			border-image: none;
 		}
 
-		&:is(#{$-disabled}) {
+		&:disabled {
 			border-color: GrayText;
 			color: GrayText;
 		}
@@ -121,7 +127,9 @@ $-disabled: ':disabled, [aria-disabled="true"]';
 	display: flex;
 	align-items: flex-start;
 	gap: var(--space-8);
-	margin: var(--space-8) 0 0;
+	margin: 0;
+	// Padding, since a margin would collapse into the control's in block layout.
+	padding-block-start: var(--space-8);
 	color: var(--error);
 	font-family: var(--font-body);
 	font-size: 1rem;
@@ -130,7 +138,7 @@ $-disabled: ':disabled, [aria-disabled="true"]';
 	letter-spacing: normal;
 
 	&:empty {
-		margin: 0;
+		padding: 0;
 	}
 
 	&:not(:empty)::before {

@@ -48,16 +48,21 @@ Every colour comes from the palette in `src/theme-colours.scss`.
 
 - `appButton` (`src/app/shared/ui/button/`), on a `<button>` or a link: `main`
   for the page's one main action, `main-outline` for "Read the news" and "Load
-  more", `second` for every other action, `delete` for destroying something. A
-  plain link stays a link (`standalone-link`).
+  more", `second` for every other action, `delete` for destroying something (not
+  on the crimson section). A plain link stays a link (`standalone-link`). Let a
+  row of buttons wrap: two may not fit side by side on a phone with large text.
 - `appIconButton` (`src/app/shared/ui/icon-button/`) for an icon alone, with an
   `aria-label`: `filled`, or `plain` in a bar such as the navbar.
-- `aria-disabled="true"` only looks disabled: ignore the click yourself. Use it
-  instead of `disabled` where the control must keep focus (while sending).
+- `aria-disabled="true"` on a button only looks disabled: ignore the click
+  yourself, and guard the submit handler, since a submit button still submits.
+  Use it instead of `disabled` where the button must keep focus (while sending).
+- A link can't be disabled: leave out its `href` or `routerLink`
+  (`[routerLink]="null"`).
 - Fields use the mixins in `src/_fields.scss` on a real label, input, textarea
   or select, and an element for the error, wired with `aria-describedby`. Set
-  `aria-invalid="true"` on the control, and keep the error element empty until
-  there's a message. Controls reserve room below for their line.
+  `aria-invalid="true"` on the field control, and keep the error element empty
+  until there's a message. Field controls reserve room below for their line. On
+  a failed submit, focus the first invalid field.
 
 ### Pages not yet redesigned, and admin
 
