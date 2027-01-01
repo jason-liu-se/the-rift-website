@@ -25,15 +25,17 @@ export type Theme = 'dark' | 'light';
 @Injectable({ providedIn: 'root' })
 export class ThemeStore {
 	private readonly storage = inject(BrowserStorage);
-	private readonly lightDevice = inject(MediaMatcher).matchMedia(
+	private readonly lightDeviceQuery = inject(MediaMatcher).matchMedia(
 		'(prefers-color-scheme: light)'
 	);
-	private readonly saved = signal(this.readSaved());
-	private readonly device = signal<Theme>(
-		this.lightDevice.matches ? 'light' : 'dark'
+	private readonly savedTheme = signal(this.readSaved());
+	private readonly deviceTheme = signal<Theme>(
+		this.lightDeviceQuery.matches ? 'light' : 'dark'
 	);
 
-	public readonly theme = computed(() => this.saved() ?? this.device());
+	public readonly theme = computed(
+		() => this.savedTheme() ?? this.deviceTheme()
+	);
 
 	constructor() {
 		if (!isPlatformBrowser(inject(PLATFORM_ID))) {
@@ -41,20 +43,20 @@ export class ThemeStore {
 		}
 		const root = inject(DOCUMENT).documentElement;
 		effect(() => (root.dataset['theme'] = this.theme()));
-		fromEvent<MediaQueryListEvent>(this.lightDevice, 'change')
+		fromEvent<MediaQueryListEvent>(this.lightDeviceQuery, 'change')
 			.pipe(takeUntilDestroyed())
 			.subscribe(({ matches }) =>
-				this.device.set(matches ? 'light' : 'dark')
+				this.deviceTheme.set(matches ? 'light' : 'dark')
 			);
 		this.storage
 			.changesFromOtherTabs(STORAGE_KEYS.theme)
 			.pipe(takeUntilDestroyed())
-			.subscribe(() => this.saved.set(this.readSaved()));
+			.subscribe(() => this.savedTheme.set(this.readSaved()));
 	}
 
 	public toggle(): void {
 		const theme: Theme = this.theme() === 'dark' ? 'light' : 'dark';
-		this.saved.set(theme);
+		this.savedTheme.set(theme);
 		this.storage.set('local', STORAGE_KEYS.theme, theme);
 	}
 

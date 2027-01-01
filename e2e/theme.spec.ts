@@ -21,7 +21,15 @@ const CASES: readonly ICase[] = [
 	{ name: 'blocked storage', blocked: true, device: 'light', theme: 'light' }
 ];
 
+/** Each theme's `--page`, so a lost block of tokens fails. */
+const PAGE_COLOURS = { dark: '#1f1b27', light: '#fff2d5' } as const;
+
 const html = (page: Page) => page.locator('html');
+
+const pageColour = (page: Page) =>
+	html(page).evaluate((root) =>
+		getComputedStyle(root).getPropertyValue('--page')
+	);
 
 /** Keeps every theme `<html>` is given, to catch one that flashes by. */
 async function recordThemes(page: Page, testCase: ICase): Promise<void> {
@@ -69,6 +77,9 @@ test.describe('theme', { tag: TAG.desktopOnly }, () => {
 					'data-theme',
 					testCase.theme
 				);
+				expect(await pageColour(page)).toBe(
+					PAGE_COLOURS[testCase.theme]
+				);
 
 				await page.unroute('**/*');
 				await gotoRoute(page, routeFor(path));
@@ -91,17 +102,13 @@ test.describe('theme', { tag: TAG.desktopOnly }, () => {
 		test.use({ javaScriptEnabled: false });
 
 		test('colours follow the device setting', async ({ page }) => {
-			const pageColour = () =>
-				html(page).evaluate((root) =>
-					getComputedStyle(root).getPropertyValue('--page')
-				);
 			await page.goto('/about');
 
 			await page.emulateMedia({ colorScheme: 'dark' });
-			await expect.poll(pageColour).toBe('#1f1b27');
+			await expect.poll(() => pageColour(page)).toBe(PAGE_COLOURS.dark);
 
 			await page.emulateMedia({ colorScheme: 'light' });
-			await expect.poll(pageColour).toBe('#fff2d5');
+			await expect.poll(() => pageColour(page)).toBe(PAGE_COLOURS.light);
 		});
 	});
 });
