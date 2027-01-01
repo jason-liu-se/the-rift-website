@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Portal prototype</title>
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			body {
+				background: #0b1013;
+				color: #fbfaf5;
+				font:
+					18px/1.5 system-ui,
+					sans-serif;
+			}
+			.stage {
+				position: sticky;
+				top: 0;
+				height: 100vh;
+				height: 100lvh;
+				overflow: hidden;
+				isolation: isolate;
+			}
+			.probe {
+				position: fixed;
+				top: 0;
+				width: 0;
+				height: 100vh;
+				height: 100svh;
+				visibility: hidden;
+			}
+			.full,
+			.zoom {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+			}
+			img {
+				position: absolute;
+				max-width: none;
+			}
+			.era,
+			.tint,
+			.wipe {
+				will-change: opacity;
+				opacity: 0;
+			}
+			.wipe {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: 100%;
+				overflow: hidden;
+			}
+			.tint {
+				position: absolute;
+				left: 0;
+				top: 0;
+				opacity: 1;
+			}
+			.wiping .wipe {
+				will-change: transform, opacity;
+				-webkit-mask-image: linear-gradient(
+					transparent,
+					#000 var(--feather)
+				);
+				mask-image: linear-gradient(transparent, #000 var(--feather));
+			}
+			.wiping .tint {
+				will-change: transform;
+			}
+			.zoom,
+			.arrow,
+			.bob,
+			.title,
+			.dust-box {
+				will-change: transform;
+			}
+			.dark {
+				position: absolute;
+				left: -50%;
+				width: 200%;
+				background: #0b1013;
+			}
+			.fade-down,
+			.fade-up {
+				position: absolute;
+				left: -50%;
+				width: 200%;
+			}
+			.fade-down {
+				background: linear-gradient(#0b1013, #0b101300);
+			}
+			.fade-up {
+				background: linear-gradient(#0b101300, #0b1013);
+			}
+			.arrow {
+				position: absolute;
+				pointer-events: none;
+			}
+			.bob {
+				width: 100%;
+				height: 100%;
+				animation: bob 1.5s ease-in-out infinite alternate;
+			}
+			.arrow svg {
+				display: block;
+				width: 100%;
+				height: 100%;
+				overflow: visible;
+				opacity: 0.85;
+			}
+			@keyframes bob {
+				from {
+					transform: translateY(3px) scale(1.03);
+				}
+				to {
+					transform: translateY(-9px) scale(0.9);
+				}
+			}
+			.dust-box {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+			}
+			.dust-box i {
+				position: absolute;
+				opacity: 0;
+				animation: dust var(--d) ease-in-out var(--w) infinite;
+				will-change: transform, opacity;
+			}
+			@keyframes dust {
+				18%,
+				80% {
+					opacity: var(--a);
+				}
+				100% {
+					opacity: 0;
+					transform: translate(var(--x), var(--y));
+				}
+			}
+			.title {
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 11%;
+				padding: 0 16px;
+				text-align: center;
+				font-weight: 700;
+				text-shadow:
+					0 1px 2px #0c2036,
+					0 0 14px #0c2036;
+			}
+			h1 {
+				font-size: min(17.5vw, 16vh);
+				font-weight: 900;
+				line-height: 1.05;
+				white-space: nowrap;
+			}
+			@media (orientation: landscape) {
+				.title {
+					top: 15%;
+				}
+				h1 {
+					font-size: min(11vw, 20vh);
+				}
+			}
+			.bar {
+				position: absolute;
+				z-index: 1;
+				left: 50%;
+				top: 16px;
+				width: min(256px, 70vw);
+				height: 12px;
+				padding: 3px;
+				margin-left: max(-128px, -35vw);
+				background: #17131e;
+				border-radius: 4px;
+				opacity: 0;
+			}
+			.bar i {
+				display: block;
+				height: 100%;
+				background: #ab65fe;
+				transform: scaleX(0);
+				transform-origin: 0 50%;
+			}
+			.sr {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+			}
+			main > section:not(.track) {
+				max-width: 640px;
+				margin: 0 auto;
+				padding: 64px 24px;
+			}
+			section p {
+				margin-top: 16px;
+			}
+			.still {
+				display: none;
+			}
+			.tools {
+				position: fixed;
+				z-index: 10;
+				left: 8px;
+				bottom: max(8px, env(safe-area-inset-bottom));
+				display: flex;
+				flex-direction: column-reverse;
+				align-items: flex-start;
+				gap: 6px;
+				font-size: 15px;
+			}
+			.tools button,
+			.tools select {
+				min-height: 44px;
+				padding: 0 14px;
+				font: inherit;
+				color: #fbfaf5;
+				background: #17131e;
+				border: 2px solid #ab65fe;
+				border-radius: 4px;
+			}
+			.tools :focus-visible {
+				outline: 3px solid #fbfaf5;
+			}
+			.panel {
+				padding: 10px 12px;
+				background: #0d0a13f2;
+				border-radius: 4px;
+				font-variant-numeric: tabular-nums;
+			}
+			.panel[hidden] {
+				display: none;
+			}
+			.panel pre {
+				font: inherit;
+				margin-bottom: 8px;
+			}
+			.panel label {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				min-height: 44px;
+			}
+			.panel input {
+				width: 22px;
+				height: 22px;
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.stage {
+					position: relative;
+				}
+				.era,
+				.wipe,
+				.arrow,
+				.dust-box,
+				.bar,
+				.tools {
+					display: none;
+				}
+				.still {
+					display: block;
+				}
+				.still img {
+					position: static;
+					display: block;
+					width: 100%;
+					height: auto;
+					margin-top: 16px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="probe" aria-hidden="true"></div>
+		<main>
+			<section class="track">
+				<div class="stage">
+					<img
+						class="pic now"
+						fetchpriority="high"
+						alt="Spawn at its final sunset, with a farm and a big house"
+					/>
+					<div class="full era noon"><img class="pic" alt="" /></div>
+					<div class="full era morning">
+						<img class="pic" alt="" />
+					</div>
+					<div class="wipe">
+						<canvas class="tint" aria-hidden="true"></canvas>
+					</div>
+
+					<div class="arrow" aria-hidden="true">
+						<div class="bob">
+							<svg viewBox="0 0 20 16" preserveAspectRatio="none">
+								<path
+									fill="#8a756a"
+									transform="translate(0 1.2)"
+									d="M10 1L1 9l3 3 4-4v7h4V8l4 4 3-3z"
+								/>
+								<path
+									fill="#fff3e2"
+									d="M10 1L1 9l3 3 4-4v7h4V8l4 4 3-3z"
+								/>
+							</svg>
+						</div>
+					</div>
+
+					<div class="portal full">
+						<div class="zoom" data-rate="1">
+							<div class="dark top"></div>
+							<div class="dark bottom"></div>
+							<img
+								class="stone"
+								alt="A dark stone hall with a broken portal in the wall"
+							/>
+							<div class="fade-down"></div>
+							<div class="fade-up"></div>
+						</div>
+						<div class="zoom wide" data-rate="1.3">
+							<img class="near" data-src="pillar-left" alt="" />
+							<img class="near" data-src="pillar-right" alt="" />
+						</div>
+						<div class="zoom braziers">
+							<img class="near" data-src="brazier-left" alt="" />
+							<img class="near" data-src="brazier-right" alt="" />
+						</div>
+					</div>
+					<div class="dust-box" aria-hidden="true"></div>
+
+					<div class="title">
+						<h1>THE RIFT</h1>
+						<p>Built by players. Forged by community.</p>
+					</div>
+					<div class="bar" aria-hidden="true"><i></i></div>
+					<p class="sr">
+						The same valley over time: empty, then with the first
+						builds, then as it looks now.
+					</p>
+				</div>
+			</section>
+			<section class="still">
+				<h2>The same valley over time</h2>
+				<img
+					loading="lazy"
+					src="/portal-prototype/img/valley-morning.webp"
+					alt="Empty"
+				/>
+				<img
+					loading="lazy"
+					src="/portal-prototype/img/valley-noon.webp"
+					alt="With the first builds"
+				/>
+				<img
+					loading="lazy"
+					src="/portal-prototype/img/valley-afternoon.webp"
+					alt="As it looks now"
+				/>
+			</section>
+			<section>
+				<h2>What's The Rift?</h2>
+				<p>
+					A Minecraft SMP where the world is shared and the builds
+					stay. This text is only here so there is something to scroll
+					into after the portal.
+				</p>
+				<p>
+					Seasons run for as long as people keep building. Farms,
+					shops and roads grow around spawn, and each season's map can
+					be downloaded once it ends.
+				</p>
+				<p>
+					Scroll back up to run the sequence in reverse. The Stats
+					button shows frame times and lets you switch off the dust or
+					change how the picture crumbles.
+				</p>
+			</section>
+		</main>
+
+		<div class="tools">
+			<button type="button" class="toggle" aria-expanded="false">
+				Stats
+			</button>
+			<div class="panel" hidden>
+				<pre class="readout"></pre>
+				<label
+					><input type="checkbox" class="dust-on" checked />
+					Dust</label
+				>
+				<label>
+					Crumble
+					<select class="variant">
+						<option value="8">8px squares</option>
+						<option value="24">24px squares</option>
+						<option value="wipe">Soft wipe</option>
+					</select>
+				</label>
+				<button type="button" class="reset">Reset numbers</button>
+			</div>
+		</div>
+
+		<script>
+			const $ = (s) => document.querySelector(s);
+			const clamp = (x) => Math.max(0, Math.min(1, x));
+			const noise = (x, y) =>
+				Math.abs(Math.sin(x * 1.7 + y * 3.1) * 43758.5) % 1;
+			const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+			// The design's scroll positions, as fractions of the window height it was drawn at.
+			const TIMELINES = {
+				tall: {
+					arrow: [0.082, 0.263],
+					title: 0.156,
+					purple: [0.089, 0.385],
+					crumble: [0.474, 0.972],
+					first: [1.238, 1.451],
+					now: [1.594, 1.807],
+					bar: 1.795,
+					zoom: {
+						lead: 0.509,
+						from: 1.286,
+						over: 0.758,
+						by: 5.6,
+						ease: 2.3,
+						fade: 0.7
+					}
+				},
+				wide: {
+					arrow: [0.1, 0.322],
+					title: 0.193,
+					purple: [0.111, 0.478],
+					crumble: [0.589, 1.211],
+					first: [1.544, 1.808],
+					now: [2.008, 2.208],
+					bar: 2.197,
+					zoom: {
+						lead: 0.756,
+						from: 1.441,
+						over: 1.222,
+						by: 6.2,
+						ease: 2.4,
+						fade: 0.72
+					}
+				}
+			};
+			const FEATHER = 96;
+			const PHONE_MAX_WIDTH = 600;
+			// Phone files are crops of the originals: [left edge in the original, width].
+			const VALLEY = { width: 1920, height: 1307, phone: [560, 800] };
+			const STONE = {
+				phone: [360, 1200],
+				holeHeight: 933,
+				holeWidth: 698
+			};
+
+			const ui = {
+				track: $(".track"),
+				stage: $(".stage"),
+				probe: $(".probe"),
+				noon: $(".noon"),
+				morning: $(".morning"),
+				wipe: $(".wipe"),
+				tint: $(".tint"),
+				arrow: $(".arrow"),
+				portal: $(".portal"),
+				zooms: [...document.querySelectorAll(".zoom")],
+				dust: $(".dust-box"),
+				title: $(".title"),
+				bar: $(".bar"),
+				fill: $(".bar i"),
+				nowImg: $(".now")
+			};
+			const options = { dust: true, variant: "8" };
+			let size = null;
+			let crumble = null;
+
+			// Writes a style only when it changes.
+			const written = new Map();
+			function set(el, prop, value) {
+				let mine = written.get(el);
+				if (!mine) written.set(el, (mine = {}));
+				if (mine[prop] === value) return;
+				mine[prop] = value;
+				el.style[prop] = value;
+			}
+
+			function place(el, left, top, width, height) {
+				Object.assign(el.style, {
+					left: `${left}px`,
+					top: `${top}px`,
+					width: `${width}px`,
+					height: height === undefined ? "" : `${height}px`
+				});
+			}
+
+			const source = (el, name) => {
+				const url = `/portal-prototype/img/${name}.webp`;
+				if (el.getAttribute("src") !== url) el.src = url;
+			};
+
+			function layout() {
+				const W = ui.stage.clientWidth;
+				const H = ui.stage.clientHeight;
+				const h = ui.probe.offsetHeight || innerHeight;
+				if (size && size.W === W && size.H === H && size.h === h)
+					return;
+				const tall = W < H;
+				const phone = W < PHONE_MAX_WIDTH;
+				const t = TIMELINES[tall ? "tall" : "wide"];
+				size = { W, H, h, tall, t };
+
+				const valleyScale = Math.max(
+					W / VALLEY.width,
+					((tall ? 1.3 : 1.089) * h) / VALLEY.height
+				);
+				const [cropX, cropW] = phone ? VALLEY.phone : [0, VALLEY.width];
+				const suffix = phone ? "-phone" : "";
+				const names = {
+					now: "afternoon",
+					noon: "noon",
+					morning: "morning"
+				};
+				for (const [key, name] of Object.entries(names)) {
+					const img =
+						key === "now" ? ui.nowImg : ui[key].firstElementChild;
+					source(img, `valley-${name}${suffix}`);
+					place(
+						img,
+						W / 2 - (VALLEY.width / 2 - cropX) * valleyScale,
+						0,
+						cropW * valleyScale
+					);
+				}
+
+				// Stone placement, in the original picture's pixels.
+				const s = tall
+					? Math.max(
+							W / 1920,
+							Math.min(
+								(0.8 * W) / STONE.holeWidth,
+								(0.5 * h) / STONE.holeHeight
+							)
+						)
+					: Math.max((1.197 * W) / 1920, (1.078 * h) / 1080);
+				const left = W / 2 - 960 * s;
+				const top = tall ? 0.945 * h - 1016 * s : -0.0044 * h;
+				const [stoneX, stoneW] = phone ? STONE.phone : [0, 1920];
+				source($(".stone"), `portal-stone${suffix}`);
+				place($(".stone"), left + stoneX * s, top, stoneW * s);
+				const bottom = top + 1080 * s;
+				place($(".dark.top"), -W / 2, top - H, 2 * W, H + 1);
+				place(
+					$(".dark.bottom"),
+					-W / 2,
+					bottom - 1,
+					2 * W,
+					Math.max(0, H - bottom) + H
+				);
+				place($(".fade-down"), -W / 2, top, 2 * W, tall ? 36 : 0);
+				place($(".fade-up"), -W / 2, bottom - 66, 2 * W, tall ? 66 : 0);
+
+				const inStone = (x, y, w) => [left + x * s, top + y * s, w * s];
+				const near = tall
+					? [
+							null,
+							null,
+							[-0.328 * W, 0.818 * h, 0.769 * W],
+							[0.605 * W, 0.836 * h, 0.744 * W]
+						]
+					: [
+							inStone(201, -35, 399),
+							inStone(1313, -35, 531),
+							inStone(-104, 729, 784),
+							inStone(1243, 765, 780)
+						];
+				document.querySelectorAll(".near").forEach((img, i) => {
+					img.style.display = near[i] ? "" : "none";
+					if (!near[i]) return;
+					source(img, `portal-${img.dataset.src}`);
+					place(img, ...near[i]);
+				});
+				$(".braziers").dataset.rate = tall ? "1.8" : "2";
+				const origin = `50% ${(tall ? 0.694 : 0.539) * h}px`;
+				ui.zooms.forEach((z) => (z.style.transformOrigin = origin));
+				ui.dust.style.transformOrigin = origin;
+
+				const hole = {
+					left: left + 613 * s,
+					right: left + 1311 * s,
+					top: top + 83 * s,
+					bottom: top + 1016 * s
+				};
+				size.hole = hole;
+				const holeW = hole.right - hole.left;
+				const holeH = hole.bottom - hole.top;
+				size.arrow = [holeW * 0.4, holeH * 0.14];
+				place(
+					ui.arrow,
+					W / 2 - holeW * 0.2,
+					hole.bottom - holeH * 0.24,
+					...size.arrow
+				);
+				ui.arrow.firstElementChild.firstElementChild.style.transform =
+					"perspective(260px) rotateX(45deg)";
+
+				const pin = Math.max(t.bar, t.zoom.from + t.zoom.over) * h;
+				ui.track.style.height = still.matches ? "" : `${pin + H}px`;
+				ui.wipe.style.height = `${H + FEATHER}px`;
+				ui.wipe.style.setProperty("--feather", `${FEATHER}px`);
+				makeDust();
+				crumble = null;
+				buildSoon();
+			}
+
+			function makeDust() {
+				const { W, H, hole, tall } = size;
+				ui.dust.replaceChildren();
+				if (!options.dust || still.matches) return;
+				const count = tall ? 24 : 40;
+				for (let i = 0, n = 0; i < count && n < 1000; n++) {
+					const x = noise(n, 1) * W;
+					const y = noise(n, 2) * H;
+					const inHole =
+						x > hole.left - 30 &&
+						x < hole.right + 30 &&
+						y > hole.top - 30 &&
+						y < hole.bottom + 30;
+					if (inHole) continue;
+					i++;
+					const px = 2 + Math.round(noise(n, 3) * 4);
+					const dot = document.createElement("i");
+					dot.style.cssText = `left:${x}px;top:${y}px;width:${px}px;height:${px}px;
+                        background:${noise(n, 4) > 0.7 ? "#e8dcc4" : "#dcebf2"};
+                        --a:${0.4 + noise(n, 5) * 0.45};--x:${noise(n, 6) * 60 - 30}px;
+                        --y:${noise(n, 7) * 140 - 70}px;--d:${14 + noise(n, 8) * 9}s;
+                        --w:-${noise(n, 9) * 15}s`;
+					ui.dust.append(dot);
+				}
+			}
+
+			// The purple picture is drawn once. Crumbling only clears (or puts back) the squares
+			// that changed since the last step.
+			function buildCrumble() {
+				const img = ui.nowImg;
+				if (
+					crumble ||
+					still.matches ||
+					!img.complete ||
+					!img.naturalWidth
+				)
+					return;
+				const { W, H, hole } = size;
+				// In eighths, so an 8px square is a whole number of canvas pixels.
+				const d =
+					Math.ceil(Math.min(1.5, devicePixelRatio || 1) * 8) / 8;
+				const copy = document.createElement("canvas");
+				const canvas = ui.tint;
+				copy.width = canvas.width = Math.round(W * d);
+				copy.height = canvas.height = Math.round(H * d);
+				canvas.style.width = `${W}px`;
+				canvas.style.height = `${H}px`;
+				const g = copy.getContext("2d");
+				g.setTransform(d, 0, 0, d, 0, 0);
+				g.drawImage(
+					img,
+					img.offsetLeft,
+					img.offsetTop,
+					img.offsetWidth,
+					img.offsetHeight
+				);
+				for (const [mode, colour] of [
+					["color", "#a30cf0"],
+					["multiply", "#c48ae6"]
+				]) {
+					g.globalCompositeOperation = mode;
+					g.fillStyle = colour;
+					g.fillRect(0, 0, W, H);
+				}
+				const ctx = canvas.getContext("2d");
+				ctx.drawImage(copy, 0, 0);
+
+				const cell = options.variant === "24" ? 24 : 8;
+				const cells = [];
+				if (options.variant !== "wipe") {
+					const end = Math.min(H, hole.bottom);
+					for (let y = 0; y < H; y += cell) {
+						const row =
+							clamp((y - hole.top) / (end - hole.top)) * 0.86;
+						for (let x = 0; x < W; x += cell) {
+							cells.push([
+								row + noise(x, y) * 0.14,
+								x * d,
+								y * d
+							]);
+						}
+					}
+					cells.sort((a, b) => a[0] - b[0]);
+				}
+				const picture = ctx.createPattern(copy, "no-repeat");
+				crumble = { picture, ctx, cells, side: cell * d, cleared: 0 };
+				ui.stage.classList.toggle("wiping", options.variant === "wipe");
+			}
+
+			let building = 0;
+			function buildSoon() {
+				cancelAnimationFrame(building);
+				ui.nowImg
+					.decode()
+					.catch(() => {})
+					.then(() => {
+						building = requestAnimationFrame(() => {
+							buildCrumble();
+							request();
+						});
+					});
+			}
+
+			function drawCrumble(progress) {
+				const { ctx, picture, cells, side } = crumble;
+				if (options.variant === "wipe") {
+					// Covers the same stretch as the squares: from the top of the opening to its bottom.
+					const from = size.hole.top - FEATHER;
+					const edge =
+						from +
+						(Math.min(size.H, size.hole.bottom) - from) * progress;
+					set(ui.wipe, "transform", `translate3d(0,${edge}px,0)`);
+					set(ui.tint, "transform", `translate3d(0,${-edge}px,0)`);
+					return;
+				}
+				set(ui.wipe, "transform", "none");
+				set(ui.tint, "transform", "none");
+				// One draw call per step: a call for each square is slow, above all when putting back.
+				const clear = new Path2D();
+				const restore = new Path2D();
+				const from = crumble.cleared;
+				let i = from;
+				while (
+					progress > 0 &&
+					i < cells.length &&
+					cells[i][0] <= progress
+				) {
+					clear.rect(cells[i][1], cells[i][2], side, side);
+					i++;
+				}
+				while (i > 0 && (cells[i - 1][0] > progress || progress <= 0)) {
+					const [, x, y] = cells[--i];
+					restore.rect(x, y, side, side);
+				}
+				if (i !== from) {
+					ctx.globalCompositeOperation =
+						i > from ? "destination-out" : "source-over";
+					ctx.fillStyle = i > from ? "#000" : picture;
+					ctx.fill(i > from ? clear : restore);
+				}
+				crumble.cleared = i;
+			}
+
+			let arrowStep = 0;
+			function crackArrow(q) {
+				const step = Math.round(q * 20);
+				const key = `${step}/${size.W}/${size.H}`;
+				if (key === arrowStep) return;
+				arrowStep = key;
+				const [w, h] = size.arrow;
+				let path = "";
+				for (let y = -16; y < h + 16; y += 8) {
+					for (let x = 0; x < w; x += 8) {
+						const gone =
+							clamp(1 - y / h) * 0.7 + noise(x, y) * 0.3 <=
+							step / 20;
+						if (!gone) path += `M${x} ${y}h8v8h-8z`;
+					}
+				}
+				ui.arrow.style.clipPath = step
+					? `path("${path || "M0 0z"}")`
+					: "";
+				ui.arrow.style.visibility = step >= 20 ? "hidden" : "";
+			}
+
+			function update() {
+				if (still.matches) return;
+				const { t, h } = size;
+				const u = Math.max(0, scrollY - ui.track.offsetTop) / h;
+				const span = ([a, b]) => clamp((u - a) / (b - a));
+				const gone = span(t.crumble);
+				const first = span(t.first);
+				const now = span(t.now);
+				const purple = span(t.purple);
+
+				const z = t.zoom;
+				const p = clamp(
+					(u < t.bar ? (u * z.lead) / t.bar : u - z.from) / z.over
+				);
+				const scale = 1 + z.by * Math.pow(p, z.ease);
+				const portal = 1 - clamp((p - z.fade) / 0.2);
+				set(ui.portal, "opacity", portal.toFixed(3));
+				set(ui.portal, "visibility", portal > 0 ? "visible" : "hidden");
+				for (const el of ui.zooms) {
+					const s = 1 + (scale - 1) * Number(el.dataset.rate || 1);
+					set(el, "transform", `scale(${s.toFixed(4)})`);
+				}
+
+				const dust = Math.min(
+					clamp((2.9 - scale) / 1.1),
+					clamp((t.bar - u) / 0.2),
+					portal
+				);
+				set(ui.dust, "opacity", dust.toFixed(3));
+				set(ui.dust, "display", dust > 0 ? "" : "none");
+				set(ui.dust, "transform", `scale(${scale.toFixed(4)})`);
+
+				const title = 1 - clamp(u / t.title);
+				set(ui.title, "opacity", title.toFixed(3));
+				set(ui.title, "visibility", title > 0 ? "visible" : "hidden");
+				crackArrow(span(t.arrow));
+
+				let shown = 0;
+				const drawing = crumble && gone < 1 && (gone > 0 || purple > 0);
+				if (drawing) {
+					shown = gone > 0 ? 1 : Math.pow(purple, 1.4);
+					drawCrumble(gone);
+				}
+				set(ui.wipe, "opacity", shown.toFixed(3));
+				// Until the canvas is ready, the empty valley fades in instead of crumbling.
+				const empty = gone > 0 && crumble ? 1 : gone;
+				set(ui.morning, "opacity", (empty * (1 - first)).toFixed(3));
+				set(ui.noon, "opacity", (first > 0 ? 1 - now : 0).toFixed(3));
+
+				const bar = clamp(u / 0.06) * (1 - clamp((u - t.bar) / 0.1));
+				set(ui.bar, "opacity", bar.toFixed(3));
+				set(
+					ui.fill,
+					"transform",
+					`scaleX(${clamp(u / t.bar).toFixed(4)})`
+				);
+			}
+
+			// Frame numbers. Only frames during scrolling count towards worst and the percentage.
+			const stats = {
+				frames: 0,
+				slow: 0,
+				worst: 0,
+				current: 0,
+				js: 0,
+				worstJs: 0
+			};
+			const SCROLL_IDLE_MS = 150;
+			const panel = $(".panel");
+			let frame = 0;
+			let last = 0;
+			let scrolledAt = -Infinity;
+			let shownAt = 0;
+			let dirty = false;
+
+			function request() {
+				dirty = true;
+				if (!frame) frame = requestAnimationFrame(tick);
+			}
+
+			function tick(time) {
+				frame = 0;
+				const scrolling =
+					performance.now() - scrolledAt < SCROLL_IDLE_MS;
+				if (last) {
+					stats.current = time - last;
+					if (scrolling) {
+						stats.frames++;
+						if (stats.current > 20) stats.slow++;
+						stats.worst = Math.max(stats.worst, stats.current);
+					}
+				}
+				if (dirty) {
+					dirty = false;
+					const before = performance.now();
+					update();
+					stats.js = performance.now() - before;
+					if (scrolling)
+						stats.worstJs = Math.max(stats.worstJs, stats.js);
+				}
+				if (!panel.hidden && time - shownAt > 250) {
+					shownAt = time;
+					show();
+				}
+				if (scrolling || !panel.hidden) {
+					last = time;
+					frame = requestAnimationFrame(tick);
+				} else {
+					last = 0;
+				}
+			}
+
+			function show() {
+				const slow = stats.frames
+					? (100 * stats.slow) / stats.frames
+					: 0;
+				$(".readout").textContent = [
+					`Frame now: ${stats.current.toFixed(1)} ms`,
+					`Worst scrolling: ${stats.worst.toFixed(1)} ms`,
+					`Over 20 ms: ${slow.toFixed(1)}% of ${stats.frames}`,
+					`Script: ${stats.js.toFixed(1)} ms, worst ${stats.worstJs.toFixed(1)}`,
+					`Pixel ratio: ${devicePixelRatio.toFixed(2)}`,
+					`Canvas: ${ui.tint.width} x ${ui.tint.height}`,
+					`Window: ${size.W} x ${size.h}`
+				].join("\n");
+			}
+
+			const reset = () =>
+				Object.assign(stats, {
+					frames: 0,
+					slow: 0,
+					worst: 0,
+					worstJs: 0
+				});
+			window.portalStats = stats;
+
+			$(".toggle").addEventListener("click", (e) => {
+				panel.hidden = !panel.hidden;
+				e.currentTarget.setAttribute(
+					"aria-expanded",
+					String(!panel.hidden)
+				);
+				last = 0;
+				request();
+			});
+			$(".reset").addEventListener("click", reset);
+			$(".dust-on").addEventListener("change", (e) => {
+				options.dust = e.target.checked;
+				makeDust();
+				written.delete(ui.dust);
+				reset();
+				request();
+			});
+			$(".variant").addEventListener("change", (e) => {
+				options.variant = e.target.value;
+				crumble = null;
+				buildCrumble();
+				reset();
+				request();
+			});
+
+			// ?dust=0&crumble=24|wipe preselects a variant.
+			const query = new URLSearchParams(location.search);
+			options.dust = query.get("dust") !== "0";
+			options.variant = ["24", "wipe"].includes(query.get("crumble"))
+				? query.get("crumble")
+				: "8";
+			$(".dust-on").checked = options.dust;
+			$(".variant").value = options.variant;
+
+			addEventListener(
+				"scroll",
+				() => {
+					scrolledAt = performance.now();
+					request();
+				},
+				{ passive: true }
+			);
+			const relayout = () => {
+				layout();
+				request();
+			};
+			addEventListener("resize", relayout);
+			still.addEventListener("change", () => {
+				size = null;
+				relayout();
+			});
+			relayout();
+		</script>
+	</body>
+</html>
