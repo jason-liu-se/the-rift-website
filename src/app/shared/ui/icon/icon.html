@@ -1,0 +1,36 @@
+@for (shape of appIcon(); track $index) { @let attributes = shape[1]; @switch
+(shape[0]) { @case ('path') {
+<svg:path [attr.d]="attributes['d']" />
+} @case ('circle') {
+<svg:circle
+	[attr.cx]="attributes['cx']"
+	[attr.cy]="attributes['cy']"
+	[attr.r]="attributes['r']"
+	[attr.fill]="attributes['fill']"
+/>
+} @case ('ellipse') {
+<svg:ellipse
+	[attr.cx]="attributes['cx']"
+	[attr.cy]="attributes['cy']"
+	[attr.rx]="attributes['rx']"
+	[attr.ry]="attributes['ry']"
+/>
+} @case ('line') {
+<svg:line
+	[attr.x1]="attributes['x1']"
+	[attr.y1]="attributes['y1']"
+	[attr.x2]="attributes['x2']"
+	[attr.y2]="attributes['y2']"
+/>
+} @case ('polyline') {
+<svg:polyline [attr.points]="attributes['points']" />
+} @case ('rect') {
+<svg:rect
+	[attr.x]="attributes['x']"
+	[attr.y]="attributes['y']"
+	[attr.width]="attributes['width']"
+	[attr.height]="attributes['height']"
+	[attr.rx]="attributes['rx']"
+	[attr.ry]="attributes['ry']"
+/>
+} } }
