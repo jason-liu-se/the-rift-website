@@ -44,6 +44,21 @@ Every colour comes from the palette in `src/theme-colours.scss`.
 - Icons are `@lucide/angular`, one import per icon
   (`<svg lucideArrowRight></svg>`), without a wrapper.
 
+#### Controls
+
+- `appButton` (`src/app/shared/ui/button/`), on a `<button>` or a link: `main`
+  for the page's one main action, `main-outline` for "Read the news" and "Load
+  more", `second` for every other action, `delete` for destroying something. A
+  plain link stays a link (`standalone-link`).
+- `appIconButton` (`src/app/shared/ui/icon-button/`) for an icon alone, with an
+  `aria-label`: `filled`, or `plain` in a bar such as the navbar.
+- `aria-disabled="true"` only looks disabled: ignore the click yourself. Use it
+  instead of `disabled` where the control must keep focus (while sending).
+- Fields use the mixins in `src/_fields.scss` on a real label, input, textarea
+  or select, and an element for the error, wired with `aria-describedby`. Set
+  `aria-invalid="true"` on the control, and keep the error element empty until
+  there's a message. Controls reserve room below for their line.
+
 ### Pages not yet redesigned, and admin
 
 They use the SCSS variables (which `src/theme.scss` builds the Material theme
