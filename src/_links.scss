@@ -1,0 +1,51 @@
+// The redesign's two kinds of link. Both take their colour from custom
+// properties or the text around them, so coloured sections need no variant.
+
+// A link on its own, optionally with an icon after the text. The line is a
+// border, which forced colours keep (a background would be repainted).
+@mixin standalone-link {
+	position: relative;
+	// Not flex: the icon follows the last word when the text wraps.
+	display: inline-block;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding-block: var(--space-8);
+	color: inherit;
+	text-decoration: none;
+
+	> svg {
+		display: inline-block;
+		margin-inline-start: var(--space-4);
+		vertical-align: middle;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		bottom: 3px;
+		border-top: 5px solid;
+		border-radius: var(--radius-line);
+		clip-path: inset(0 100% 0 0);
+		pointer-events: none;
+	}
+
+	&:hover::after,
+	&:focus-visible::after {
+		clip-path: inset(0);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		&::after {
+			transition: clip-path 0.25s ease-out;
+		}
+	}
+}
+
+// A link inside a sentence.
+@mixin inline-link {
+	color: var(--highlight);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}

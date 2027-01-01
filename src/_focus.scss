@@ -1,0 +1,12 @@
+// The redesign's focus ring. The corners have no specificity, so an element's
+// own radius wins and the ring follows it.
+@mixin focus-ring {
+	&:focus-visible {
+		outline: 3px solid var(--focus);
+		outline-offset: 3px;
+	}
+
+	:where(&:focus-visible) {
+		border-radius: var(--radius);
+	}
+}

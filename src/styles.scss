@@ -1,10 +1,13 @@
 @use "@angular/cdk";
 @use "./font-sizes" as *;
 @use "./fonts";
+@use "./redesigned";
 
 @include cdk.a11y-visually-hidden();
 
-*:not(html) {
+// Old pages only: `.redesigned` areas inherit their font instead. `:where`
+// keeps the specificity what it was.
+*:not(html, :where(.redesigned, .redesigned *)) {
 	font-family:
 		Calibri,
 		Candara,
