@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>News post</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tilt+Warp&amp;family=Figtree:wght@400..700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#c9b4f5}a:hover{color:#f8c27a}
+h1,h2,h3,h4,p{margin:0;text-wrap:pretty}
+.d{font-size:18px;line-height:1.5;color:#b8bdd4;max-width:72ch}
+.ln{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:18px;font-weight:600;text-decoration:none;transition:color .2s ease-out;border-radius:2px;align-self:flex-start}
+.ln .tx{padding-bottom:3px;background:linear-gradient(#f8c27a,#f8c27a) var(--o,0%) 100%/0% 2px no-repeat;transition:background-size .15s ease-in}
+.ln:hover{color:#f8c27a!important}.ln:hover .tx{background-size:100% 2px;transition:background-size .25s ease-out}
+.ar{flex:none;display:block;transition:transform .2s ease-out}.ln:hover .ar{transform:translateX(3px)}
+.pk{position:relative;display:block;text-decoration:none;color:#f3ece1;border-radius:4px;background:var(--c);box-shadow:0 6px 0 var(--e);transition:background-color .15s ease-out}
+.pk:hover{color:#fff8ee}.pk:hover,.pk.hv{background:var(--l)}
+.pk img{transition:filter .15s ease-out}.pk:hover img,.pk.hv img{filter:brightness(1.18)}
+.pk .ft{background:linear-gradient(to top,var(--c),transparent);transition:opacity .15s ease-out}.pk .ft2{background:linear-gradient(to top,var(--l),transparent);opacity:0;transition:opacity .15s ease-out}.pk:hover .ft2,.pk.hv .ft2{opacity:1}
+@property --an{syntax:"<angle>";inherits:false;initial-value:135deg}
+@keyframes turn{from{--an:-225deg}to{--an:135deg}}
+.pk:focus-visible{outline:none}.pk::before{content:"";position:absolute;inset:-6px -6px -12px;border-radius:8px;padding:3px;opacity:0;pointer-events:none;--an:135deg;background:conic-gradient(from var(--an),#d9c8ff,#b06be0,#e06ad2,#b06be0,#d9c8ff);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.pk:focus-visible::before,.pk.foc::before{opacity:1}.pk:focus-visible::before{animation:turn .7s cubic-bezier(.2,.8,.2,1)}
+.ln:focus-visible{outline:3px solid #b06be0;outline-offset:3px}
+.sl{position:absolute;display:block;color:#fff8ee;text-decoration:none;outline:none}.sl:hover{color:#fff8ee}
+.sl img,.sl .sh{transition:filter .15s ease-out,opacity .15s ease-out}
+.sw:not(.fx):hover .sl:not(:hover) img,.sw.fx .sl:not(.hv):not(.foc) img{filter:brightness(.62)}.sw .sl:hover img,.sw .sl.hv img{filter:brightness(1.15)}
+.sl .rg{opacity:0}.sl:focus-visible .rg,.sl.foc .rg{opacity:1}
+.stg{position:relative;overflow:hidden;border-radius:4px;background:#1d233a;box-shadow:0 0 0 2px #303859}
+.bg{position:absolute;inset:0;pointer-events:none}.stg .tr{position:absolute;pointer-events:auto;width:44px;height:44px;padding:0;border:0;border-radius:4px;background:#303859;color:#f3ece1;display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease-out}.tr:hover{background:#4f5a8c}
+.dim{position:absolute;inset:0;background:#0e1222;opacity:0;visibility:hidden;transition:opacity .16s ease-in,visibility 0s .16s}.open .dim{opacity:.74;visibility:visible;transition:opacity .26s ease-out}
+.dl{position:absolute;box-sizing:border-box;color:#f3ece1;visibility:hidden}
+.pop{opacity:0;transform:scale(.12);transition:transform .16s ease-in,opacity .12s ease-in .04s,visibility 0s .16s}.open .pop{opacity:1;transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.85,.25,1),opacity .12s ease-out}
+.nt .pop{transform:none}
+.cut{inset:0;transition:visibility 0s .2s}.open .cut{visibility:visible;transition:none}
+.cp{position:absolute;inset:0;clip-path:var(--c);transition:clip-path .2s ease-in}.open .cp{clip-path:var(--o);transition:clip-path .38s cubic-bezier(.2,.8,.2,1)}
+.fd{opacity:0;transition:opacity .08s ease-in}.open .fd{opacity:1;transition:opacity .18s ease-out .14s}
+.x{position:absolute;width:44px;height:44px;padding:0;border:0;border-radius:2px;display:grid;place-items:center;cursor:pointer;color:#f3ece1;background:transparent;transition:background-color .15s ease-out}.x:hover{background:var(--h)}
+.bt{font:700 18px/1.2 Figtree,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,color .15s ease-out}
+.bm{background:#f2a33a;color:#22140a}.bm:hover{background:#ffd88a;color:#1d233a}.br{background:#a83a4c;color:#fff3ec}.br:hover{background:#f3aeb2;color:#3a0f18}.bs{background:var(--s);color:#f3ece1}.bs:hover{background:var(--h);color:#fff8ee}
+.bt:focus-visible,.x:focus-visible,.tr:focus-visible{outline:3px solid #b98af0;outline-offset:3px}
+.tl{position:absolute;display:flex;pointer-events:none}
+.ti{display:grid;grid-template-rows:1fr;animation:tg .3s cubic-bezier(.2,.85,.25,1);transition:grid-template-rows .2s ease-in,opacity .16s ease-in}.ti.bye{grid-template-rows:0fr;opacity:0}
+.ti>div{min-height:0;overflow:hidden}
+@keyframes tg{from{grid-template-rows:0fr}}
+.tb{pointer-events:auto;position:relative;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 8px 8px 16px;font-size:18px;font-weight:600;color:var(--t);background:var(--b);transition:transform .2s ease-in}
+.up .tb{animation:tu .34s cubic-bezier(.2,.85,.25,1)}@keyframes tu{from{transform:translateY(80px)}}
+.rt .tb{animation:tr .34s cubic-bezier(.2,.85,.25,1)}@keyframes tr{from{transform:translateX(100%)}}.rt .bye .tb{transform:translateX(100%)}.rt .bye{opacity:1!important}
+.dn .tb{animation:td .34s cubic-bezier(.2,.85,.25,1)}@keyframes td{from{transform:translateY(-80px)}}
+.tb .m{flex:1;line-height:1.35}.tb svg{flex:none;display:block}.tb .dr{stroke-dasharray:24;animation:tk .3s ease-out .2s backwards}@keyframes tk{from{stroke-dashoffset:24}}
+.tb .x{position:relative;flex:none;color:inherit}
+.tk{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:700;color:var(--a);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:18px;transition:text-decoration-thickness .15s;white-space:nowrap}.tk:hover{text-decoration-thickness:2px;color:var(--t)}.tk:focus-visible{outline:3px solid #b98af0;outline-offset:1px;border-radius:2px}
+.bw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .2s ease-in}.bw.on{grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.2,.85,.25,1)}.bw>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .2s}.bw.on>div{visibility:visible;transition:none}
+.ln2{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:700 17px/1.2 Figtree,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer;white-space:nowrap}.ln2:hover{text-decoration-thickness:2px}.ln2:focus-visible{outline:3px solid #b98af0;outline-offset:-1px;border-radius:2px}
+.bn{box-sizing:border-box;min-height:48px;font-size:17px;font-weight:600;line-height:1.35}.bn svg{flex:none;display:block}
+.rgx{animation:sp 1.1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.half{position:absolute;inset:0;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.busy .h1{transform:translate(6px,0)}.busy .h2{transform:translate(-6px,0)}.pv.busy .h1{transform:translate(0,6px)}.pv.busy .h2{transform:translate(0,-6px)}
+.bt.am{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:136px}.busy .bt.am{background:#303859;color:#f3ece1;cursor:default}
+.md{font-size:18px;line-height:1.6;overflow-wrap:break-word}.ph .md{font-size:17px}
+.md>*{margin:16px 0 0}.md>:first-child{margin-top:0}.md p{text-wrap:pretty}
+.md h1,.md h2,.md h3{font-family:'Tilt Warp',sans-serif;font-weight:400;line-height:1.25;margin-top:32px}.md h1,.md h2{font-size:21px}.md h3{font-size:18px}.md h4,.md h5,.md h6{font-size:inherit;font-weight:700;margin-top:24px}
+.ph .md h1,.ph .md h2{font-size:20px}.md :is(h1,h2,h3,h4,h5,h6)+*{margin-top:8px}
+.md a,.pt a{color:#c9b4f5;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.md a:hover,.pt a:hover{color:#f8c27a}
+.md del{color:#b8bdd4}
+.md ul,.md ol{padding-left:28px}.md li{margin-top:8px}.md li>:is(ul,ol){margin-top:0}.md li>p{margin:0}.md li::marker{color:#c9b4f5;font-weight:700}
+.md li:has(>input){list-style:none}.md li>input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0 8px 0 -28px;vertical-align:-4px;border-radius:2px;background:#303859}.md li>input:checked{background:#c9b4f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d233a' stroke-width='3.5'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.md img{display:block;max-width:100%;max-height:560px;width:auto;height:auto;border-radius:2px;margin:8px 0}.md p>img:only-child{margin:24px 0 8px}
+.md blockquote>*{margin:12px 0 0}.md blockquote>:first-child{margin-top:0}
+.md code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:#181d33;border-radius:2px;padding:2px 6px}.md pre{background:#181d33;border-radius:2px;padding:16px;overflow-x:auto}.md pre code{padding:0;background:none}
+.md table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.md th,.md td{padding:8px 24px 8px 16px;text-align:left}.md th{background:#303859;font-weight:700}.md tbody tr:nth-child(even){background:#2a3250}
+.md hr{border:0;margin:32px 0}
+.pt{font-family:'Tilt Warp',sans-serif;font-weight:400;font-size:24px;line-height:1.2;overflow-wrap:break-word}.ph .pt{font-size:22px}.pt strong{font-weight:400;color:#d9c8ff}.pt code{font-size:.85em}
+.md blockquote{background:#181d33;border-radius:2px;padding:16px 24px;font-weight:600;margin-top:24px}
+.md hr{height:2px;background:#3a4468}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 3408px; box-sizing: border-box; padding: 64px; background: #1d233a; color: #f3ece1; font-family: Figtree, sans-serif; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="font-family: 'Tilt Warp', sans-serif; font-weight: 400; font-size: 40px; line-height: 1.2; ">News post</h1><p class="d">Round bullets, the quote in a darker space, and nothing drawn on the photos.</p></div><div style="display: grid; grid-template-columns: 752px 390px; gap: 96px; align-items: start"><div style="display: flex; flex-direction: column; gap: 24px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 4px"><h2 style="font-family: 'Tilt Warp', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2; ">A typical post</h2><p class="d">With a banner image. An example, not a real post.</p></div><article class="" style="border-radius: 4px; background: #262f58; box-shadow: 0 6px 0 #161c38"><div style="position: relative; border-radius: 4px 4px 0 0; overflow: hidden"><img class="" src="../images/old-hillside-house-1200.jpg" alt="A house on a hill at night, windows lit" style="display: block; object-fit: cover; width: 100%; height: 336px; object-position: 50% 45%"><div class="ft" style="position: absolute; left: 0; right: 0; bottom: -1px; height: 160px; background: linear-gradient(to top, #262f58 8%, #262f5800)"></div></div><div style="position: relative; padding: 0 32px 32px; margin-top: -16px"><h3 class="pt">One new rule about farms</h3><p style="font-size: 16px; line-height: 1.5; color: #c0c6e2; margin-top: 4px">Posted on October 3</p><div class="md" style="margin-top: 16px"><p>We&#39;re adding one rule, because lag has been rough near spawn lately:</p>
+<blockquote>
+<p>Build big farms at least 200 blocks from spawn.</p>
+</blockquote>
+<h2>What&#39;s fine anywhere</h2>
+<ul>
+<li>A few crops</li>
+<li>A little animal pen</li>
+<li>Anything you&#39;d call a garden</li>
+</ul>
+<p><img src="../images/old-spawn-walkway.jpg" alt="A path near spawn"></p>
+<h2>Already have a big one near spawn?</h2>
+<p>Don&#39;t worry about tearing it down.</p>
+<ol>
+<li>Ping an admin on Discord</li>
+<li>We&#39;ll figure it out <strong>together</strong></li>
+</ol>
+<p>That&#39;s it. Everything else stays the same. <a href="https://discord.com">The full rules are on Discord.</a></p>
+</div></div></article></div><div style="display: flex; flex-direction: column; gap: 24px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 4px"><h2 style="font-family: 'Tilt Warp', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2; ">On a phone</h2><p class="d">The same post at 390px wide.</p></div><div style="padding: 0 24px"><article class="ph" style="border-radius: 4px; background: #262f58; box-shadow: 0 6px 0 #161c38"><div style="position: relative; border-radius: 4px 4px 0 0; overflow: hidden"><img class="" src="../images/old-hillside-house-1200.jpg" alt="A house on a hill at night, windows lit" style="display: block; object-fit: cover; width: 100%; height: 224px; object-position: 50% 45%"><div class="ft" style="position: absolute; left: 0; right: 0; bottom: -1px; height: 120px; background: linear-gradient(to top, #262f58 8%, #262f5800)"></div></div><div style="position: relative; padding: 0 24px 24px; margin-top: -16px"><h3 class="pt">One new rule about farms</h3><p style="font-size: 16px; line-height: 1.5; color: #c0c6e2; margin-top: 4px">Posted on October 3</p><div class="md" style="margin-top: 16px"><p>We&#39;re adding one rule, because lag has been rough near spawn lately:</p>
+<blockquote>
+<p>Build big farms at least 200 blocks from spawn.</p>
+</blockquote>
+<h2>What&#39;s fine anywhere</h2>
+<ul>
+<li>A few crops</li>
+<li>A little animal pen</li>
+<li>Anything you&#39;d call a garden</li>
+</ul>
+<p><img src="../images/old-spawn-walkway.jpg" alt="A path near spawn"></p>
+<h2>Already have a big one near spawn?</h2>
+<p>Don&#39;t worry about tearing it down.</p>
+<ol>
+<li>Ping an admin on Discord</li>
+<li>We&#39;ll figure it out <strong>together</strong></li>
+</ol>
+<p>That&#39;s it. Everything else stays the same. <a href="https://discord.com">The full rules are on Discord.</a></p>
+</div></div></article></div></div></div><div style="display: grid; grid-template-columns: 752px 464px; gap: 96px; align-items: start"><div style="display: flex; flex-direction: column; gap: 24px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 4px"><h2 style="font-family: 'Tilt Warp', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2; ">Everything markdown can do</h2><p class="d">No banner on this one, so it&#39;s the plain slab.</p></div><article class="" style="border-radius: 4px; background: #252c47; box-shadow: 0 6px 0 #141a2e; padding: 32px"><h3 class="pt">Everything <strong>markdown</strong> can do</h3><p style="font-size: 16px; line-height: 1.5; color: #b8bdd4; margin-top: 4px">Posted on October 1</p><div class="md" style="margin-top: 16px"><h1>A big heading</h1>
+<p>Some <strong>bold</strong>, some <em>italics</em>, some <del>crossed out</del>, a command like <code>/spawn</code>, and <a href="https://riftsmp.ca">a link</a>.</p>
+<h2>A medium heading</h2>
+<ul>
+<li>One thing</li>
+<li>Another thing<ul>
+<li>with something under it</li>
+<li>and one more</li>
+</ul>
+</li>
+<li><input checked="{{ true }}" disabled="{{ true }}" type="checkbox"> A box that&#39;s ticked</li>
+<li><input disabled="{{ true }}" type="checkbox"> A box that isn&#39;t</li>
+</ul>
+<h3>A small heading</h3>
+<blockquote>
+<p>A quote can run over two paragraphs.</p>
+<p>It can hold a list too:</p>
+<ul>
+<li>like this</li>
+</ul>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Season</th>
+<th>Minecraft</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Season 7</td>
+<td>1.21.11</td>
+</tr>
+<tr>
+<td>Season 6</td>
+<td>1.20</td>
+</tr>
+</tbody></table>
+<pre><code>/gamerule keepInventory
+</code></pre>
+<hr>
+<ol start="3">
+<li>Lists can start</li>
+<li>from any number</li>
+</ol>
+<p>A photo in the middle of a sentence <img src="../images/old-lit-roads.jpg" alt="Lit roads at night"> still behaves.</p>
+</div></article></div><div style="display: flex; flex-direction: column; gap: 24px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 4px"><h2 style="font-family: 'Tilt Warp', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2; ">What was typed</h2><p class="d">The content field, exactly as it was written.</p></div><pre style="margin: 0; border-radius: 4px; background: #181d33; padding: 24px; font: 400 15px/1.6 ui-monospace, Consolas, monospace; color: #cdd1e4; white-space: pre-wrap; overflow-wrap: anywhere"># A big heading
+
+Some **bold**, some *italics*, some ~~crossed out~~, a command like `/spawn`, and [a link](https://riftsmp.ca).
+
+## A medium heading
+
+- One thing
+- Another thing
+  - with something under it
+  - and one more
+- [x] A box that&#x27;s ticked
+- [ ] A box that isn&#x27;t
+
+### A small heading
+
+&gt; A quote can run over two paragraphs.
+&gt;
+&gt; It can hold a list too:
+&gt;
+&gt; - like this
+
+| Season | Minecraft |
+| --- | --- |
+| Season 7 | 1.21.11 |
+| Season 6 | 1.20 |
+
+```
+/gamerule keepInventory
+```
+
+---
+
+3. Lists can start
+4. from any number
+
+A photo in the middle of a sentence ![Lit roads at night](https://i.imgur.com/...) still behaves.
+</pre></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3408}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const side = (e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.querySelector('.tx').style.setProperty('--o', e.clientX > r.left + r.width / 2 ? '100%' : '0%'); };
+    return { side };
+  }
+}
+</script>
+</body>
+</html>

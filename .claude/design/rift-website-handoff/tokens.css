@@ -1,0 +1,136 @@
+/* The Rift: design tokens. Generated from DESIGN.md, which explains when to use each one. */
+
+:root {
+  /* Brand and controls, same in both modes */
+  --rift-purple: #9506f8;
+  --rift-purple-hover: #c296ff;
+  --rift-purple-line: #ab65fe;
+  --honey: #fddb91;
+  --warm-white: #fbfaf5;
+  --button-hover-ink: #0d0a13;
+  --second-blue: #284e99;
+  --second-blue-hover: #c4d8fd;
+  --second-blue-hover-ink: #0f1e3b;
+  --delete-red: #a82a3c;
+
+  /* Sections, same in both modes. Text on them is --warm-white, highlighted words are --honey */
+  --section-blue: #152d66;
+  --rules-crimson: #801b34;
+  --footer-navy: #060f35;
+  --footer-step-1: #0e2050;
+  --footer-step-2: #0a1743;
+  --field-on-blue: #d9e1f6;
+  --hole-red: #1f0908;
+  --shop-green: #142c20;
+  --join-plum: #3a1d4d;
+  --invite-panel: #24102f;
+  --not-found: #1c0d3d;
+  --home-maps: #00346c;
+  --home-gallery: #642200;
+  --home-downloads: #02383d;
+
+  /* Seasons and dimensions */
+  --season-8: #12401f;
+  --season-7: #33235c;
+  --season-6: #173f1c;
+  --season-5: #0b3f70;
+  --season-4: #00474a;
+  --nether: #4d0f14;
+  --end: #2f1658;
+
+  /* News posts: title block, text part, bottom edge */
+  --news-green: #1d7038;  --news-green-deep: #12401f;  --news-green-edge: #0a2612;
+  --news-teal: #04707a;   --news-teal-deep: #013a40;   --news-teal-edge: #012327;
+  --news-blue: #3150b5;   --news-blue-deep: #1a2a6c;   --news-blue-edge: #0f1a49;
+  --news-red: #a82a48;    --news-red-deep: #5c1226;    --news-red-edge: #390a17;
+
+  /* Type */
+  --font-heading: 'Tilt Warp', sans-serif;
+  --font-body: Figtree, sans-serif;
+
+  /* Shape */
+  --radius: 12px;
+  --radius-thin: 6px;
+  --radius-line: 3px;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Layout */
+  --content-max: 1312px;
+  --page-edge: 64px; /* 32px on a tablet, 24px on a phone */
+
+  /* Motion */
+  --ease-arrive: cubic-bezier(.23, 1, .32, 1);
+  --time-arrive: .75s;
+}
+
+/* Dark mode. Put it on :root by default, or on [data-theme='dark'], to suit the site's theme switch */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #1f1b27;
+  --card: #363140;
+  --filter: #363140;
+  --panel: #2b2634;
+  --deepest: #17131e;
+  --card-edge: #0d0a13;
+  --text: #fbfaf5;
+  --text-soft: #d5d0e0;
+  --highlight: #c296ff;
+  --icon: #c296ff;
+  --line: #ab65fe;
+  --focus: #c296ff;
+  --error: #ff9aa5;
+  --nav-shadow: 0 2px 12px #0b081199;
+  --season-8-panel: #2b2634;
+  --season-7-panel: #291f42;  --season-7-accent: #c98a9f;
+  --season-6-panel: #1b2d22;  --season-6-accent: #9dbb6c;
+  --season-5-panel: #152d4c;  --season-5-accent: #74b3c4;
+  --season-4-panel: #0b3335;  --season-4-accent: #5cc7ad;
+
+  /* Admin only */
+  --admin-row: #2b2634;
+  --admin-chip: #3f394b;
+  --admin-hover: #514a60;
+  --admin-field: #403a4d;
+}
+
+/* Light mode */
+[data-theme='light'] {
+  color-scheme: light;
+  --page: #fff2d5;
+  --card: #fffcf6;
+  --filter: #f7e1b2;
+  --panel: #fffcf6;
+  --deepest: #f7e1b2;
+  --card-edge: #e6cc93;
+  --text: #231f33;
+  --text-soft: #575168;
+  --highlight: #7e00d3;
+  --icon: #9506f8;
+  --line: #9506f8;
+  --focus: #9506f8; /* --rift-purple-hover on dark or coloured sections */
+  --error: #a82a3c; /* #ff9aa5 on a blue section */
+  --nav-shadow: 0 2px 12px #8a6a2a40;
+  --season-8-panel: #363140;
+  --season-7-panel: #e8c6be;  --season-7-accent: #7d2c4c;
+  --season-6-panel: #d3d9a6;  --season-6-accent: #235c2c;
+  --season-5-panel: #c0d6cd;  --season-5-accent: #0b4f85;
+  --season-4-panel: #b9ddd9;  --season-4-accent: #00565a;
+
+  /* Admin only */
+  --admin-row: #fffcf6;
+  --admin-chip: #f7e1b2;
+  --admin-hover: #efd08e;
+  --admin-field: #fbeccb;
+}
