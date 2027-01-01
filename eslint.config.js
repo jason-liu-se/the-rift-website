@@ -57,6 +57,8 @@ module.exports = defineConfig([
 			"playwright-report/",
 			// verbatim copy of the web-server's contract (npm run api:sync)
 			"src/app/core/api/api-*.ts",
+			// design reference, kept as exported
+			".claude/design/",
 			".agents/skills/color-expert/*",
 			".agents/skills/stageshow/*"
 		]
