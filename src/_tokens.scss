@@ -27,14 +27,3 @@
 		@include custom-properties(colours.$tokens-light);
 	}
 }
-
-// Material's `.mat-typography h1` rules outrank `:where(.redesigned)`. This ties
-// their specificity, and is here because App's styles load after theme.scss and
-// before every page's.
-.redesigned :is(h1, h2, h3, h4, h5, h6) {
-	font: revert;
-	font-family: var(--font-heading);
-	font-weight: 400;
-	line-height: 1.2;
-	letter-spacing: normal;
-}

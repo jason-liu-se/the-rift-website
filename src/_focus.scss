@@ -1,6 +1,11 @@
-// The redesign's focus ring. The corners have no specificity, so an element's
-// own radius wins and the ring follows it.
+// The redesign's focus ring. The corners and scroll margin have no specificity,
+// so an element's own win (and the ring follows its radius).
 @mixin focus-ring {
+	// Room for the ring when focus scrolls the element up to the navbar.
+	:where(&) {
+		scroll-margin-block: var(--space-8);
+	}
+
 	&:focus-visible {
 		outline: 3px solid var(--focus);
 		outline-offset: 3px;

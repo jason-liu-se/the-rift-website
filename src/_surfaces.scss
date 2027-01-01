@@ -1,0 +1,23 @@
+// What sits on a surface follows it: text, links, errors and the focus ring.
+// Neither mixin sets a background.
+@use "sass:map";
+@use "./theme-colours" as colours;
+
+// A section or card that stays dark or coloured in both themes.
+@mixin coloured-surface {
+	@each $name, $value in colours.$tokens-coloured {
+		--#{$name}: #{$value};
+	}
+
+	color: var(--text);
+}
+
+// A page-coloured card inside one. The `--theme-*` aliases are set on :root
+// (_redesigned.scss), where they resolve to the theme's values.
+@mixin theme-surface {
+	@each $name in map.keys(colours.$tokens-coloured) {
+		--#{$name}: var(--theme-#{$name});
+	}
+
+	color: var(--text);
+}

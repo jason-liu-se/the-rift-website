@@ -2,15 +2,18 @@
 // properties or the text around them, so coloured sections need no variant.
 
 // A link on its own, optionally with an icon after the text. The line is a
-// border, which forced colours keep (a background would be repainted).
+// border, which forced colours keep (a background would be repainted). Include
+// it after a typography mixin, which would undo the weight.
 @mixin standalone-link {
 	position: relative;
-	// Not flex: the icon follows the last word when the text wraps.
+	// Not flex, so the icon flows with the text. It can still wrap on its own
+	// when the last line is full.
 	display: inline-block;
 	box-sizing: border-box;
 	min-height: 44px;
 	padding-block: var(--space-8);
 	color: inherit;
+	font-weight: 700;
 	text-decoration: none;
 
 	> svg {

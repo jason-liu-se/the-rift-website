@@ -1,7 +1,12 @@
 // Global styles for the redesign. `.redesigned` goes on the root of each
 // redesigned area; old pages are left alone (see the font rule in styles.scss).
 // At launch these become the site's defaults and the class goes (#211).
+// App loads this (app.scss): the build's critical CSS drops `:where` rules
+// from global stylesheets, which would flash unstyled text.
+@use "sass:map";
+@use "./theme-colours" as colours;
 @use "./focus";
+@use "./links";
 @use "./typography";
 
 :root {
@@ -23,6 +28,11 @@
 	--page-edge: var(--space-24);
 	--grid-gap: var(--space-16);
 	--section-gap: var(--space-64);
+
+	// For theme-surface, inside a section that has replaced these.
+	@each $name in map.keys(colours.$tokens-coloured) {
+		--theme-#{$name}: var(--#{$name});
+	}
 }
 
 // Tablets
@@ -44,7 +54,12 @@
 :where(.redesigned) {
 	@include typography.body-text;
 	color: var(--text);
+	background-color: var(--page);
 	overflow-wrap: break-word;
+}
+
+:where(.redesigned) :where(a:any-link) {
+	@include links.inline-link;
 }
 
 // Browsers give form controls a font of their own.
@@ -55,4 +70,15 @@
 
 :where(.redesigned, .redesigned *) {
 	@include focus.focus-ring;
+}
+
+// Material's `.mat-typography h1` rules outrank `:where(.redesigned)`. This ties
+// their specificity, and App's styles load after theme.scss and before every
+// page's.
+.redesigned :is(h1, h2, h3, h4, h5, h6) {
+	font: revert;
+	font-family: var(--font-heading);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: normal;
 }
