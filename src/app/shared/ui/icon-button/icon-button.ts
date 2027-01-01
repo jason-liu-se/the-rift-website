@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { Crumble } from '../crumble/crumble';
 
 export type IconButtonVariant = 'filled' | 'plain';
 
@@ -12,6 +13,7 @@ export type IconButtonVariant = 'filled' | 'plain';
 	selector: 'button[appIconButton], a[appIconButton]',
 	templateUrl: './icon-button.html',
 	styleUrl: './icon-button.scss',
+	hostDirectives: [Crumble],
 	host: { '[attr.data-variant]': 'variant()' }
 })
 export class IconButton {

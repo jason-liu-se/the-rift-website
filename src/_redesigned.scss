@@ -82,3 +82,57 @@
 	line-height: 1.2;
 	letter-spacing: normal;
 }
+
+// Arriving (`appArrive`, src/app/shared/ui/arrive/).
+:root {
+	--ease-arrive: cubic-bezier(0.23, 1, 0.32, 1);
+	--time-arrive: 0.75s;
+	--arrive-rise: 26px;
+	--arrive-slide: 36px;
+}
+
+@media (min-width: 37.5rem) {
+	:root {
+		--arrive-rise: 40px;
+		--arrive-slide: 56px;
+	}
+}
+
+[data-arrive="up"] {
+	--arrive-from: 0 var(--arrive-rise);
+}
+
+[data-arrive="left"] {
+	--arrive-from: calc(-1 * var(--arrive-slide)) 0;
+}
+
+[data-arrive="right"] {
+	--arrive-from: var(--arrive-slide) 0;
+}
+
+// Print and reduced motion never hide anything, even when switched on midway.
+// What waits is only faded out, not moved, so it adds no scrollbar.
+@media screen and (prefers-reduced-motion: no-preference) {
+	[data-arrive-state="waiting"] {
+		opacity: 0;
+	}
+
+	[data-arrive-state="arriving"] {
+		animation: arrive var(--time-arrive) var(--ease-arrive)
+			calc(var(--arrive-order) * 0.13s) backwards;
+	}
+
+	// Something sliding in can reach past the screen's edge. Phones also need
+	// the body clipped, or they widen the page.
+	html:has([data-arrive-state="arriving"]),
+	html:has([data-arrive-state="arriving"]) body {
+		overflow-x: clip;
+	}
+}
+
+@keyframes arrive {
+	from {
+		opacity: 0;
+		translate: var(--arrive-from);
+	}
+}

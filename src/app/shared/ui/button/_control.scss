@@ -1,7 +1,9 @@
 // What Button and IconButton share. A control has two layers under its label:
 // `::before` is the fill and `::after` the edge, so a hover effect can clip or
-// cover the fill without touching the label or the focus ring. `--fill` and
-// `--fill-hover` are both set at rest, and one rule in `filled` swaps them.
+// cover the fill without touching the label or the focus ring. `--fill-rest` and
+// `--fill-hover` are both set at rest, and one rule in `filled` swaps them. The
+// crumble (`../crumble/`) adds `data-crumbling`, which keeps the hover look
+// while it covers the button with the resting one.
 
 $disabled: ':disabled, [aria-disabled="true"]';
 
@@ -29,8 +31,8 @@ $disabled: ':disabled, [aria-disabled="true"]';
 	}
 }
 
-// Hover and keyboard focus look the same. No transition: halfway between the
-// two colour pairs, a label can't be read.
+// Hover, keyboard focus and a running crumble look the same. No transition:
+// halfway between the two colour pairs, a label can't be read.
 @mixin highlighted {
 	@media (hover: hover) {
 		&:hover:not(#{$disabled}) {
@@ -38,14 +40,17 @@ $disabled: ':disabled, [aria-disabled="true"]';
 		}
 	}
 
-	&:focus-visible:not(#{$disabled}) {
+	&:focus-visible:not(#{$disabled}),
+	&[data-crumbling]:not(#{$disabled}) {
 		@content;
 	}
 }
 
-// Set `--fill`, `--edge`, and their `-hover` values and `--ink-hover`.
+// Set `--fill-rest`, `--edge`, `--fill-hover`, `--edge-hover` and `--ink-hover`.
 @mixin filled {
-	color: var(--warm-white);
+	--fill: var(--fill-rest);
+	--ink-rest: var(--warm-white);
+	color: var(--ink-rest);
 
 	@include highlighted {
 		--fill: var(--fill-hover);
@@ -73,14 +78,40 @@ $disabled: ':disabled, [aria-disabled="true"]';
 	}
 
 	&:active:not(#{$disabled})::before,
-	&:active:not(#{$disabled})::after {
+	&:active:not(#{$disabled})::after,
+	&:active:not(#{$disabled}) ::ng-deep > [data-crumble-cover] {
 		filter: brightness(0.85);
+	}
+
+	// The crumble's copy of the resting button (`../crumble/`), laid out like
+	// the button itself.
+	& ::ng-deep > [data-crumble-cover] {
+		position: absolute;
+		inset: 0;
+		box-sizing: border-box;
+		display: inherit;
+		flex-direction: inherit;
+		flex-wrap: inherit;
+		place-content: inherit;
+		place-items: inherit;
+		gap: inherit;
+		grid-template: inherit;
+		padding: inherit;
+		border-radius: inherit;
+		background: var(--fill-rest);
+		color: var(--ink-rest);
+		pointer-events: none;
+	}
+
+	// The edge stays above the cover.
+	&[data-crumbling]::after {
+		z-index: 1;
 	}
 }
 
 // The blue fill with a purple bottom edge.
 @mixin second {
-	--fill: var(--second-blue);
+	--fill-rest: var(--second-blue);
 	--edge: var(--second-blue);
 	--fill-hover: var(--second-blue-hover);
 	--edge-hover: var(--second-blue);

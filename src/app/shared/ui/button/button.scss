@@ -3,7 +3,7 @@
 :host {
 	@include control.control;
 	@include control.filled;
-	--fill: var(--rift-purple);
+	--fill-rest: var(--rift-purple);
 	--edge: var(--rift-purple);
 	--fill-hover: var(--rift-purple-hover);
 	--edge-hover: var(--rift-purple);
@@ -22,7 +22,8 @@
 }
 
 // Icons come from the caller's template.
-:host ::ng-deep > svg {
+:host ::ng-deep > svg,
+:host ::ng-deep > [data-crumble-cover] > svg {
 	flex: none;
 }
 
@@ -56,7 +57,7 @@
 }
 
 :host([data-variant="delete"]) {
-	--fill: var(--delete-red);
+	--fill-rest: var(--delete-red);
 	--edge: var(--delete-red);
 	--fill-hover: var(--delete-red-hover);
 	--edge-hover: var(--delete-red-hover);
