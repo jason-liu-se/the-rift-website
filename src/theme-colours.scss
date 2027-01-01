@@ -1,3 +1,83 @@
+// Redesign tokens: CSS custom properties, keyed by name without the `--`.
+// `_tokens.scss` emits them. The older colours below go once no page uses them.
+
+// Base colours that several tokens share
+$colour-rift-purple: #9506f8;
+$colour-rift-lilac: #c296ff;
+$colour-rift-violet-line: #ab65fe;
+$colour-warm-white: #fbfaf5;
+$colour-near-black: #0d0a13;
+$colour-deep-crimson-red: #a82a3c;
+$colour-mauve-grey: #363140;
+
+// Brand, controls and sections: the same in both themes
+$tokens-shared: (
+	// Brand and controls
+	rift-purple: $colour-rift-purple,
+	rift-purple-hover: $colour-rift-lilac,
+	rift-purple-line: $colour-rift-violet-line,
+	honey: #fddb91,
+	warm-white: $colour-warm-white,
+	button-hover-ink: $colour-near-black,
+	second-blue: #284e99,
+	second-blue-hover: #c4d8fd,
+	second-blue-hover-ink: #0f1e3b,
+	delete-red: $colour-deep-crimson-red,
+	// Sections: text on them is warm-white, highlighted words honey
+	section-blue: #152d66,
+	section-crimson: #801b34,
+	section-deep-red: #1f0908,
+	section-green: #142c20,
+	section-plum: #3a1d4d,
+	section-indigo: #1c0d3d,
+	section-deep-blue: #00346c,
+	section-burnt-orange: #642200,
+	section-teal: #02383d,
+	panel-plum: #24102f,
+	footer-navy: #060f35,
+	footer-step-1: #0e2050,
+	footer-step-2: #0a1743,
+	field-on-blue: #d9e1f6
+);
+
+// Dark theme
+$tokens-dark: (
+	page: #1f1b27,
+	card: $colour-mauve-grey,
+	filter: $colour-mauve-grey,
+	panel: #2b2634,
+	deepest: #17131e,
+	card-edge: $colour-near-black,
+	text: $colour-warm-white,
+	text-soft: #d5d0e0,
+	highlight: $colour-rift-lilac,
+	icon: $colour-rift-lilac,
+	line: $colour-rift-violet-line,
+	focus: $colour-warm-white,
+	error: #ff9aa5,
+	nav-shadow: 0 2px 12px #0b081199
+);
+
+// Light theme
+$tokens-light: (
+	page: #fff2d5,
+	card: #fffcf6,
+	filter: #f7e1b2,
+	panel: #fffcf6,
+	deepest: #f7e1b2,
+	card-edge: #e6cc93,
+	text: #231f33,
+	text-soft: #575168,
+	highlight: #7e00d3,
+	icon: $colour-rift-purple,
+	line: $colour-rift-purple,
+	// A dark or coloured section sets `--focus: var(--warm-white)`.
+	focus: $colour-near-black,
+	error: $colour-deep-crimson-red,
+	nav-shadow: 0 2px 12px #8a6a2a40
+);
+
+// Older palette
 $colour-blue-grey: #a9b7bd;
 $colour-violet: #7f00ff;
 $colour-dark-background: #1e1e1e;
