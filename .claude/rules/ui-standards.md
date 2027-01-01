@@ -14,7 +14,9 @@ Every colour comes from the palette in `src/theme-colours.scss`.
 
 - Use the custom properties (`var(--page)`, `var(--text)`, …), not the SCSS
   variables: the maps in `theme-colours.scss` list them, and `src/_tokens.scss`
-  emits them per theme. Add a token to `$tokens-shared`, or to both theme maps.
+  emits them per theme (through `App`'s styles, see
+  [rendering.md](../docs/rendering.md)). Add a token to `$tokens-shared`, or to
+  both theme maps.
 - `ThemeStore` (`src/app/core/theme/`) sets `data-theme` on `<html>`; without
   scripts the tokens follow the device setting.
 - The focus ring uses `--focus`: white on dark, near-black on light. A section

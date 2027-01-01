@@ -54,9 +54,11 @@ rendered, and Angular sanitises the result again.
     - adds the security headers that `public/_headers` sets for static files
 - The server can't know the visitor's theme, so a script in `src/index.html`
   sets `data-theme` on `<html>` before first paint, and `ThemeStore`
-  (`src/app/core/theme/`) keeps it after that. Critical CSS inlining is off
-  (`angular.json`): it drops the rules for a theme the built page doesn't have,
-  so light mode would flash dark.
+  (`src/app/core/theme/`) keeps it after that. The colour tokens are global
+  styles of `App`, not of `styles.scss`: component styles are inlined in server
+  HTML whole, while critical CSS drops the rules for a theme the built page
+  doesn't have. Client-rendered pages (admin) have no tokens until the app
+  starts.
 - `PageTemplate` lazy-loads each page (`data.loadComponent`). The app counts as
   busy until the page has loaded, so server rendering and hydration wait for it.
   After an in-app navigation it focuses `<main>` once the page is in. If a

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, ViewEncapsulation, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { publishScrollbarGap } from './core/layout/publish-scrollbar-gap';
 import { SessionEndWatcher } from './core/layout/session-ended/session-end-watcher';
@@ -8,6 +8,8 @@ import { ThemeStore } from './core/theme/theme-store';
 	selector: 'app-root',
 	templateUrl: './app.html',
 	styleUrls: ['./app.scss'],
+	// app.scss holds the theme tokens, which are global.
+	encapsulation: ViewEncapsulation.None,
 	imports: [RouterOutlet]
 })
 export class App {

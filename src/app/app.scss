@@ -1,0 +1,4 @@
+// Global, and here rather than in styles.scss: a component's styles are inlined
+// in server HTML whole, where the build's critical CSS drops every rule for a
+// theme the page doesn't have yet, and light mode would flash dark.
+@use "../tokens";
