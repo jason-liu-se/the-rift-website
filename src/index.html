@@ -2,6 +2,21 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<script>
+			// The theme before first paint. Keep in step with ThemeStore.
+			(function () {
+				var saved;
+				try {
+					saved = localStorage.getItem("theme");
+				} catch (e) {}
+				document.documentElement.dataset.theme =
+					saved === "dark" || saved === "light"
+						? saved
+						: matchMedia("(prefers-color-scheme: light)").matches
+							? "light"
+							: "dark";
+			})();
+		</script>
 		<title>The Rift</title>
 		<base href="/" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

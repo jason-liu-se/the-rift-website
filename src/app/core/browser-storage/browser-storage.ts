@@ -22,7 +22,11 @@ export const STORAGE_KEYS = {
 	 */
 	loginReturnUrl: 'login-return-url',
 	/** sessionStorage: set while reloading after a page chunk failed to load. */
-	chunkReload: 'reloaded-after-chunk-error'
+	chunkReload: 'reloaded-after-chunk-error',
+	/**
+	 * localStorage: the chosen theme. The script in index.html reads it too.
+	 */
+	theme: 'theme'
 } as const;
 
 export type StorageArea = 'local' | 'session';

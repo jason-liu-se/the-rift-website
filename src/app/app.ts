@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { publishScrollbarGap } from './core/layout/publish-scrollbar-gap';
 import { SessionEndWatcher } from './core/layout/session-ended/session-end-watcher';
+import { ThemeStore } from './core/theme/theme-store';
 
 @Component({
 	selector: 'app-root',
@@ -16,5 +17,7 @@ export class App {
 		// Before the first navigation, so a fresh load's expired session is told.
 		inject(SessionEndWatcher).start();
 		publishScrollbarGap();
+		// No component reads it yet, and it must follow the device from the start.
+		inject(ThemeStore);
 	}
 }
