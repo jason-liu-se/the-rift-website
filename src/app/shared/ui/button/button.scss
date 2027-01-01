@@ -1,0 +1,80 @@
+@use "./control";
+
+:host {
+	@include control.control;
+	@include control.filled;
+	--fill: var(--rift-purple);
+	--edge: var(--rift-purple);
+	gap: var(--space-8);
+	max-width: 100%;
+	min-height: 48px;
+	padding: var(--space-8) var(--space-24);
+	font-family: var(--font-body);
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+// Icons come from the caller's template.
+:host ::ng-deep > svg {
+	flex: none;
+}
+
+:host([data-size="small"]) {
+	min-height: 44px;
+	padding-inline: var(--space-16);
+	font-size: 1.0625rem;
+}
+
+:host([data-size="large"]) {
+	min-height: 60px;
+	padding-inline: var(--space-32);
+	font-size: 1.3125rem;
+
+	@media (min-width: 60rem) {
+		min-height: 72px;
+		padding-inline: 40px;
+		font-size: 1.5rem;
+	}
+}
+
+:host([data-variant="main"]) {
+	@include control.highlighted {
+		--fill: var(--rift-purple-hover);
+		color: var(--button-hover-ink);
+	}
+}
+
+// The fill clears, so the label takes the surface's text colour.
+:host([data-variant="main-outline"]) {
+	@include control.highlighted {
+		--fill: transparent;
+		--edge: var(--line);
+		color: var(--text);
+	}
+}
+
+:host([data-variant="second"]) {
+	@include control.second;
+
+	@include control.highlighted {
+		@include control.second-highlighted;
+	}
+}
+
+:host([data-variant="delete"]) {
+	--fill: var(--delete-red);
+	--edge: var(--delete-red);
+
+	@include control.highlighted {
+		--fill: var(--section-crimson);
+		--edge: var(--section-crimson);
+	}
+}
+
+:host {
+	@include control.filled-disabled;
+}

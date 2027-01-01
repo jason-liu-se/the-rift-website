@@ -40,7 +40,10 @@ $tokens-shared: (
 	footer-navy: #060f35,
 	footer-step-1: #0e2050,
 	footer-step-2: #0a1743,
-	field-on-blue: #d9e1f6
+	field-on-blue: #d9e1f6,
+	field-on-blue-hover: #eef2fc,
+	field-ink: #231f33,
+	field-placeholder: #4b4760
 );
 
 // Dark theme
@@ -86,7 +89,8 @@ $tokens-coloured: (
 	text-soft: $colour-lavender-grey,
 	highlight: $colour-honey,
 	focus: $colour-warm-white,
-	error: $colour-salmon-pink
+	error: $colour-salmon-pink,
+	line: $colour-rift-violet-line
 );
 
 // Older palette
