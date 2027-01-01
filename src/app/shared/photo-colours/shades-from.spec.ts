@@ -21,6 +21,14 @@ function contrast(text: string, background: string): number {
 	return (luminance(text) + 0.05) / (luminance(background) + 0.05);
 }
 
+/** Rounding to hex moves a dark shade's hue by a few degrees. */
+const HUE_TOLERANCE = 5;
+
+function isSameHue(first: string, second: string): boolean {
+	const gap = Math.abs(hexToOklch(first).hue - hexToOklch(second).hue);
+	return Math.min(gap, 360 - gap) <= HUE_TOLERANCE;
+}
+
 /** The limits in the design's colour checks. */
 function findFailures({ bright, deep, edge }: PhotoShades): string[] {
 	const isOutside = (hex: string, min: number, max: number) => {
@@ -34,6 +42,7 @@ function findFailures({ bright, deep, edge }: PhotoShades): string[] {
 		'text on bright': contrast(LIGHT_TEXT, bright) < 4.5,
 		'text on deep': contrast(LIGHT_TEXT, deep) < 7,
 		'honey on deep': contrast(HONEY_TEXT, deep) < 4.5,
+		'one hue': !isSameHue(bright, deep) || !isSameHue(bright, edge),
 		'never gray': [bright, deep, edge].some(
 			(hex) => hexToOklch(hex).chroma < 0.02
 		)
@@ -73,6 +82,13 @@ describe('shadesFrom', () => {
 			hexToOklch(shadesFrom(dark).bright).hue -
 			hexToOklch(shadesFrom(light).bright).hue;
 		expect(Math.abs(difference)).toBeLessThan(2);
+	});
+
+	it('keeps a dull colour from turning grayer', () => {
+		const dull = oklchToHex({ lightness: 0.66, chroma: 0.03, hue: 265 });
+		expect(hexToOklch(shadesFrom(dull).bright).chroma).toBeGreaterThan(
+			0.11
+		);
 	});
 
 	it('is duller than the brand purple', () => {

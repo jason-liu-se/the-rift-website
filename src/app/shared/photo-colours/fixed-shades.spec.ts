@@ -11,12 +11,15 @@ const objectIds = Array.from({ length: 1000 }, (_, index) => {
 describe('fixedShadesFor', () => {
 	it('gives an ID the same set forever', () => {
 		// Changing these changes the colour of existing posts.
-		expect(fixedShadesFor('68a1f0c29f3a1c7b2e4a10f0')).toBe(
-			FIXED_SHADES.teal
-		);
-		expect(fixedShadesFor('68a1f0c29f3a1c7b2e4a10f1')).toBe(
-			FIXED_SHADES.red
-		);
+		const pinned = {
+			'68a1f0c29f3a1c7b2e4a10f0': FIXED_SHADES.teal,
+			'68a1f0c29f3a1c7b2e4a10f1': FIXED_SHADES.red,
+			'68a1f0c29f3a1c7b2e4a10f2': FIXED_SHADES.green,
+			'68a1f0c29f3a1c7b2e4a10f3': FIXED_SHADES.blue
+		};
+		for (const [id, shades] of Object.entries(pinned)) {
+			expect(fixedShadesFor(id)).toBe(shades);
+		}
 	});
 
 	it('uses the four sets roughly equally', () => {
