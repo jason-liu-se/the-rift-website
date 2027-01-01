@@ -93,7 +93,8 @@ src/
 │   │   ├── config/   Tunable values (links, page sizes, limits)
 │   │   ├── contact/  Sends the contact form to the contact Worker
 │   │   ├── layout/   Shell every route renders (page template, navbar, footer)
-│   │   └── seo/      Page titles, meta tags, and structured data
+│   │   ├── seo/      Page titles, meta tags, and structured data
+│   │   └── theme/    The light or dark theme
 │   ├── shared/       Reusable UI (ui/) and pure utilities (utils/), no business logic
 │   ├── features/     One folder per product area: its pages, their children, its services
 │   │   └── admin/    Admin tools; may import public features to preview them
@@ -102,6 +103,7 @@ src/
 │   └── app.routes.server.ts   Server routes, from each route's render mode
 ├── assets/           Images, versioned by name (see below)
 ├── environments/     Generated from .env; don't edit
+├── fonts/            Self-hosted fonts and their licences
 └── server.ts         Server request handler
 e2e/                  Playwright tests
 scripts/              Environment, API contract, and crawler file scripts
