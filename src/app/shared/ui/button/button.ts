@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { Crumble } from '../crumble/crumble';
 
 export type ButtonVariant = 'main' | 'main-outline' | 'second' | 'delete';
 export type ButtonSize = 'small' | 'medium' | 'large';
@@ -10,6 +11,7 @@ export type ButtonSize = 'small' | 'medium' | 'large';
 	selector: 'button[appButton], a[appButton]',
 	templateUrl: './button.html',
 	styleUrl: './button.scss',
+	hostDirectives: [Crumble],
 	host: {
 		'[attr.data-variant]': 'variant()',
 		'[attr.data-size]': 'size()'

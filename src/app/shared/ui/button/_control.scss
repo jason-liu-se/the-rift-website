@@ -1,7 +1,9 @@
 // What Button and IconButton share. A control has two layers under its label:
 // `::before` is the fill and `::after` the edge, so a hover effect can clip or
-// cover the fill without touching the label or the focus ring. `--fill` and
-// `--fill-hover` are both set at rest, and one rule in `filled` swaps them.
+// cover the fill without touching the label or the focus ring. `--fill-rest` and
+// `--fill-hover` are both set at rest, and one rule in `filled` swaps them. The
+// crumble (`../crumble/`) adds `data-crumbling`, which keeps the hover look
+// while it covers the button with the resting one.
 
 $disabled: ':disabled, [aria-disabled="true"]';
 
@@ -29,7 +31,7 @@ $disabled: ':disabled, [aria-disabled="true"]';
 	}
 }
 
-// Hover and keyboard focus look the same. No transition: halfway between the
+// Hover, keyboard focus and a running crumble look the same. No transition: halfway between the
 // two colour pairs, a label can't be read.
 @mixin highlighted {
 	@media (hover: hover) {
@@ -38,13 +40,15 @@ $disabled: ':disabled, [aria-disabled="true"]';
 		}
 	}
 
-	&:focus-visible:not(#{$disabled}) {
+	&:focus-visible:not(#{$disabled}),
+	&[data-crumbling]:not(#{$disabled}) {
 		@content;
 	}
 }
 
-// Set `--fill`, `--edge`, and their `-hover` values and `--ink-hover`.
+// Set `--fill-rest`, `--edge`, `--fill-hover`, `--edge-hover` and `--ink-hover`.
 @mixin filled {
+	--fill: var(--fill-rest);
 	color: var(--warm-white);
 
 	@include highlighted {
@@ -73,14 +77,20 @@ $disabled: ':disabled, [aria-disabled="true"]';
 	}
 
 	&:active:not(#{$disabled})::before,
-	&:active:not(#{$disabled})::after {
+	&:active:not(#{$disabled})::after,
+	&:active:not(#{$disabled}) ::ng-deep > [data-crumble-cover] {
 		filter: brightness(0.85);
+	}
+
+	// The edge stays above the crumble's cover.
+	&[data-crumbling]::after {
+		z-index: 1;
 	}
 }
 
 // The blue fill with a purple bottom edge.
 @mixin second {
-	--fill: var(--second-blue);
+	--fill-rest: var(--second-blue);
 	--edge: var(--second-blue);
 	--fill-hover: var(--second-blue-hover);
 	--edge-hover: var(--second-blue);
