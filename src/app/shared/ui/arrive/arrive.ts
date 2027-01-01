@@ -8,7 +8,7 @@ import {
 	numberAttribute
 } from '@angular/core';
 import { ArriveObserver } from './arrive-observer';
-import { Motion } from './motion';
+import { Motion } from '../motion/motion';
 
 export type ArriveFrom = 'up' | 'left' | 'right';
 
@@ -30,7 +30,9 @@ const JUMPED_ABOVE = 0.7;
 		'[attr.data-arrive]': 'appArrive()',
 		'[style.--arrive-order]': 'arriveOrder()',
 		'(focusin)': 'show()',
-		'(animationend)': 'onAnimationEnd($event)'
+		// Cancelled by `display: none` or reduced motion; it mustn't replay.
+		'(animationend)': 'onAnimationOver($event)',
+		'(animationcancel)': 'onAnimationOver($event)'
 	}
 })
 export class Arrive {
@@ -50,7 +52,7 @@ export class Arrive {
 	constructor() {
 		afterNextRender(() => {
 			if (
-				!this.motion.allowed() ||
+				!this.motion.isAllowed() ||
 				typeof IntersectionObserver === 'undefined'
 			) {
 				return;
@@ -67,7 +69,7 @@ export class Arrive {
 		this.finish(null);
 	}
 
-	protected onAnimationEnd(event: AnimationEvent): void {
+	protected onAnimationOver(event: AnimationEvent): void {
 		if (event.target === this.element) {
 			this.element.removeAttribute('data-arrive-state');
 		}
@@ -81,7 +83,7 @@ export class Arrive {
 			const isBelow = !entry.isIntersecting && top >= screenHeight;
 			if (
 				!isBelow ||
-				!this.motion.allowed() ||
+				!this.motion.isAllowed() ||
 				this.element.contains(document.activeElement)
 			) {
 				this.show();
@@ -92,7 +94,9 @@ export class Arrive {
 		} else if (entry.isIntersecting) {
 			const isJumped =
 				top < screenHeight * JUMPED_ABOVE || this.holdsAnchor();
-			this.finish(isJumped || !this.motion.allowed() ? null : 'arriving');
+			this.finish(
+				isJumped || !this.motion.isAllowed() ? null : 'arriving'
+			);
 		}
 	}
 

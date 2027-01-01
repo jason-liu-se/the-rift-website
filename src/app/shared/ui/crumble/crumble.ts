@@ -1,6 +1,12 @@
 import { MediaMatcher } from '@angular/cdk/layout';
-import { DestroyRef, Directive, ElementRef, inject } from '@angular/core';
-import { Motion } from '../arrive/motion';
+import {
+	DestroyRef,
+	Directive,
+	ElementRef,
+	inject,
+	NgZone
+} from '@angular/core';
+import { Motion } from '../motion/motion';
 import { Point, wholeSquares } from './crumble-path';
 
 const TIME_IN_MS = 400;
@@ -9,11 +15,6 @@ const TIME_OUT_MS = 200;
 // Variants without a fill to break, `delete`, and anything disabled.
 const NO_CRUMBLE =
 	'[data-variant="delete"], [data-variant="plain"], :disabled, [aria-disabled="true"]';
-
-const COVER_STYLE = `position: absolute; inset: 0; box-sizing: border-box; display: flex;
-	flex-direction: inherit; align-items: inherit; justify-content: inherit; gap: inherit;
-	padding: inherit; border-radius: inherit; pointer-events: none;
-	color: var(--warm-white); background: var(--fill-rest);`;
 
 const easeOut = (t: number): number => 1 - (1 - t) ** 3;
 
@@ -36,6 +37,7 @@ export class Crumble {
 		inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 	private readonly motion = inject(Motion);
 	private readonly media = inject(MediaMatcher);
+	private readonly zone = inject(NgZone);
 
 	private origin: Point = { x: 0, y: 0 };
 	private progress = 0;
@@ -80,7 +82,7 @@ export class Crumble {
 
 	private canRun(): boolean {
 		return (
-			this.motion.allowed() &&
+			this.motion.isAllowed() &&
 			// The same condition as the hover styles, and colours the visitor chose stay.
 			this.media.matchMedia('(hover: hover) and (forced-colors: none)')
 				.matches &&
@@ -110,7 +112,8 @@ export class Crumble {
 			this.draw();
 			this.frame = requestAnimationFrame(step);
 		};
-		step(start);
+		// A frame changes nothing Angular renders.
+		this.zone.runOutsideAngular(() => step(start));
 	}
 
 	// Measured and copied each time: the size and label can change mid-way.
@@ -120,7 +123,6 @@ export class Crumble {
 			this.cover.setAttribute('aria-hidden', 'true');
 			this.cover.setAttribute('inert', '');
 			this.cover.setAttribute('data-crumble-cover', '');
-			this.cover.style.cssText = COVER_STYLE;
 		}
 		const label = Array.from(this.button.childNodes).filter(
 			(node) => node !== this.cover
@@ -128,9 +130,12 @@ export class Crumble {
 		this.cover.replaceChildren(
 			...label.map((node) => node.cloneNode(true))
 		);
+		// The exact layout size: `offsetWidth` rounds it, and the bounding box
+		// includes transforms.
+		const size = getComputedStyle(this.button);
 		this.cover.style.clipPath = wholeSquares(
-			this.button.offsetWidth,
-			this.button.offsetHeight,
+			Math.ceil(parseFloat(size.width)),
+			Math.ceil(parseFloat(size.height)),
 			this.origin,
 			this.progress
 		);

@@ -130,6 +130,8 @@ Playwright MCP browser tools when a real local API is running.
 - Open pages with `gotoRoute` (`e2e/support/navigation.ts`), and add new routes
   to `e2e/support/routes.ts`.
 - Limit a test to one device with the tags in `e2e/support/projects.ts`.
+- While a button crumbles its text is in the page twice, so find buttons by
+  role, not by text.
 - Cover a user flow once, through to its outcome (the item is published, the
   list shows it). Test a variant end to end only when it takes a different path
   through several units, like publishing an edit with nothing changed.

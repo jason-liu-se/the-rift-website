@@ -31,8 +31,8 @@ $disabled: ':disabled, [aria-disabled="true"]';
 	}
 }
 
-// Hover, keyboard focus and a running crumble look the same. No transition: halfway between the
-// two colour pairs, a label can't be read.
+// Hover, keyboard focus and a running crumble look the same. No transition:
+// halfway between the two colour pairs, a label can't be read.
 @mixin highlighted {
 	@media (hover: hover) {
 		&:hover:not(#{$disabled}) {
@@ -49,7 +49,8 @@ $disabled: ':disabled, [aria-disabled="true"]';
 // Set `--fill-rest`, `--edge`, `--fill-hover`, `--edge-hover` and `--ink-hover`.
 @mixin filled {
 	--fill: var(--fill-rest);
-	color: var(--warm-white);
+	--ink-rest: var(--warm-white);
+	color: var(--ink-rest);
 
 	@include highlighted {
 		--fill: var(--fill-hover);
@@ -82,7 +83,27 @@ $disabled: ':disabled, [aria-disabled="true"]';
 		filter: brightness(0.85);
 	}
 
-	// The edge stays above the crumble's cover.
+	// The crumble's copy of the resting button (`../crumble/`), laid out like
+	// the button itself.
+	& ::ng-deep > [data-crumble-cover] {
+		position: absolute;
+		inset: 0;
+		box-sizing: border-box;
+		display: inherit;
+		flex-direction: inherit;
+		flex-wrap: inherit;
+		place-content: inherit;
+		place-items: inherit;
+		gap: inherit;
+		grid-template: inherit;
+		padding: inherit;
+		border-radius: inherit;
+		background: var(--fill-rest);
+		color: var(--ink-rest);
+		pointer-events: none;
+	}
+
+	// The edge stays above the cover.
 	&[data-crumbling]::after {
 		z-index: 1;
 	}

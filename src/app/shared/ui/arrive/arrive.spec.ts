@@ -14,16 +14,18 @@ const SCREEN = 800;
 describe('Arrive', () => {
 	let report: (top: number) => void;
 	let element: HTMLElement;
+	let page: HTMLElement;
 	let reducedMotion: boolean;
 	const state = (): string | null =>
 		element.getAttribute('data-arrive-state');
 
 	async function render(): Promise<void> {
 		const fixture = TestBed.createComponent(Host);
-		document.body.append(fixture.nativeElement as HTMLElement);
+		page = fixture.nativeElement as HTMLElement;
+		document.body.append(page);
 		fixture.autoDetectChanges();
 		await fixture.whenStable();
-		element = (fixture.nativeElement as HTMLElement).querySelector('div')!;
+		element = page.querySelector('div')!;
 	}
 
 	beforeEach(() => {
@@ -50,13 +52,23 @@ describe('Arrive', () => {
 			providers: [
 				{
 					provide: MediaMatcher,
-					useValue: { matchMedia: () => ({ matches: reducedMotion }) }
+					useValue: {
+						matchMedia: (query: string) => ({
+							matches:
+								query === '(prefers-reduced-motion: reduce)' &&
+								reducedMotion
+						})
+					}
 				}
 			]
 		});
 	});
 
-	afterEach(() => vi.unstubAllGlobals());
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		page.remove();
+		window.location.hash = '';
+	});
 
 	it('stays shown until the observer reports it below the screen', async () => {
 		await render();
@@ -83,6 +95,27 @@ describe('Arrive', () => {
 		expect(state()).toBe('arriving');
 
 		element.dispatchEvent(new Event('animationend'));
+		expect(state()).toBeNull();
+	});
+
+	it('shows at once when it holds the anchor', async () => {
+		await render();
+		report(900);
+		element.querySelector('a')!.id = 'latest';
+		window.location.hash = '#latest';
+
+		report(760);
+
+		expect(state()).toBeNull();
+	});
+
+	it('does not replay an animation that was cancelled', async () => {
+		await render();
+		report(900);
+		report(760);
+
+		element.dispatchEvent(new Event('animationcancel'));
+
 		expect(state()).toBeNull();
 	});
 

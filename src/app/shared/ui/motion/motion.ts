@@ -6,7 +6,7 @@ import { inject, Injectable } from '@angular/core';
 export class Motion {
 	private readonly media = inject(MediaMatcher);
 
-	public allowed(): boolean {
+	public isAllowed(): boolean {
 		return !this.media.matchMedia('(prefers-reduced-motion: reduce)')
 			.matches;
 	}

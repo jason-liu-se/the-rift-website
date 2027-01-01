@@ -18,6 +18,7 @@ describe('Crumble', () => {
 	let fixture: ComponentFixture<Host>;
 	let button: HTMLButtonElement;
 	let reducedMotion: boolean;
+	let forcedColours: boolean;
 
 	const point = (type: string, pointerType = 'mouse'): void => {
 		button.dispatchEvent(
@@ -37,15 +38,18 @@ describe('Crumble', () => {
 			]
 		});
 		reducedMotion = false;
+		forcedColours = false;
+		const queries = new Map([
+			['(prefers-reduced-motion: reduce)', () => reducedMotion],
+			['(hover: hover) and (forced-colors: none)', () => !forcedColours]
+		]);
 		TestBed.configureTestingModule({
 			providers: [
 				{
 					provide: MediaMatcher,
 					useValue: {
 						matchMedia: (query: string) => ({
-							matches: query.includes('reduced-motion')
-								? reducedMotion
-								: true
+							matches: queries.get(query)!()
 						})
 					}
 				}
@@ -78,6 +82,8 @@ describe('Crumble', () => {
 	it.each([
 		['a touch', () => undefined, 'touch'],
 		['reduced motion', () => (reducedMotion = true), 'mouse'],
+		['forced colours', () => (forcedColours = true), 'mouse'],
+		['keyboard focus', () => button.focus(), 'mouse'],
 		[
 			'a disabled button',
 			() => fixture.componentInstance.disabled.set(true),
@@ -96,6 +102,14 @@ describe('Crumble', () => {
 		point('pointerenter', pointerType);
 
 		expect(crumbling()).toBe(false);
+	});
+
+	it('hides its copy of the label from assistive technology', () => {
+		point('pointerenter');
+
+		const copy = button.querySelector('[data-crumble-cover]')!;
+		expect(copy.getAttribute('aria-hidden')).toBe('true');
+		expect(copy.hasAttribute('inert')).toBe(true);
 	});
 
 	it('stops when the button becomes disabled halfway', async () => {

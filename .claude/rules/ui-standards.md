@@ -52,9 +52,11 @@ Every colour comes from the palette in `src/theme-colours.scss`.
   Never long text, players, slashes, the footer, or the main content at the top
   of a page.
 - Filled buttons crumble on hover by themselves (`src/app/shared/ui/crumble/`).
-  Things used all the time, such as the navbar, just fade.
-- A new animation asks `Motion` (`arrive/motion.ts`) first, so they can all be
-  switched off in one place.
+  Things used all the time, such as the navbar, just fade. The crumble copies a
+  button's content, so don't style that content by position (`:last-child`) or
+  from outside the button (`button > span`): the copy can differ.
+- A new animation asks `Motion` (`src/app/shared/ui/motion/`) first, so they can
+  all be switched off in one place.
 
 #### Controls
 
