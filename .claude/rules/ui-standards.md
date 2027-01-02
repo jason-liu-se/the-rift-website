@@ -19,9 +19,30 @@ Every colour comes from the palette in `src/theme-colours.scss`.
   both theme maps.
 - `ThemeStore` (`src/app/core/theme/`) sets `data-theme` on `<html>`; without
   scripts the tokens follow the device setting.
-- The focus ring uses `--focus`: white on dark, near-black on light. A section
-  that stays dark or coloured in both themes sets `--focus: var(--warm-white)`
-  on itself.
+- The focus ring uses `--focus`: white on dark, near-black on light.
+
+#### Base styles
+
+- Put `class="redesigned"` on the root of each redesigned area (the shell, a
+  page, a pop-up; CDK overlays render outside their component, so give them the
+  class too). It sets the font, text colour, page background, plain links and
+  focus ring inside, and switches off the old global font rule there, so don't
+  wrap an old page in it.
+- `@use` the mixins a component needs from `src/`: `layout`, `typography`,
+  `links`, `focus`, `surfaces`. Give headings a typography mixin; sizes used
+  only once stay with their page. Give headings and paragraphs their own margins
+  (Material's still apply).
+- `page-grid` children need a `grid-column`. Flex children with long words need
+  `min-width: 0`. `standalone-link` isn't for links inside a sentence.
+- Space with the `--space-*`, `--page-edge`, `--grid-gap`, `--section-gap` and
+  `--radius*` properties (`src/_redesigned.scss`).
+- Everything focusable in `.redesigned` already has the ring; include
+  `focus-ring` only where another rule removes it. Inside a clipping container,
+  set a negative `outline-offset`.
+- A section or card that stays dark or coloured in both themes includes
+  `coloured-surface`; a page-coloured card inside one includes `theme-surface`.
+- Icons are `@lucide/angular`, one import per icon
+  (`<svg lucideArrowRight></svg>`), without a wrapper.
 
 ### Pages not yet redesigned, and admin
 

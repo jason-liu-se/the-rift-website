@@ -104,6 +104,7 @@ src/
 ├── assets/           Images, versioned by name (see below)
 ├── environments/     Generated from .env; don't edit
 ├── fonts/            Self-hosted fonts and their licences
+├── _*.scss           Shared styles, including the redesign's base mixins
 └── server.ts         Server request handler
 e2e/                  Playwright tests
 scripts/              Environment, API contract, and crawler file scripts

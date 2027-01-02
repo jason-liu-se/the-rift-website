@@ -9,6 +9,9 @@ $colour-warm-white: #fbfaf5;
 $colour-near-black: #0d0a13;
 $colour-deep-crimson-red: #a82a3c;
 $colour-mauve-grey: #363140;
+$colour-honey: #fddb91;
+$colour-lavender-grey: #d5d0e0;
+$colour-salmon-pink: #ff9aa5;
 
 // Brand, controls and sections: the same in both themes
 $tokens-shared: (
@@ -16,7 +19,7 @@ $tokens-shared: (
 	rift-purple: $colour-rift-purple,
 	rift-purple-hover: $colour-rift-lilac,
 	rift-purple-line: $colour-rift-violet-line,
-	honey: #fddb91,
+	honey: $colour-honey,
 	warm-white: $colour-warm-white,
 	button-hover-ink: $colour-near-black,
 	second-blue: #284e99,
@@ -49,12 +52,12 @@ $tokens-dark: (
 	deepest: #17131e,
 	card-edge: $colour-near-black,
 	text: $colour-warm-white,
-	text-soft: #d5d0e0,
+	text-soft: $colour-lavender-grey,
 	highlight: $colour-rift-lilac,
 	icon: $colour-rift-lilac,
 	line: $colour-rift-violet-line,
 	focus: $colour-warm-white,
-	error: #ff9aa5,
+	error: $colour-salmon-pink,
 	nav-shadow: 0 2px 12px #0b081199
 );
 
@@ -75,6 +78,15 @@ $tokens-light: (
 	focus: $colour-near-black,
 	error: $colour-deep-crimson-red,
 	nav-shadow: 0 2px 12px #8a6a2a40
+);
+
+// Sections and cards that stay dark or coloured in both themes (_surfaces.scss)
+$tokens-coloured: (
+	text: $colour-warm-white,
+	text-soft: $colour-lavender-grey,
+	highlight: $colour-honey,
+	focus: $colour-warm-white,
+	error: $colour-salmon-pink
 );
 
 // Older palette

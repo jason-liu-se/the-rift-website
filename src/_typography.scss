@@ -1,0 +1,61 @@
+// The redesign's type scale. Colour and margins are the page's own. Each sets
+// letter-spacing to undo Material's `.mat-typography` heading rules.
+@use "sass:math";
+
+// Sizes grow between the design's phone width and the desktop breakpoint.
+$-phone-width: 390px;
+$-desktop-width: 960px; // 60rem
+
+// rem plus vw, so text still follows the browser's text size and zoom.
+@function -fluid($phone, $desktop) {
+	$slope: math.div($desktop - $phone, $-desktop-width - $-phone-width);
+	$base: math.div($phone - $slope * $-phone-width, 16px);
+
+	@return clamp(
+		#{math.div($phone, 16px)}rem,
+		#{$base}rem + #{$slope * 100}vw,
+		#{math.div($desktop, 16px)}rem
+	);
+}
+
+@mixin -heading($phone, $desktop) {
+	font-family: var(--font-heading);
+	font-size: -fluid($phone, $desktop);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-wrap: balance;
+}
+
+@mixin page-title {
+	@include -heading(34px, 48px);
+}
+
+@mixin section-heading {
+	@include -heading(26px, 36px);
+}
+
+@mixin item-heading {
+	@include -heading(24px, 28px);
+}
+
+@mixin card-title {
+	@include -heading(22px, 26px);
+}
+
+@mixin body-text {
+	font-family: var(--font-body);
+	font-size: -fluid(17px, 18px);
+	font-weight: 400;
+	line-height: 1.6;
+	letter-spacing: normal;
+}
+
+// Dates and labels: the smallest size the design allows.
+@mixin label-text {
+	font-family: var(--font-body);
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: normal;
+}
