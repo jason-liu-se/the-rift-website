@@ -25,12 +25,20 @@ function isBlank(value: unknown): boolean {
 	);
 }
 
-/** The type's own fields and draft options of a draft's `fields`. */
+/**
+ * The type's own fields and draft options of a draft's `fields`. An emptied
+ * list (dimensions, tags) stays: left out, publishing an edit keeps the old
+ * one.
+ */
 export function pickDraftFields<T extends DraftType>(
 	type: T,
 	fields: object
 ): DraftFields<T> {
-	return pickKeys(fields, [...fieldKeysOf(type), ...DRAFT_OPTION_KEYS[type]]);
+	return pickKeys(
+		fields,
+		[...fieldKeysOf(type), ...DRAFT_OPTION_KEYS[type]],
+		(value) => Array.isArray(value) || !isBlank(value)
+	);
 }
 
 /**
@@ -41,17 +49,22 @@ export function pickItemFields<T extends DraftType>(
 	type: T,
 	item: object
 ): DraftFields<T> {
-	return pickKeys(item, [...fieldKeysOf(type), 'visible']);
+	return pickKeys(
+		item,
+		[...fieldKeysOf(type), 'visible'],
+		(value) => !isBlank(value)
+	);
 }
 
 function pickKeys<T extends DraftType>(
 	source: object,
-	keys: readonly PropertyKey[]
+	keys: readonly PropertyKey[],
+	isKept: (value: unknown) => boolean
 ): DraftFields<T> {
 	const values = source as Record<PropertyKey, unknown>;
 	return Object.fromEntries(
 		keys
-			.filter((key) => !isBlank(values[key]))
+			.filter((key) => isKept(values[key]))
 			.map((key) => [key, values[key]])
 	) as DraftFields<T>;
 }
