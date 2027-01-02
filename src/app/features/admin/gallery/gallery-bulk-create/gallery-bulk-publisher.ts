@@ -12,7 +12,7 @@ import {
 	tap
 } from 'rxjs';
 import { MAX_UPLOAD_FILES } from 'src/app/core/config/uploads';
-import { COLLECTION_TYPES } from '../../collection-type-configs';
+import { toGalleryAlbum } from '../gallery-album';
 import { BulkActionRunner } from '../../editor-list/bulk-action-runner';
 import {
 	BulkSummary,
@@ -85,7 +85,7 @@ export class GalleryBulkPublisher {
 		);
 		return from(batches).pipe(
 			concatMap(({ collection, chunk }) => {
-				const album = COLLECTION_TYPES.gallery.uploadAlbum(collection);
+				const album = toGalleryAlbum(collection);
 				if (!album) {
 					return EMPTY;
 				}

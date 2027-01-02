@@ -130,6 +130,22 @@ describe('DraftEditor', () => {
 		expect(text()).toContain('Fields marked * are required.');
 	});
 
+	it("won't publish a post scheduled in the past", () => {
+		session.fields.set({
+			title: 'Mine',
+			content: 'Body',
+			visible: true,
+			date: '2020-01-01T12:00:00.000Z'
+		});
+		fixture.detectChanges();
+
+		button('Schedule').click();
+		fixture.detectChanges();
+
+		expect(session.publish).not.toHaveBeenCalled();
+		expect(text()).toContain('Choose a time in the future.');
+	});
+
 	it('shows their version when the item changed, to overwrite or merge', () => {
 		session.conflict.set({ kind: 'item', theirs: THEIRS });
 		fixture.detectChanges();

@@ -29,7 +29,7 @@
 					[title]="item.title"
 					[desc]="item.desc"
 					[src]="item.downloadUrl"
-					[imgSrc]="item.imageUrl"
+					[imgSrc]="item.dimensions?.[0]?.imageUrl ?? ''"
 					[editId]="item.id"
 				></app-download-card>
 				}

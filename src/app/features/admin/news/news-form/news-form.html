@@ -14,26 +14,16 @@
 	>
 	}
 </mat-form-field>
-<mat-form-field subscriptSizing="dynamic">
-	<mat-label>{{ spec.content.label }}</mat-label>
-	<textarea
-		matInput
-		[required]="!!spec.content.required"
-		cdkTextareaAutosize
-		cdkAutosizeMinRows="8"
-		cdkAutosizeMaxRows="24"
-		[maxlength]="maxContentLength"
-		[ngModel]="fields().content ?? ''"
-		(ngModelChange)="setContent($event)"
-	></textarea>
-	<mat-hint>Markdown. Images must be on imgur or imgbb.</mat-hint>
-	@if (isNearLimit(fields().content, maxContentLength)) {
-	<mat-hint align="end"
-		>{{ (fields().content ?? "").length }} / {{ maxContentLength
-		}}</mat-hint
-	>
-	}
-</mat-form-field>
+<app-text-area-field
+	[label]="spec.content.label"
+	[required]="!!spec.content.required"
+	[minRows]="8"
+	[maxRows]="24"
+	[maxLength]="maxContentLength"
+	hint="Markdown. Images must be on imgur or imgbb."
+	[text]="fields().content ?? ''"
+	(textChange)="setContent($event)"
+/>
 <app-image-field
 	[label]="spec.imageUrl.label"
 	[album]="{ album: 'news' }"

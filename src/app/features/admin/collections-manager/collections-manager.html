@@ -6,12 +6,21 @@
 	(deleted)="delete($event)"
 	(newStarted)="startNew()"
 />
-@if (session(); as session) {
+@if (session(); as session) { @if (isGallerySession(session)) {
+<app-gallery-collection-form
+	#form
+	class="form"
+	[session]="session"
+	(published)="editor.notePublished()"
+	(discarded)="editor.noteDiscarded()"
+/>
+} @else {
 <app-collection-form
+	#form
 	class="form"
 	[type]="type()"
 	[session]="session"
 	(published)="editor.notePublished()"
 	(discarded)="editor.noteDiscarded()"
 />
-}
+} }

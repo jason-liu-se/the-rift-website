@@ -1,4 +1,3 @@
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { Component, computed, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
@@ -11,6 +10,7 @@ import { DRAFT_FIELDS } from '../../editor-content/editor-content-types';
 import { DraftSession } from '../../drafts/draft-session';
 import { isNearLimit } from '../../near-limit';
 import { ImageField } from '../../image-field/image-field';
+import { TextAreaField } from '../../text-area-field/text-area-field';
 import { NewsDateField } from '../news-date-field/news-date-field';
 
 /**
@@ -22,14 +22,14 @@ import { NewsDateField } from '../news-date-field/news-date-field';
 	templateUrl: './news-form.html',
 	styleUrl: './news-form.scss',
 	imports: [
-		CdkTextareaAutosize,
 		FormsModule,
 		ImageField,
 		MatFormField,
 		MatHint,
 		MatInput,
 		MatLabel,
-		NewsDateField
+		NewsDateField,
+		TextAreaField
 	]
 })
 export class NewsForm {

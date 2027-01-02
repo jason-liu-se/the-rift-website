@@ -35,13 +35,14 @@ The decisions are in issue #101; the API's side is in the web-server's
 - **Per-type differences live in `EDITOR_TYPES`**
   (`features/admin/editor-type-configs.ts`): noun, search fields, flags, what a
   draft's row adds (`draftRowFields`), the list's `filters`, `columns`, `view`
-  and `defaultSort`, public page, new-item fields, and the type's form, preview,
-  and bulk actions (`features/admin/<type>/`). Shared code reads it; never check
-  `type === …`. Each draft type's fields (label, required) are `DRAFT_FIELDS`
+  and `defaultSort`, public page, new-item fields, what stops it publishing
+  (`findPublishProblem`), and the type's form, preview, and bulk actions
+  (`features/admin/<type>/`). Shared code reads it; never check `type === …`.
+  Each draft type's fields (label, required) are `DRAFT_FIELDS`
   (`editor-content-types.ts`), which the forms, conflicts and publish checks
   read; statuses' labels are `STATUS_LABELS` (`status-badge/`). A type's bulk
   actions run through `BULK_ACTION_HOST`. Collections' differences (their page's
-  path, upload album) live in `COLLECTION_TYPES` (`collection-type-configs.ts`).
+  path) live in `COLLECTION_TYPES` (`collection-type-configs.ts`).
 - **The list** (`editor-list/`): `EditorListStore` owns its state (type and
   filters from the URL, the loaded items and drafts, the selection, cleared on
   every load) and `EditorListActions` every write from it (row actions, bulk
@@ -65,23 +66,29 @@ The decisions are in issue #101; the API's side is in the web-server's
   with `collection-select/`. The Collections modal lists them, and the editor's
   drafts of new ones, beside `collection-form/`, which edits one collection
   draft at a time (`gallery-collections`, `downloads-collections`): a new one,
-  or an existing one's title and dimensions. Side by side, the list and the form
-  scroll separately. `CollectionsEditor` (provided by the modal) owns the open
-  draft and the drafts list; `collections-manager/` runs the list's actions and
-  shows `collection-list/` (cards from `toCollectionCards()`, with the list's
-  `StatusBadge` for unpublished ones) beside the form. Published and unpublished
-  collections are the same cards: a click opens one in the form, showing or
-  hiding one changes its draft, and deleting a published one writes at once. The
-  form shares the item editor's publishing (`DraftPublisher`,
-  `drafts/draft-publisher.ts`, given each editor's problems and messages),
-  footer (`draft-footer/`), undo and redo (`draft-history/`), and conflict
-  panel, with the footer in the modal's through `ModalFooterSlot`
-  (`modal-shell/modal-footer-slot.ts`). Dimensions (a name and image each) use
-  the same `dimensions-editor/` as map seasons, which add BlueMap fields
-  (`withMapFields`). Both show each dimension's image as a thumbnail on its card
-  (`withThumbnails`); a map's spans its taller fields, cropped narrower than
-  16:9. The `/gallery` card shows the collection's first dimension's image, or
-  none.
+  or an existing one's title. A collection only groups its items; a type with
+  more fields wraps the form and puts them inside, as
+  `gallery/gallery-collection-form/` does with dimensions. Side by side, the
+  list and the form scroll separately. `CollectionsEditor` (provided by the
+  modal) owns the open draft and the drafts list; `collections-manager/` runs
+  the list's actions and shows `collection-list/` (cards from
+  `toCollectionCards()`, with the list's `StatusBadge` for unpublished ones)
+  beside the form. Published and unpublished collections are the same cards: a
+  click opens one in the form, showing or hiding one changes its draft, and
+  deleting a published one writes at once. The form shares the item editor's
+  publishing (`DraftPublisher`, `drafts/draft-publisher.ts`, given each editor's
+  problems and messages), footer (`draft-footer/`), undo and redo
+  (`draft-history/`), and conflict panel, with the footer in the modal's through
+  `ModalFooterSlot` (`modal-shell/modal-footer-slot.ts`).
+- **Dimensions** (a name and image each) belong to gallery collections, download
+  items, and map seasons, all edited with `dimensions-editor/`; maps add BlueMap
+  fields (`withMapFields`). On gallery collections and downloads they're
+  optional (`optional-dimensions/`), and publishing waits until each has a name
+  and an image (`findDimensionsProblem`). A download has no image of its own;
+  its card shows its first dimension's. Each dimension's image is a thumbnail on
+  its card (`withThumbnails`); a map's spans its taller fields, cropped narrower
+  than 16:9. The `/gallery` card shows the collection's first dimension's image,
+  or none.
 - **Uploads:** drop zones use the `appFileDrop` directive
   (`image-upload/file-drop.ts`).
 - **Analytics** (`analytics/`, at `/admin/analytics?days=7|30|90`) reads
