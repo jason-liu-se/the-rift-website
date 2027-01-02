@@ -6,6 +6,7 @@ import {
 	CollectionTarget,
 	NewCollectionDraft
 } from '../collections-modal/collections-editor';
+import { DIMENSION_NOUN } from '../dimensions-editor/dimension-noun';
 import { ItemNoun, countItems } from '../editor-list/bulk-results';
 import { ItemStatus } from '../status-badge/status-badge';
 
@@ -108,5 +109,5 @@ function toDimensionCount(count: number | undefined): string[] {
 	if (!count) {
 		return [];
 	}
-	return [`${count} ${count === 1 ? 'dimension' : 'dimensions'}`];
+	return [countItems(count, DIMENSION_NOUN)];
 }

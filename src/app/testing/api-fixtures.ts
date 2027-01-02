@@ -233,7 +233,10 @@ export const EDITOR_DOWNLOAD_ITEM_ITEMS: EditorDownloadItem[] =
 		}))
 	).map(withAudit);
 export const EDITOR_DOWNLOAD_ITEMS: EditorDownloadItemSummary[] =
-	EDITOR_DOWNLOAD_ITEM_ITEMS.map((item) => omit(item, 'desc', 'dimensions'));
+	EDITOR_DOWNLOAD_ITEM_ITEMS.map((item) => ({
+		...omit(item, 'desc', 'dimensions'),
+		dimensionCount: item.dimensions?.length ?? 0
+	}));
 
 export const EDITOR_DOWNLOAD_COLLECTIONS: EditorCollection[] =
 	DOWNLOAD_COLLECTIONS.map(({ name, title, items }, index) => ({

@@ -494,10 +494,9 @@ test.describe('downloads', () => {
 		await page.route(`${API_URL}/editor/drafts/*/publish`, (route) =>
 			route.fulfill({ json: EDITOR_DOWNLOAD_ITEM_ITEMS[0] })
 		);
-		await page
-			.getByRole('row')
-			.filter({ hasText: 'World download' })
-			.click();
+		const row = page.getByRole('row').filter({ hasText: 'World download' });
+		await expect(row).toContainText('2 dimensions');
+		await row.click();
 		await page.getByRole('button', { name: 'Add a dimension' }).click();
 		const name = page.getByRole('textbox', { name: 'Name' }).last();
 		await expect(name).toBeFocused();
