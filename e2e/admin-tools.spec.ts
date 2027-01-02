@@ -489,7 +489,7 @@ test.describe('downloads', () => {
 		page
 	}) => {
 		const saves = (await acceptDraftSaves(page)) as {
-			fields: { dimensions?: object[] };
+			fields: { dimensions?: object[]; imageUrl?: string };
 		}[];
 		await page.route(`${API_URL}/editor/drafts/*/publish`, (route) =>
 			route.fulfill({ json: EDITOR_DOWNLOAD_ITEM_ITEMS[0] })
@@ -520,6 +520,9 @@ test.describe('downloads', () => {
 			...EDITOR_DOWNLOAD_ITEM_ITEMS[0].dimensions!,
 			{ name: 'End', imageUrl: 'https://i.imgur.com/end.png' }
 		]);
+		expect(saves.at(-1)?.fields.imageUrl).toBe(
+			EDITOR_DOWNLOAD_ITEM_ITEMS[0].dimensions![0].imageUrl
+		);
 	});
 });
 

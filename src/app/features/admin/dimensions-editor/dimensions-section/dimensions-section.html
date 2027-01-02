@@ -4,11 +4,15 @@
 >
 	@if (headingLevel() === 3) {
 	<h3 id="dimensions-heading" class="heading">
-		Dimensions <span class="optional">optional</span>
+		Dimensions@if (required()) {*} @else {
+		<span class="optional">optional</span>
+		}
 	</h3>
 	} @else {
 	<h4 id="dimensions-heading" class="heading">
-		Dimensions <span class="optional">optional</span>
+		Dimensions@if (required()) {*} @else {
+		<span class="optional">optional</span>
+		}
 	</h4>
 	}
 	<app-dimensions-editor
