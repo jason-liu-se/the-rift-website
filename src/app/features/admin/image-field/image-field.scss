@@ -19,12 +19,14 @@
 
 .row {
 	display: flex;
+	// Upload goes below a link field too narrow to share its line.
+	flex-wrap: wrap;
 	align-items: flex-start;
 	gap: 8px;
 }
 
 .link {
-	flex: 1;
+	flex: 1 1 12rem;
 	min-width: 0;
 }
 

@@ -23,6 +23,9 @@
 // Each dimension a card of its own: a tinted header band over its fields.
 fieldset {
 	display: grid;
+	// Not its content's width: a narrow screen's card would be cut off.
+	min-width: 0;
+	grid-template-columns: minmax(0, 1fr);
 	margin: 0;
 	padding: 0;
 	overflow: hidden;
@@ -63,13 +66,14 @@ fieldset {
 
 .card-body {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 12px;
 	padding: 16px;
 }
 
 .fields {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
 	gap: 12px;
 
 	.wide {
@@ -113,7 +117,10 @@ app-item-thumbnail {
 		}
 
 		.fields {
-			grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+			grid-template-columns: repeat(
+				auto-fill,
+				minmax(min(12rem, 100%), 1fr)
+			);
 		}
 	}
 }
