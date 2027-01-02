@@ -118,6 +118,15 @@ app-item-thumbnail {
 	}
 }
 
+// A narrow card (a download's, beside its preview): crop the thumbnail so the
+// image link and Upload still fit.
+@container (32rem <= width < 38rem) {
+	.with-thumbnail app-item-thumbnail {
+		width: 10rem;
+		aspect-ratio: auto;
+	}
+}
+
 .cdk-drag-preview fieldset {
 	box-shadow: 0 8px 24px rgba($colour-dark-text, 0.2);
 }
