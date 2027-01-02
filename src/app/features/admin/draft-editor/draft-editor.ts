@@ -29,12 +29,10 @@ import { AdminNotifier } from 'src/app/features/admin/admin-notifier';
 import {
 	ItemOf,
 	fieldLabelsOf,
-	hasOptionalDimensions,
 	requiredFieldsOf
 } from 'src/app/features/admin/editor-content/editor-content-types';
-import { findDimensionsProblem } from '../dimensions-editor/dimensions-problem';
 import { DraftSession } from '../drafts/draft-session';
-import { DraftFields, findMissingFields } from '../drafts/draft-fields';
+import { findMissingFields } from '../drafts/draft-fields';
 import { UNPUBLISHED_CHANGES } from '../status-badge/status-badge';
 import { DraftPublisher } from '../drafts/draft-publisher';
 import { EDITOR_TYPES } from '../editor-type-configs';
@@ -43,11 +41,7 @@ import { ModalShell } from '../modal-shell/modal-shell';
 import { DraftFooter } from '../draft-footer/draft-footer';
 import { DraftHistory } from '../draft-history/draft-history';
 import { DraftConflict } from './draft-conflict/draft-conflict';
-import {
-	PublishSettings,
-	findScheduleProblem,
-	toDateChoice
-} from './publish-settings';
+import { PublishSettings, toDateChoice } from './publish-settings';
 
 /** What the editor's ⋮ menu can do with the published item. */
 export interface PublishedItemActions {
@@ -126,14 +120,6 @@ export class DraftEditor<T extends EditorContentType> {
 			requiredFieldsOf(this.session().type)
 		)
 	);
-	private readonly hasDimensionsProblem = computed(
-		() =>
-			hasOptionalDimensions(this.session().type) &&
-			!!findDimensionsProblem(
-				(this.session().fields() as DraftFields<'downloads'>)
-					.dimensions ?? []
-			)
-	);
 	protected readonly publisher = new DraftPublisher<T>({
 		session: this.session,
 		noun: () => this.noun().one,
@@ -160,9 +146,7 @@ export class DraftEditor<T extends EditorContentType> {
 		if (this.missingFields().length > 0) {
 			return 'Fields marked * are required.';
 		}
-		return this.hasDimensionsProblem()
-			? 'Fix the problems marked above.'
-			: findScheduleProblem(this.date());
+		return this.config().findPublishProblem?.(this.session().fields());
 	}
 
 	protected close(): void {

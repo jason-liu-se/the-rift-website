@@ -14,6 +14,9 @@ import { describeWriteError } from '../write-errors';
 import { discardDraft } from './discard-draft';
 import { DraftSession } from './draft-session';
 
+/** Why it can't publish when the fields themselves show what's wrong. */
+export const MARKED_PROBLEMS = 'Fix the problems marked above.';
+
 /** What differs between the editors that publish drafts (items, collections). */
 export interface DraftPublisherOptions<T extends DraftType> {
 	session: Signal<DraftSession<T>>;

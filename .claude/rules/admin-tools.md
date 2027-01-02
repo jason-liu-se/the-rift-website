@@ -35,13 +35,14 @@ The decisions are in issue #101; the API's side is in the web-server's
 - **Per-type differences live in `EDITOR_TYPES`**
   (`features/admin/editor-type-configs.ts`): noun, search fields, flags, what a
   draft's row adds (`draftRowFields`), the list's `filters`, `columns`, `view`
-  and `defaultSort`, public page, new-item fields, and the type's form, preview,
-  and bulk actions (`features/admin/<type>/`). Shared code reads it; never check
-  `type === …`. Each draft type's fields (label, required) are `DRAFT_FIELDS`
+  and `defaultSort`, public page, new-item fields, what stops it publishing
+  (`findPublishProblem`), and the type's form, preview, and bulk actions
+  (`features/admin/<type>/`). Shared code reads it; never check `type === …`.
+  Each draft type's fields (label, required) are `DRAFT_FIELDS`
   (`editor-content-types.ts`), which the forms, conflicts and publish checks
   read; statuses' labels are `STATUS_LABELS` (`status-badge/`). A type's bulk
   actions run through `BULK_ACTION_HOST`. Collections' differences (their page's
-  path, upload album) live in `COLLECTION_TYPES` (`collection-type-configs.ts`).
+  path) live in `COLLECTION_TYPES` (`collection-type-configs.ts`).
 - **The list** (`editor-list/`): `EditorListStore` owns its state (type and
   filters from the URL, the loaded items and drafts, the selection, cleared on
   every load) and `EditorListActions` every write from it (row actions, bulk
@@ -83,10 +84,9 @@ The decisions are in issue #101; the API's side is in the web-server's
   items, and map seasons, all edited with `dimensions-editor/`; maps add BlueMap
   fields (`withMapFields`). On gallery collections and downloads they're
   optional (`optional-dimensions/`), and publishing waits until each has a name
-  and an image (`findDimensionsProblem`). Which types those are is their
-  `DRAFT_FIELDS` (`hasOptionalDimensions`). Each dimension's image is a
-  thumbnail on its card (`withThumbnails`); a map's spans its taller fields,
-  cropped narrower than 16:9. The `/gallery` card shows the collection's first
+  and an image (`findDimensionsProblem`). Each dimension's image is a thumbnail
+  on its card (`withThumbnails`); a map's spans its taller fields, cropped
+  narrower than 16:9. The `/gallery` card shows the collection's first
   dimension's image, or none.
 - **Uploads:** drop zones use the `appFileDrop` directive
   (`image-upload/file-drop.ts`).
