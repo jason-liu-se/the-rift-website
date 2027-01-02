@@ -1,4 +1,7 @@
-import { DraftSummary, EditorCollection } from 'src/app/core/api/api-responses';
+import {
+	DraftSummary,
+	EditorGalleryCollection
+} from 'src/app/core/api/api-responses';
 import {
 	CollectionTarget,
 	NewCollectionDraft
@@ -14,7 +17,7 @@ export interface CollectionCardContent {
 	/** The published collection, or a new one's draft ID. */
 	target: CollectionTarget;
 	title: string;
-	/** Its URL, item count, and dimension count. */
+	/** Its URL, item count, and (a gallery's) dimension count. */
 	details: string;
 	isVisible: boolean;
 	/** A new one (its visibility is the eye button's). */
@@ -53,7 +56,8 @@ export function toCollectionCards({
 	newDrafts: readonly NewCollectionDraft[];
 	/** Each published collection's edit draft, by its slug. */
 	editDrafts: ReadonlyMap<string, DraftSummary>;
-	collections: readonly EditorCollection[];
+	/** A downloads collection has no dimensions. */
+	collections: readonly EditorGalleryCollection[];
 	open?: OpenCollectionDraft;
 	/** Where a collection's page is, before its slug (the gallery's). */
 	urlPrefix?: string;

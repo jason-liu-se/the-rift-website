@@ -74,6 +74,11 @@ export interface EditorTypeConfig<T extends EditorContentType> {
 	/** News: publishing chooses when it goes live. */
 	hasDate: boolean;
 	hasCollections: boolean;
+	/**
+	 * Publishing waits for every dimension to have a name and an image; the
+	 * form says so beside them.
+	 */
+	checksDimensions?: boolean;
 	/** Takes many items at once (from the create button's menu). */
 	hasBulkCreate: boolean;
 	/**
@@ -192,6 +197,7 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		],
 		hasDate: false,
 		hasCollections: true,
+		checksDimensions: true,
 		hasBulkCreate: false,
 		newItemFields: () => ({}),
 		form: DownloadsForm,

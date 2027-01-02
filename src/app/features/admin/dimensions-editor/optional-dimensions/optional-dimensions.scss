@@ -1,0 +1,26 @@
+@use "../../../../../theme-colours" as *;
+@use "../../../../../font-sizes" as *;
+
+section {
+	display: grid;
+	gap: 8px;
+}
+
+.heading {
+	margin-top: 4px;
+	font-size: $font-size-small;
+	font-weight: 600;
+}
+
+.optional {
+	margin-left: 4px;
+	color: rgba($colour-dark-text, 0.7);
+	font-size: $font-size-x-small;
+	font-weight: 400;
+}
+
+.problem {
+	margin: 0;
+	color: $colour-error;
+	font-size: $font-size-small;
+}

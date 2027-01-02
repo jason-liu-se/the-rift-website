@@ -1,0 +1,19 @@
+<section aria-labelledby="dimensions-heading">
+	<div
+		id="dimensions-heading"
+		class="heading"
+		role="heading"
+		[attr.aria-level]="headingLevel()"
+	>
+		Dimensions
+		<span class="optional">optional</span>
+	</div>
+	<app-dimensions-editor
+		withThumbnails
+		[album]="album()"
+		[noAlbumHint]="noAlbumHint()"
+		[dimensions]="dimensions()"
+		(dimensionsChange)="dimensionsChange.emit($event)"
+	/>
+	<p class="problem" aria-live="polite">{{ problem() }}</p>
+</section>

@@ -18,17 +18,17 @@
 	<app-draft-conflict
 		[session]="session()"
 		[noun]="noun"
-		[fieldLabels]="fieldLabels"
+		[fieldLabels]="fieldLabels()"
 		(overwrite)="publisher.overwrite()"
 		(publishAsNew)="publisher.publishAsNew()"
 		(discard)="publisher.discard()"
 	/>
 	<mat-form-field subscriptSizing="dynamic">
-		<mat-label>{{ spec.title.label }}</mat-label>
+		<mat-label>{{ spec().title.label }}</mat-label>
 		<input
 			matInput
 			name="title"
-			[required]="!!spec.title.required"
+			[required]="!!spec().title.required"
 			[maxlength]="maxTitleLength"
 			[ngModel]="fields().title ?? ''"
 			(ngModelChange)="setTitle($event)"
@@ -40,11 +40,11 @@
 	</p>
 	} @else {
 	<mat-form-field subscriptSizing="dynamic">
-		<mat-label>{{ spec.slug.label }}</mat-label>
+		<mat-label>{{ spec().slug.label }}</mat-label>
 		<input
 			matInput
 			name="slug"
-			[required]="!!spec.slug.required"
+			[required]="!!spec().slug.required"
 			autocapitalize="off"
 			spellcheck="false"
 			[maxlength]="maxSlugLength"
@@ -61,21 +61,16 @@
 	<p id="slug-problem" class="problem" aria-live="polite">
 		{{ shownSlugProblem() }}
 	</p>
+	} @if (hasDimensions()) {
+	<app-optional-dimensions
+		[headingLevel]="4"
+		[album]="album()"
+		noAlbumHint="Enter a slug to upload images."
+		[dimensions]="dimensions()"
+		[problem]="shownDimensionsProblem()"
+		(dimensionsChange)="setDimensions($event)"
+	/>
 	}
-	<section class="dimensions" aria-labelledby="dimensions-heading">
-		<h4 id="dimensions-heading" class="dimensions-heading">
-			Dimensions
-			<span class="optional">optional</span>
-		</h4>
-		<app-dimensions-editor
-			withThumbnails
-			[album]="album()"
-			noAlbumHint="Enter a slug to upload images."
-			[dimensions]="fields().dimensions ?? []"
-			(dimensionsChange)="setDimensions($event)"
-		/>
-		<p class="problem" aria-live="polite">{{ shownDimensionsProblem() }}</p>
-	</section>
 </form>
 
 <!-- The modal's footer (see CollectionsModal). -->

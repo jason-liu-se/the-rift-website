@@ -25,24 +25,6 @@
 	font-size: $font-size-x-small;
 }
 
-.dimensions {
-	display: grid;
-	gap: 8px;
-}
-
-.dimensions-heading {
-	margin: 4px 0 0;
-	font-size: $font-size-small;
-	font-weight: 600;
-}
-
-.optional {
-	margin-left: 4px;
-	color: rgba($colour-dark-text, 0.7);
-	font-size: $font-size-x-small;
-	font-weight: 400;
-}
-
 .problem {
 	margin: 0;
 	color: $colour-error;

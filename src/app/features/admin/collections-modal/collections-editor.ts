@@ -39,6 +39,7 @@ export type CollectionTarget = EditorCollection | string;
 export interface NewCollectionDraft {
 	id: string;
 	fields: { title?: string; slug?: string; visible?: boolean };
+	/** A gallery's. */
 	dimensionCount?: number;
 }
 

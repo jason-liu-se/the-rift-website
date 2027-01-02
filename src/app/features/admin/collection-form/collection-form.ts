@@ -17,12 +17,15 @@ import { Dimension, EditorCollection } from 'src/app/core/api/api-responses';
 import {
 	CollectionContentType,
 	DRAFT_FIELDS,
-	fieldLabelsOf
+	fieldLabelsOf,
+	toCollectionDraftType
 } from 'src/app/features/admin/editor-content/editor-content-types';
 import { DraftPublisher } from '../drafts/draft-publisher';
 import { COLLECTION_NOUN, COLLECTION_TYPES } from '../collection-type-configs';
 import { CollectionSession } from '../collections-modal/collections-editor';
-import { DimensionsEditor } from '../dimensions-editor/dimensions-editor';
+import { findDimensionsProblem } from '../dimensions-editor/dimensions-problem';
+import { OptionalDimensions } from '../dimensions-editor/optional-dimensions/optional-dimensions';
+import { DraftFields } from '../drafts/draft-fields';
 import { DraftConflict } from '../draft-editor/draft-conflict/draft-conflict';
 import { DraftFooter } from '../draft-footer/draft-footer';
 import { DraftHistory } from '../draft-history/draft-history';
@@ -31,8 +34,8 @@ import { findSlugProblem, toSlug } from './collection-slug';
 
 /**
  * A collection's draft: a new one (its slug following the title until
- * edited, fixed once created) or an existing one's title and dimensions,
- * saved as it's typed. Its footer (save status, Discard, visibility,
+ * edited, fixed once created) or an existing one's title (and a gallery's
+ * dimensions), saved as it's typed. Its footer (save status, Discard, visibility,
  * Publish) goes in the modal's footer.
  */
 @Component({
@@ -40,7 +43,6 @@ import { findSlugProblem, toSlug } from './collection-slug';
 	templateUrl: './collection-form.html',
 	styleUrl: './collection-form.scss',
 	imports: [
-		DimensionsEditor,
 		DraftConflict,
 		DraftFooter,
 		DraftHistory,
@@ -49,7 +51,8 @@ import { findSlugProblem, toSlug } from './collection-slug';
 		MatHint,
 		MatInput,
 		MatLabel,
-		ModalFooter
+		ModalFooter,
+		OptionalDimensions
 	]
 })
 export class CollectionForm {
@@ -59,8 +62,16 @@ export class CollectionForm {
 	public readonly discarded = output<void>();
 
 	protected readonly noun = COLLECTION_NOUN;
-	protected readonly spec = DRAFT_FIELDS['gallery-collections'];
-	protected readonly fieldLabels = fieldLabelsOf('gallery-collections');
+	private readonly draftType = computed(() =>
+		toCollectionDraftType(this.type())
+	);
+	protected readonly spec = computed(() => DRAFT_FIELDS[this.draftType()]);
+	protected readonly fieldLabels = computed(() =>
+		fieldLabelsOf(this.draftType())
+	);
+	protected readonly hasDimensions = computed(
+		() => 'dimensions' in this.spec()
+	);
 	protected readonly maxSlugLength = MAX_COLLECTION_SLUG_LENGTH;
 	protected readonly maxTitleLength = MAX_COLLECTION_TITLE_LENGTH;
 	/** Problems show once publishing was tried. */
@@ -70,6 +81,12 @@ export class CollectionForm {
 	});
 
 	protected readonly fields = computed(() => this.session().fields());
+	/** Only a gallery collection's draft holds any. */
+	protected readonly dimensions = computed(
+		() =>
+			(this.fields() as DraftFields<'gallery-collections'>).dimensions ??
+			[]
+	);
 	protected readonly isEdit = computed(() => this.session().isEdit());
 	protected readonly urlPrefix = computed(
 		() => COLLECTION_TYPES[this.type()].pathPrefix
@@ -78,7 +95,7 @@ export class CollectionForm {
 		this.isEdit() ? undefined : findSlugProblem(this.fields().slug ?? '')
 	);
 	private readonly dimensionsProblem = computed(() =>
-		findDimensionsProblem(this.fields().dimensions ?? [])
+		findDimensionsProblem(this.dimensions())
 	);
 	protected readonly shownSlugProblem = computed(() =>
 		this.wasAttempted() ? this.slugProblem() : undefined
@@ -132,15 +149,6 @@ export class CollectionForm {
 			? 'Fix the problems marked above.'
 			: undefined;
 	}
-}
-
-/** Why the dimensions can't be saved, or undefined if they can. */
-export function findDimensionsProblem(
-	dimensions: readonly Dimension[]
-): string | undefined {
-	return dimensions.some(({ name, imageUrl }) => !name.trim() || !imageUrl)
-		? 'Give every dimension a name and an image.'
-		: undefined;
 }
 
 /** A 409 without the item: the slug is already taken. */

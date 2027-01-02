@@ -15,15 +15,19 @@ import { AuthSession } from 'src/app/core/auth/auth-session';
 import { EDITOR_GALLERY_COLLECTIONS } from 'src/app/testing/api-fixtures';
 import { environment } from 'src/environments/environment';
 import { CollectionsStore } from '../collections-store';
+import { CollectionContentType } from '../editor-content/editor-content-types';
 import { findSlugProblem, toSlug } from '../collection-form/collection-slug';
 import { CollectionsEditor } from '../collections-modal/collections-editor';
 import { ModalFooterSlot } from '../modal-shell/modal-footer-slot';
 import { CollectionsManager } from './collections-manager';
 
+/** Whose collections the next `ModalHost` shows. */
+let modalType: CollectionContentType = 'gallery';
+
 /** The manager as the Collections modal shows it, its form's footer below. */
 @Component({
 	template: `<app-collections-manager
-			type="gallery"
+			[type]="type"
 			[itemNoun]="{ one: 'image', many: 'images' }"
 		/>
 		<ng-container *ngTemplateOutlet="footer.template() ?? null" />`,
@@ -32,9 +36,10 @@ import { CollectionsManager } from './collections-manager';
 })
 class ModalHost {
 	protected readonly footer = inject(ModalFooterSlot);
+	protected readonly type = modalType;
 
 	constructor() {
-		inject(CollectionsEditor).start('gallery');
+		inject(CollectionsEditor).start(modalType);
 	}
 }
 
@@ -223,6 +228,46 @@ describe('CollectionsManager', () => {
 			}
 		]);
 		httpTesting.match({ method: 'POST' });
+	});
+
+	it('opens an old downloads draft with dimensions, and saves it without them', () => {
+		fixture.destroy();
+		modalType = 'downloads';
+		const draftsUrl = `${DRAFTS_URL}?type=downloads-collections`;
+		const draft = {
+			id: 'old-draft',
+			type: 'downloads-collections',
+			fields: {
+				title: 'Worlds',
+				slug: 'worlds',
+				dimensions: [{ name: 'Overworld', imageUrl: '' }]
+			},
+			revision: 1
+		};
+		fixture = TestBed.createComponent(ModalHost);
+		modalType = 'gallery';
+		element = fixture.nativeElement;
+		fixture.detectChanges();
+		httpTesting.expectOne(draftsUrl).flush([draft]);
+		httpTesting
+			.expectOne(`${environment.API_URL}/editor/downloads/collections`)
+			.flush([]);
+		fixture.detectChanges();
+
+		button('Worlds').click();
+		httpTesting.expectOne(`${DRAFTS_URL}/old-draft`).flush(draft);
+		fixture.detectChanges();
+		expect(button('Add a dimension')).toBeUndefined();
+		type('title', 'World downloads');
+		button('Publish').click();
+
+		const { save } = expectPublish();
+		expect(save.fields).toEqual({
+			title: 'World downloads',
+			slug: 'world-downloads',
+			visible: true
+		});
+		httpTesting.match(() => true);
 	});
 
 	it('hides a collection in its draft, publishing nothing', () => {
