@@ -218,9 +218,7 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 					title: fields.title || 'Untitled',
 					details: fields.dimensionCount
 						? countItems(fields.dimensionCount, DIMENSION_NOUN)
-						: undefined,
-					hasImage: true,
-					imageUrl: fields.imageUrl
+						: undefined
 				}),
 				sort: { by: 'title', firstOrder: 'asc' },
 				card: 'title'

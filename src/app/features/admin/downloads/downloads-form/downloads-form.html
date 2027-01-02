@@ -35,13 +35,6 @@
 		(ngModelChange)="update({ downloadUrl: $event })"
 	/>
 </mat-form-field>
-<app-image-field
-	[label]="spec.imageUrl.label"
-	[required]="!!spec.imageUrl.required"
-	[album]="{ album: 'downloads' }"
-	[url]="fields().imageUrl ?? ''"
-	(urlChange)="update({ imageUrl: $event })"
-/>
 <app-optional-dimensions
 	[headingLevel]="3"
 	[album]="{ album: 'downloads' }"

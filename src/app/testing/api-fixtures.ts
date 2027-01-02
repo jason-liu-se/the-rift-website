@@ -104,8 +104,6 @@ export const DOWNLOAD_COLLECTIONS: DownloadCollection[] = [
 				title: 'World download',
 				desc: 'The full season 5 world.',
 				downloadUrl: 'https://example.com/season-5.zip',
-				imageUrl:
-					'/assets/general-background-images/mountain-side-1.v1.webp',
 				dimensions: [
 					{
 						name: 'Overworld',
