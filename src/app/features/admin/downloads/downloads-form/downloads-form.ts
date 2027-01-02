@@ -1,7 +1,6 @@
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { Component, computed, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import {
 	MAX_DOWNLOAD_DESCRIPTION_LENGTH,
@@ -15,8 +14,8 @@ import { OptionalDimensions } from '../../dimensions-editor/optional-dimensions/
 import { PublishSettings } from '../../draft-editor/publish-settings';
 import { DRAFT_FIELDS } from '../../editor-content/editor-content-types';
 import { DraftSession } from '../../drafts/draft-session';
-import { isNearLimit } from '../../near-limit';
 import { ImageField } from '../../image-field/image-field';
+import { TextAreaField } from '../../text-area-field/text-area-field';
 
 /**
  * A download's fields: collection, title, description, download link, image,
@@ -28,14 +27,13 @@ import { ImageField } from '../../image-field/image-field';
 	styles: ':host { display: grid; gap: 16px; }',
 	imports: [
 		CollectionSelect,
-		CdkTextareaAutosize,
 		FormsModule,
 		ImageField,
 		MatFormField,
-		MatHint,
 		MatInput,
 		MatLabel,
-		OptionalDimensions
+		OptionalDimensions,
+		TextAreaField
 	]
 })
 export class DownloadsForm {
@@ -47,7 +45,6 @@ export class DownloadsForm {
 	protected readonly maxTitleLength = MAX_DOWNLOAD_TITLE_LENGTH;
 	protected readonly maxDescLength = MAX_DOWNLOAD_DESCRIPTION_LENGTH;
 	protected readonly maxUrlLength = MAX_URL_LENGTH;
-	protected readonly isNearLimit = isNearLimit;
 	protected readonly fields = computed(() => this.session().fields());
 	protected readonly dimensionsProblem = computed(() =>
 		this.settings.wasAttempted()
