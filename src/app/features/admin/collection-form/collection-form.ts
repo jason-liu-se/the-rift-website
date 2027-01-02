@@ -20,7 +20,7 @@ import {
 	fieldLabelsOf,
 	toCollectionDraftType
 } from 'src/app/features/admin/editor-content/editor-content-types';
-import { DraftPublisher } from '../drafts/draft-publisher';
+import { DraftPublisher, MARKED_PROBLEMS } from '../drafts/draft-publisher';
 import { COLLECTION_NOUN, COLLECTION_TYPES } from '../collection-type-configs';
 import { CollectionSession } from '../collections-modal/collections-editor';
 import { DraftConflict } from '../draft-editor/draft-conflict/draft-conflict';
@@ -123,7 +123,7 @@ export class CollectionForm {
 			return 'Fields marked * are required.';
 		}
 		return this.slugProblem() || this.hasAddedFieldsProblem()
-			? 'Fix the problems marked above.'
+			? MARKED_PROBLEMS
 			: undefined;
 	}
 }

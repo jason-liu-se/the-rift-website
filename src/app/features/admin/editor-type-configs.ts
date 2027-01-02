@@ -11,6 +11,9 @@ import {
 	CollectionContentType,
 	SummaryOf
 } from 'src/app/features/admin/editor-content/editor-content-types';
+import { findDimensionsProblem } from './dimensions-editor/dimensions-problem';
+import { findScheduleProblem } from './draft-editor/publish-settings';
+import { MARKED_PROBLEMS } from './drafts/draft-publisher';
 import { DownloadsForm } from './downloads/downloads-form/downloads-form';
 import { DownloadsPreview } from './downloads/downloads-preview/downloads-preview';
 import { DIMENSION_NOUN } from './dimensions-editor/dimension-noun';
@@ -84,6 +87,11 @@ export interface EditorTypeConfig<T extends EditorContentType> {
 	newItemFields: () => DraftFields<T> | Observable<DraftFields<T>>;
 	/** The fields, given the open `session` (a `DraftSession<T>`). */
 	form: Type<unknown>;
+	/**
+	 * Why the draft can't be published, for the footer, or undefined if it can.
+	 * Blank required fields are already checked (`DRAFT_FIELDS`).
+	 */
+	findPublishProblem?: (fields: DraftFields<T>) => string | undefined;
 	/** The type's own bulk actions, beside the common ones. */
 	bulkActions?: Type<unknown>;
 	/** The draft as the site shows it, given the `session`, beside the form. */
@@ -131,6 +139,7 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		hasBulkCreate: false,
 		newItemFields: () => ({}),
 		form: NewsForm,
+		findPublishProblem: ({ date }) => findScheduleProblem(date),
 		preview: NewsPreview,
 		columns: [
 			{
@@ -196,6 +205,8 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		hasBulkCreate: false,
 		newItemFields: () => ({}),
 		form: DownloadsForm,
+		findPublishProblem: ({ dimensions }) =>
+			findDimensionsProblem(dimensions ?? []) && MARKED_PROBLEMS,
 		bulkActions: MoveBulkAction,
 		preview: DownloadsPreview,
 		columns: [

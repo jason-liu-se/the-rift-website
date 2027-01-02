@@ -13,26 +13,15 @@
 	[url]="fields().imageUrl ?? ''"
 	(urlChange)="setImageUrl($event)"
 />
-<mat-form-field subscriptSizing="dynamic">
-	<mat-label>{{ spec.caption.label }}</mat-label>
-	<textarea
-		matInput
-		[required]="!!spec.caption.required"
-		rows="1"
-		cdkTextareaAutosize
-		cdkAutosizeMinRows="1"
-		cdkAutosizeMaxRows="6"
-		[maxlength]="maxCaptionLength"
-		[ngModel]="fields().caption ?? ''"
-		(ngModelChange)="setCaption($event)"
-	></textarea>
-	@if (isNearLimit(fields().caption, maxCaptionLength)) {
-	<mat-hint align="end"
-		>{{ (fields().caption ?? "").length }} / {{ maxCaptionLength
-		}}</mat-hint
-	>
-	}
-</mat-form-field>
+<app-text-area-field
+	[label]="spec.caption.label"
+	[required]="!!spec.caption.required"
+	[minRows]="1"
+	[maxRows]="6"
+	[maxLength]="maxCaptionLength"
+	[text]="fields().caption ?? ''"
+	(textChange)="setCaption($event)"
+/>
 <app-tag-input
 	[tags]="fields().tags ?? []"
 	[suggestions]="tagSuggestions()"
