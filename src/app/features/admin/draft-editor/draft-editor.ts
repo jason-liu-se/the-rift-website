@@ -41,11 +41,7 @@ import { ModalShell } from '../modal-shell/modal-shell';
 import { DraftFooter } from '../draft-footer/draft-footer';
 import { DraftHistory } from '../draft-history/draft-history';
 import { DraftConflict } from './draft-conflict/draft-conflict';
-import {
-	PublishSettings,
-	findScheduleProblem,
-	toDateChoice
-} from './publish-settings';
+import { PublishSettings, toDateChoice } from './publish-settings';
 
 /** What the editor's ⋮ menu can do with the published item. */
 export interface PublishedItemActions {
@@ -129,10 +125,7 @@ export class DraftEditor<T extends EditorContentType> {
 		noun: () => this.noun().one,
 		isEdit: this.isEdit,
 		wasAttempted: this.settings.wasAttempted,
-		findProblem: () =>
-			this.missingFields().length > 0
-				? 'Fields marked * are required.'
-				: findScheduleProblem(this.date()),
+		findProblem: () => this.findPublishProblem(),
 		nameOf: (item) => itemName(item as object),
 		onProblem: () => {
 			this.pane.set('fields');
@@ -148,6 +141,13 @@ export class DraftEditor<T extends EditorContentType> {
 	protected readonly isScheduled = computed(
 		() => toDateChoice(this.date(), this.isEdit()) === 'schedule'
 	);
+
+	private findPublishProblem(): string | undefined {
+		if (this.missingFields().length > 0) {
+			return 'Fields marked * are required.';
+		}
+		return this.config().findPublishProblem?.(this.session().fields());
+	}
 
 	protected close(): void {
 		if (this.session().hasUnpublishedChanges()) {

@@ -1,0 +1,18 @@
+<mat-form-field subscriptSizing="dynamic">
+	<mat-label>{{ label() }}</mat-label>
+	<textarea
+		matInput
+		[required]="required()"
+		[rows]="minRows()"
+		cdkTextareaAutosize
+		[cdkAutosizeMinRows]="minRows()"
+		[cdkAutosizeMaxRows]="maxRows()"
+		[maxlength]="maxLength()"
+		[(ngModel)]="text"
+	></textarea>
+	@if (hint()) {
+	<mat-hint>{{ hint() }}</mat-hint>
+	} @if (isCountShown()) {
+	<mat-hint align="end">{{ text().length }} / {{ maxLength() }}</mat-hint>
+	}
+</mat-form-field>

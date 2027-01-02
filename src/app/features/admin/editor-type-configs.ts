@@ -11,9 +11,13 @@ import {
 	CollectionContentType,
 	SummaryOf
 } from 'src/app/features/admin/editor-content/editor-content-types';
+import { findDimensionsProblem } from './dimensions-editor/dimensions-problem';
+import { findScheduleProblem } from './draft-editor/publish-settings';
+import { MARKED_PROBLEMS } from './drafts/draft-publisher';
 import { DownloadsForm } from './downloads/downloads-form/downloads-form';
 import { DownloadsPreview } from './downloads/downloads-preview/downloads-preview';
-import { ItemNoun } from './editor-list/bulk-results';
+import { DIMENSION_NOUN } from './dimensions-editor/dimension-noun';
+import { ItemNoun, countItems } from './editor-list/bulk-results';
 import { DateCell } from './editor-list/cells/date-cell/date-cell';
 import { TextCell } from './editor-list/cells/text-cell/text-cell';
 import { TitleCell } from './editor-list/cells/title-cell/title-cell';
@@ -83,6 +87,11 @@ export interface EditorTypeConfig<T extends EditorContentType> {
 	newItemFields: () => DraftFields<T> | Observable<DraftFields<T>>;
 	/** The fields, given the open `session` (a `DraftSession<T>`). */
 	form: Type<unknown>;
+	/**
+	 * Why the draft can't be published, for the footer, or undefined if it can.
+	 * Blank required fields are already checked (`DRAFT_FIELDS`).
+	 */
+	findPublishProblem?: (fields: DraftFields<T>) => string | undefined;
 	/** The type's own bulk actions, beside the common ones. */
 	bulkActions?: Type<unknown>;
 	/** The draft as the site shows it, given the `session`, beside the form. */
@@ -130,6 +139,7 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		hasBulkCreate: false,
 		newItemFields: () => ({}),
 		form: NewsForm,
+		findPublishProblem: ({ date }) => findScheduleProblem(date),
 		preview: NewsPreview,
 		columns: [
 			{
@@ -195,6 +205,8 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		hasBulkCreate: false,
 		newItemFields: () => ({}),
 		form: DownloadsForm,
+		findPublishProblem: ({ dimensions }) =>
+			findDimensionsProblem(dimensions ?? []) && MARKED_PROBLEMS,
 		bulkActions: MoveBulkAction,
 		preview: DownloadsPreview,
 		columns: [
@@ -204,8 +216,9 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 				cell: TitleCell,
 				inputs: ({ fields }) => ({
 					title: fields.title || 'Untitled',
-					hasImage: true,
-					imageUrl: fields.imageUrl
+					details: fields.dimensionCount
+						? countItems(fields.dimensionCount, DIMENSION_NOUN)
+						: undefined
 				}),
 				sort: { by: 'title', firstOrder: 'asc' },
 				card: 'title'
@@ -217,6 +230,7 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		defaultSort: columnSort(DOWNLOAD_COLLECTION_COLUMN),
 		view: 'table',
 		isOrderable: true,
+		draftRowFields: dimensionCountOf,
 		publicPath: () => DOWNLOADS_PATH
 	},
 	gallery: {
@@ -301,7 +315,7 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 					details:
 						dimensionCount === undefined
 							? undefined
-							: `${dimensionCount} ${dimensionCount === 1 ? 'dimension' : 'dimensions'}`
+							: countItems(dimensionCount, DIMENSION_NOUN)
 				}),
 				sort: { by: 'season', firstOrder: 'desc' },
 				card: 'title'
@@ -312,13 +326,18 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		defaultSort: RECENTLY_UPDATED,
 		view: 'table',
 		isOrderable: false,
-		draftRowFields: (draft) => ({
-			dimensionCount:
-				'dimensionCount' in draft ? draft.dimensionCount : undefined
-		}),
+		draftRowFields: dimensionCountOf,
 		publicPath: () => MAP_PATH
 	}
 };
+
+/** A draft's dimension count, which its row shows like a published item's. */
+function dimensionCountOf(draft: DraftSummary): { dimensionCount?: number } {
+	return {
+		dimensionCount:
+			'dimensionCount' in draft ? draft.dimensionCount : undefined
+	};
+}
 
 /** A new season: the one after the latest, with BlueMap's default maps. */
 function newMapSeasonFields(): Observable<DraftFields<'maps'>> {

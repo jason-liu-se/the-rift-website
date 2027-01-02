@@ -2,5 +2,5 @@
 	[title]="fields().title || 'Untitled'"
 	[desc]="fields().desc ?? ''"
 	[src]="fields().downloadUrl ?? ''"
-	[imgSrc]="fields().imageUrl ?? ''"
+	[imgSrc]="fields().dimensions?.[0]?.imageUrl ?? ''"
 />

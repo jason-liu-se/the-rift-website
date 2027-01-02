@@ -70,6 +70,7 @@
 							matInput
 							name="dimension-name"
 							required
+							pattern=".*\S.*"
 							[maxlength]="maxNameLength"
 							[ngModel]="dimension.name"
 							(ngModelChange)="

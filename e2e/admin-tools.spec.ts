@@ -2,6 +2,7 @@
 import { Page } from '@playwright/test';
 import { environment } from '../src/environments/environment.development';
 import {
+	EDITOR_DOWNLOAD_ITEM_ITEMS,
 	EDITOR_GALLERY_IMAGES,
 	EDITOR_NEWS_POSTS
 } from '../src/app/testing/api-fixtures';
@@ -482,6 +483,43 @@ test.describe('downloads', () => {
 			'Season 5 world'
 		);
 		expect(await scanForViolations(page)).toEqual([]);
+	});
+
+	test('publishes a download once each dimension has a name and an image', async ({
+		page
+	}) => {
+		const saves = (await acceptDraftSaves(page)) as {
+			fields: { dimensions?: object[] };
+		}[];
+		await page.route(`${API_URL}/editor/drafts/*/publish`, (route) =>
+			route.fulfill({ json: EDITOR_DOWNLOAD_ITEM_ITEMS[0] })
+		);
+		const row = page.getByRole('row').filter({ hasText: 'World download' });
+		await expect(row).toContainText('2 dimensions');
+		await row.click();
+		await page.getByRole('button', { name: 'Add a dimension' }).click();
+		const name = page.getByRole('textbox', { name: 'Name' }).last();
+		await expect(name).toBeFocused();
+		// Spaces aren't a name.
+		await name.fill('  ');
+		await page
+			.getByRole('textbox', { name: /image link/ })
+			.last()
+			.fill('https://i.imgur.com/end.png');
+		const publish = page.getByRole('button', { name: 'Publish changes' });
+		await publish.click();
+		await expect(name).toBeFocused();
+		await expect(
+			page.getByText('Give every dimension a name and an image.')
+		).toBeVisible();
+		await name.fill('End');
+		await publish.click();
+
+		await expect(page.getByText('Published World download.')).toBeVisible();
+		expect(saves.at(-1)?.fields.dimensions).toEqual([
+			...EDITOR_DOWNLOAD_ITEM_ITEMS[0].dimensions!,
+			{ name: 'End', imageUrl: 'https://i.imgur.com/end.png' }
+		]);
 	});
 });
 

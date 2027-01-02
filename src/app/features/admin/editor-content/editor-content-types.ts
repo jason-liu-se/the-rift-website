@@ -11,6 +11,7 @@ import {
 	DownloadItemUpdateRequest,
 	EditorContentType,
 	EditorListQuery,
+	GalleryCollectionFields,
 	GalleryImageBulkUpdateRequest,
 	GalleryImageFields,
 	GalleryImageCreateRequest,
@@ -30,6 +31,7 @@ import {
 	EditorCollection,
 	EditorDownloadItem,
 	EditorDownloadItemSummary,
+	EditorGalleryCollection,
 	EditorGalleryImage,
 	EditorMapSeason,
 	EditorMapSeasonSummary,
@@ -138,14 +140,18 @@ export type DraftTypes = {
 		EditorContentTypes[T],
 		'fields' | 'item' | 'draftOptions'
 	>;
-} & Record<
-	CollectionDraftType,
-	{
+} & {
+	'gallery-collections': {
+		fields: GalleryCollectionFields;
+		item: EditorGalleryCollection;
+		draftOptions: DraftOptions;
+	};
+	'downloads-collections': {
 		fields: CollectionFields;
 		item: EditorCollection;
 		draftOptions: DraftOptions;
-	}
->;
+	};
+};
 
 export type DraftOwnFieldsOf<T extends DraftType> = DraftTypes[T]['fields'];
 export type DraftItemOf<T extends DraftType> = DraftTypes[T]['item'];
@@ -168,10 +174,9 @@ export type FieldSpecsOf<T extends DraftType> = Record<
 	FieldSpec
 >;
 
-const COLLECTION_FIELDS: FieldSpecsOf<'gallery-collections'> = {
+const COLLECTION_FIELDS: FieldSpecsOf<'downloads-collections'> = {
 	title: { label: 'Title', required: true },
-	slug: { label: 'Slug', required: true },
-	dimensions: { label: 'Dimensions' }
+	slug: { label: 'Slug', required: true }
 };
 
 /**
@@ -195,7 +200,7 @@ export const DRAFT_FIELDS: { [T in DraftType]: FieldSpecsOf<T> } = {
 		title: { label: 'Title', required: true },
 		desc: { label: 'Description', required: true },
 		downloadUrl: { label: 'Download link', required: true },
-		imageUrl: { label: 'Image', required: true },
+		dimensions: { label: 'Dimensions' },
 		sortOrder: { label: 'Position' }
 	},
 	maps: {
@@ -203,7 +208,10 @@ export const DRAFT_FIELDS: { [T in DraftType]: FieldSpecsOf<T> } = {
 		imageUrl: { label: 'Image' },
 		dimensions: { label: 'Dimensions', required: true }
 	},
-	'gallery-collections': COLLECTION_FIELDS,
+	'gallery-collections': {
+		...COLLECTION_FIELDS,
+		dimensions: { label: 'Dimensions' }
+	},
 	'downloads-collections': COLLECTION_FIELDS
 };
 
