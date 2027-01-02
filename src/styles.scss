@@ -1,5 +1,6 @@
 @use "@angular/cdk";
 @use "./font-sizes" as *;
+@use "./fonts";
 
 @include cdk.a11y-visually-hidden();
 

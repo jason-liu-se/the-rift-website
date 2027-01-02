@@ -1,0 +1,29 @@
+// The redesign's colours as custom properties. `data-theme` on <html> picks the
+// theme (the script in index.html, then ThemeStore); without scripts, the
+// device setting does. App loads this (app.scss says why).
+@use "./theme-colours" as colours;
+
+@mixin custom-properties($tokens) {
+	@each $name, $value in $tokens {
+		--#{$name}: #{$value};
+	}
+}
+
+:root {
+	@include custom-properties(colours.$tokens-shared);
+}
+
+:root,
+[data-theme="dark"] {
+	@include custom-properties(colours.$tokens-dark);
+}
+
+[data-theme="light"] {
+	@include custom-properties(colours.$tokens-light);
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme]) {
+		@include custom-properties(colours.$tokens-light);
+	}
+}

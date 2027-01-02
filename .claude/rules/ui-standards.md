@@ -8,8 +8,25 @@ paths:
 
 ## Colours
 
-Every colour comes from the palette in `src/theme-colours.scss` (which
-`src/theme.scss` builds the Material theme from).
+Every colour comes from the palette in `src/theme-colours.scss`.
+
+### Redesigned pages
+
+- Use the custom properties (`var(--page)`, `var(--text)`, …), not the SCSS
+  variables: the maps in `theme-colours.scss` list them, and `src/_tokens.scss`
+  emits them per theme (through `App`'s styles, see
+  [rendering.md](../docs/rendering.md)). Add a token to `$tokens-shared`, or to
+  both theme maps.
+- `ThemeStore` (`src/app/core/theme/`) sets `data-theme` on `<html>`; without
+  scripts the tokens follow the device setting.
+- The focus ring uses `--focus`: white on dark, near-black on light. A section
+  that stays dark or coloured in both themes sets `--focus: var(--warm-white)`
+  on itself.
+
+### Pages not yet redesigned, and admin
+
+They use the SCSS variables (which `src/theme.scss` builds the Material theme
+from):
 
 - Use role names (`$colour-primary` etc.) where a colour plays that role.
 - Reuse an existing colour rather than adding a near-duplicate. Derive
@@ -19,7 +36,7 @@ Every colour comes from the palette in `src/theme-colours.scss` (which
   touch.
 - Keep the palette organized: grouped by purpose under comment headings, base
   colours before the role names that reference them, `$colour-<name>` naming, no
-  unused colours.
+  unused colours (except tokens a planned redesign page needs).
 
 ## Components
 
