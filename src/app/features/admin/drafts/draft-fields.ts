@@ -26,9 +26,9 @@ function isBlank(value: unknown): boolean {
 }
 
 /**
- * The type's own fields and draft options of a draft's `fields`. An emptied
- * list (dimensions, tags) stays: left out, publishing an edit keeps the old
- * one.
+ * The type's own fields and draft options of a draft's `fields`. A removed
+ * value (`null`) or emptied list stays: left out, publishing an edit keeps the
+ * old one.
  */
 export function pickDraftFields<T extends DraftType>(
 	type: T,
@@ -37,7 +37,7 @@ export function pickDraftFields<T extends DraftType>(
 	return pickKeys(
 		fields,
 		[...fieldKeysOf(type), ...DRAFT_OPTION_KEYS[type]],
-		(value) => Array.isArray(value) || !isBlank(value)
+		(value) => value === null || Array.isArray(value) || !isBlank(value)
 	);
 }
 

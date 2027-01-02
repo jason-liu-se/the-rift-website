@@ -25,10 +25,13 @@ describe('draft fields', () => {
 		});
 	});
 
-	it('keeps an emptied list, so publishing an edit removes the old one', () => {
+	it('keeps a removed value or emptied list, so publishing an edit removes it', () => {
 		expect(
 			pickDraftFields('downloads', { title: 'Hi', dimensions: [] })
 		).toEqual({ title: 'Hi', dimensions: [] });
+		expect(
+			pickDraftFields('news', { title: 'Hi', imageUrl: null })
+		).toEqual({ title: 'Hi', imageUrl: null });
 	});
 
 	it("picks an item's fields and visibility, but not its date (kept by leaving it out)", () => {
