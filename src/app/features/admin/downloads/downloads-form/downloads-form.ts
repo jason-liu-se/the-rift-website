@@ -14,12 +14,11 @@ import { OptionalDimensions } from '../../dimensions-editor/optional-dimensions/
 import { PublishSettings } from '../../draft-editor/publish-settings';
 import { DRAFT_FIELDS } from '../../editor-content/editor-content-types';
 import { DraftSession } from '../../drafts/draft-session';
-import { ImageField } from '../../image-field/image-field';
 import { TextAreaField } from '../../text-area-field/text-area-field';
 
 /**
- * A download's fields: collection, title, description, download link, image,
- * and dimensions. Its position comes from dragging it in the list.
+ * A download's fields: collection, title, description, download link, and
+ * dimensions. Its position comes from dragging it in the list.
  */
 @Component({
 	selector: 'app-downloads-form',
@@ -28,7 +27,6 @@ import { TextAreaField } from '../../text-area-field/text-area-field';
 	imports: [
 		CollectionSelect,
 		FormsModule,
-		ImageField,
 		MatFormField,
 		MatInput,
 		MatLabel,
