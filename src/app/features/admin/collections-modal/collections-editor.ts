@@ -32,6 +32,12 @@ import { describeWriteError } from '../write-errors';
 
 export type CollectionSession = DraftSession<CollectionDraftType>;
 
+export function isGallerySession(
+	session: CollectionSession
+): session is DraftSession<'gallery-collections'> {
+	return session.type === 'gallery-collections';
+}
+
 /** A published collection, or a new collection's draft by its ID. */
 export type CollectionTarget = EditorCollection | string;
 

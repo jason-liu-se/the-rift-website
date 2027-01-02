@@ -1,6 +1,10 @@
 @use "../../../../theme-colours" as *;
 @use "../../../../font-sizes" as *;
 
+:host {
+	display: block;
+}
+
 .form {
 	display: grid;
 	gap: 12px;
