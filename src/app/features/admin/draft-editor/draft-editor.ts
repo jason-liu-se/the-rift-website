@@ -29,6 +29,7 @@ import { AdminNotifier } from 'src/app/features/admin/admin-notifier';
 import {
 	ItemOf,
 	fieldLabelsOf,
+	hasOptionalDimensions,
 	requiredFieldsOf
 } from 'src/app/features/admin/editor-content/editor-content-types';
 import { findDimensionsProblem } from '../dimensions-editor/dimensions-problem';
@@ -127,7 +128,7 @@ export class DraftEditor<T extends EditorContentType> {
 	);
 	private readonly hasDimensionsProblem = computed(
 		() =>
-			!!this.config().checksDimensions &&
+			hasOptionalDimensions(this.session().type) &&
 			!!findDimensionsProblem(
 				(this.session().fields() as DraftFields<'downloads'>)
 					.dimensions ?? []

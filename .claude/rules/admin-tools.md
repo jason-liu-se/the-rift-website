@@ -82,8 +82,8 @@ The decisions are in issue #101; the API's side is in the web-server's
   items, and map seasons, all edited with `dimensions-editor/`; maps add BlueMap
   fields (`withMapFields`). On gallery collections and downloads they're
   optional (`optional-dimensions/`), and publishing waits until each has a name
-  and an image (`findDimensionsProblem`; `checksDimensions` for items). Which
-  collections have them is their `DRAFT_FIELDS`. Each dimension's image is a
+  and an image (`findDimensionsProblem`). Which types those are is their
+  `DRAFT_FIELDS` (`hasOptionalDimensions`). Each dimension's image is a
   thumbnail on its card (`withThumbnails`); a map's spans its taller fields,
   cropped narrower than 16:9. The `/gallery` card shows the collection's first
   dimension's image, or none.

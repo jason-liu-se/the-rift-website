@@ -222,6 +222,18 @@ export function fieldKeysOf<T extends DraftType>(
 	return Object.keys(DRAFT_FIELDS[type]) as (keyof DraftOwnFieldsOf<T>)[];
 }
 
+/**
+ * Whether the type has dimensions it can do without; publishing waits until
+ * each has a name and an image. (A map season's are required, and left to the
+ * API to check.)
+ */
+export function hasOptionalDimensions(type: DraftType): boolean {
+	const spec = (DRAFT_FIELDS[type] as Record<string, FieldSpec>)[
+		'dimensions'
+	];
+	return !!spec && !spec.required;
+}
+
 /** Each field's label, by its key (as a conflict lists them). */
 export function fieldLabelsOf(type: DraftType): Record<string, string> {
 	return Object.fromEntries(

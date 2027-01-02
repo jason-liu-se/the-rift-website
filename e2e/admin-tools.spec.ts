@@ -501,16 +501,19 @@ test.describe('downloads', () => {
 		await page.getByRole('button', { name: 'Add a dimension' }).click();
 		const name = page.getByRole('textbox', { name: 'Name' }).last();
 		await expect(name).toBeFocused();
-		await name.fill('End');
+		// Spaces aren't a name.
+		await name.fill('  ');
+		await page
+			.getByRole('textbox', { name: /image link/ })
+			.last()
+			.fill('https://i.imgur.com/end.png');
 		const publish = page.getByRole('button', { name: 'Publish changes' });
 		await publish.click();
-
+		await expect(name).toBeFocused();
 		await expect(
 			page.getByText('Give every dimension a name and an image.')
 		).toBeVisible();
-		await page
-			.getByRole('textbox', { name: 'End image link' })
-			.fill('https://i.imgur.com/end.png');
+		await name.fill('End');
 		await publish.click();
 
 		await expect(page.getByText('Published World download.')).toBeVisible();

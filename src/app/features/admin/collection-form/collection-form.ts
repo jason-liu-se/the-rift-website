@@ -18,6 +18,7 @@ import {
 	CollectionContentType,
 	DRAFT_FIELDS,
 	fieldLabelsOf,
+	hasOptionalDimensions,
 	toCollectionDraftType
 } from 'src/app/features/admin/editor-content/editor-content-types';
 import { DraftPublisher } from '../drafts/draft-publisher';
@@ -33,10 +34,10 @@ import { ModalFooter } from '../modal-shell/modal-footer-slot';
 import { findSlugProblem, toSlug } from './collection-slug';
 
 /**
- * A collection's draft: a new one (its slug following the title until
- * edited, fixed once created) or an existing one's title (and a gallery's
- * dimensions), saved as it's typed. Its footer (save status, Discard, visibility,
- * Publish) goes in the modal's footer.
+ * A collection's draft: a new one (its slug following the title until edited,
+ * fixed once created) or an existing one's title (and a gallery's dimensions),
+ * saved as it's typed. Its footer (save status, Discard, visibility, Publish)
+ * goes in the modal's footer.
  */
 @Component({
 	selector: 'app-collection-form',
@@ -69,8 +70,8 @@ export class CollectionForm {
 	protected readonly fieldLabels = computed(() =>
 		fieldLabelsOf(this.draftType())
 	);
-	protected readonly hasDimensions = computed(
-		() => 'dimensions' in this.spec()
+	protected readonly hasDimensions = computed(() =>
+		hasOptionalDimensions(this.draftType())
 	);
 	protected readonly maxSlugLength = MAX_COLLECTION_SLUG_LENGTH;
 	protected readonly maxTitleLength = MAX_COLLECTION_TITLE_LENGTH;
