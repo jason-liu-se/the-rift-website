@@ -1,0 +1,42 @@
+@use "../button/control";
+
+:host {
+	@include control.control;
+	flex: none;
+	width: 48px;
+	height: 48px;
+}
+
+:host([data-variant="filled"]) {
+	@include control.filled;
+	@include control.second;
+	--edge-hover: var(--rift-purple);
+
+	@include control.filled-disabled;
+}
+
+:host([data-variant="plain"]) {
+	width: 44px;
+	height: 44px;
+	color: inherit;
+
+	@include control.highlighted {
+		color: var(--highlight);
+	}
+
+	// Only the icon fades, leaving the focus ring of an `aria-disabled` one.
+	&:is(#{control.$disabled}) ::ng-deep > * {
+		opacity: 0.4;
+	}
+
+	// Faded GrayText nearly vanishes.
+	@media (forced-colors: active) {
+		&:is(#{control.$disabled}) {
+			color: GrayText;
+
+			::ng-deep > * {
+				opacity: 1;
+			}
+		}
+	}
+}

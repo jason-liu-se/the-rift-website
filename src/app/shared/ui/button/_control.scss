@@ -1,0 +1,113 @@
+// What Button and IconButton share. A control has two layers under its label:
+// `::before` is the fill and `::after` the edge, so a hover effect can clip or
+// cover the fill without touching the label or the focus ring. `--fill` and
+// `--fill-hover` are both set at rest, and one rule in `filled` swaps them.
+
+$disabled: ':disabled, [aria-disabled="true"]';
+
+@mixin control {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	text-decoration: none;
+	cursor: pointer;
+
+	&:active:not(#{$disabled}) {
+		translate: 0 1px;
+	}
+
+	&:is(#{$disabled}) {
+		cursor: default;
+	}
+}
+
+// Hover and keyboard focus look the same. No transition: halfway between the
+// two colour pairs, a label can't be read.
+@mixin highlighted {
+	@media (hover: hover) {
+		&:hover:not(#{$disabled}) {
+			@content;
+		}
+	}
+
+	&:focus-visible:not(#{$disabled}) {
+		@content;
+	}
+}
+
+// Set `--fill`, `--edge`, and their `-hover` values and `--ink-hover`.
+@mixin filled {
+	color: var(--warm-white);
+
+	@include highlighted {
+		--fill: var(--fill-hover);
+		--edge: var(--edge-hover);
+		color: var(--ink-hover);
+	}
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		box-sizing: border-box;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	&::before {
+		background: var(--fill);
+	}
+
+	&::after {
+		border: 2px solid var(--edge);
+	}
+
+	&:active:not(#{$disabled})::before,
+	&:active:not(#{$disabled})::after {
+		filter: brightness(0.85);
+	}
+}
+
+// The blue fill with a purple bottom edge.
+@mixin second {
+	--fill: var(--second-blue);
+	--edge: var(--second-blue);
+	--fill-hover: var(--second-blue-hover);
+	--edge-hover: var(--second-blue);
+	--ink-hover: var(--second-blue-hover-ink);
+
+	&::after {
+		border-bottom: 4px solid var(--rift-purple-line);
+	}
+}
+
+// A grey outline, not a faded control: fading would fade the focus ring of an
+// `aria-disabled` control too. Include after the variants.
+@mixin filled-disabled {
+	&:is(#{$disabled}) {
+		--fill: transparent;
+		color: var(--text-soft);
+
+		&::after {
+			border-color: var(--text-soft);
+		}
+
+		@media (forced-colors: active) {
+			color: GrayText;
+
+			&::after {
+				border-color: GrayText;
+			}
+		}
+	}
+}

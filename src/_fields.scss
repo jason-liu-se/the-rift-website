@@ -1,0 +1,158 @@
+// The redesign's form fields: a label, then the control, then its error.
+// Mixins, since the contact form is the only public form. Fields are pale in
+// both themes and on every surface.
+@use "sass:string";
+@use "./theme-colours" as colours;
+
+// Lucide's chevron-down and circle-alert.
+$-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='24' height='24' stroke=";
+// A `#` in a data URL has to be escaped.
+$-purple: "%23" + string.slice("#{colours.$colour-rift-purple}", 2);
+$-chevron: url("#{$-svg}'#{$-purple}'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+$-alert: url("#{$-svg}'black'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+
+@mixin field-label {
+	display: block;
+	margin: 0 0 var(--space-8);
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: normal;
+}
+
+// For a text input, textarea or native select.
+@mixin field-control {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	min-height: 52px;
+	// Room for the line.
+	margin: 0 0 9px;
+	padding: var(--space-12) var(--space-16);
+	// The 5px line, 4px under the control. A border image is painted outside
+	// the box without changing its corners, and needs no wrapper.
+	border: 0 solid;
+	border-image: linear-gradient(var(--line), var(--line)) 1;
+	border-image-width: 0 0 5px;
+	border-image-outset: 0 0 9px;
+	border-radius: var(--radius);
+	background-color: var(--field-on-blue);
+	color: var(--field-ink);
+	// The native popup and scrollbar match the pale fill.
+	color-scheme: light;
+	font-family: var(--font-body);
+	// At least 16px, or iOS zooms in on focus.
+	font-size: 1.125rem;
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: normal;
+
+	&::placeholder {
+		color: var(--field-placeholder);
+		opacity: 1;
+	}
+
+	&:where(textarea) {
+		min-height: 152px;
+		resize: vertical;
+	}
+
+	&:where(select) {
+		appearance: none;
+		padding-inline-end: var(--space-48);
+		background-image: $-chevron;
+		background-position: right var(--space-12) center;
+		background-repeat: no-repeat;
+		text-overflow: ellipsis;
+		cursor: pointer;
+	}
+
+	@media (hover: hover) {
+		&:hover:not(:disabled, [readonly]) {
+			background-color: var(--field-on-blue-hover);
+		}
+	}
+
+	&[aria-invalid="true"] {
+		border-image-source: linear-gradient(var(--error), var(--error));
+		// Outside the pale fill, so it contrasts with the surface.
+		box-shadow: 0 0 0 2px var(--error);
+	}
+
+	// `aria-disabled` isn't styled: such a field can still be edited.
+	&:disabled {
+		border: 2px solid var(--text-soft);
+		border-image: none;
+		background-color: transparent;
+		color: var(--text-soft);
+		cursor: default;
+
+		&::placeholder {
+			color: var(--text-soft);
+		}
+
+		// Or they'd inherit the soft text colour.
+		option {
+			background-color: var(--field-on-blue);
+			color: var(--field-ink);
+		}
+	}
+
+	// Border images and shadows don't follow forced colours.
+	@media (forced-colors: active) {
+		border: 2px solid;
+		border-image: none;
+
+		&:where(select) {
+			appearance: auto;
+			background-image: none;
+		}
+
+		&[aria-invalid="true"] {
+			border-width: 4px;
+			border-image: none;
+		}
+
+		&:disabled {
+			border-color: GrayText;
+			color: GrayText;
+		}
+	}
+}
+
+// The message under a control. Its icon shows only once it has text, so the
+// element can stay in the page, empty.
+@mixin field-error {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-8);
+	margin: 0;
+	// Padding, since a margin would collapse into the control's in block layout.
+	padding-block-start: var(--space-8);
+	color: var(--error);
+	font-family: var(--font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: normal;
+
+	&:empty {
+		padding: 0;
+	}
+
+	&:not(:empty)::before {
+		content: "";
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-block-start: 0.125rem;
+		background-color: currentColor;
+		mask: $-alert center / contain no-repeat;
+
+		@media (forced-colors: active) {
+			forced-color-adjust: none;
+			background-color: CanvasText;
+		}
+	}
+}
