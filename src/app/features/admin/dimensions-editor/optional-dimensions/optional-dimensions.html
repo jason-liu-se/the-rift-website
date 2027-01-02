@@ -1,0 +1,24 @@
+<section
+	aria-labelledby="dimensions-heading"
+	aria-describedby="dimensions-problem"
+>
+	@if (headingLevel() === 3) {
+	<h3 id="dimensions-heading" class="heading">
+		Dimensions <span class="optional">optional</span>
+	</h3>
+	} @else {
+	<h4 id="dimensions-heading" class="heading">
+		Dimensions <span class="optional">optional</span>
+	</h4>
+	}
+	<app-dimensions-editor
+		withThumbnails
+		[album]="album()"
+		[noAlbumHint]="noAlbumHint()"
+		[dimensions]="dimensions()"
+		(dimensionsChange)="dimensionsChange.emit($event)"
+	/>
+	<p id="dimensions-problem" class="problem" aria-live="polite">
+		{{ problem() }}
+	</p>
+</section>

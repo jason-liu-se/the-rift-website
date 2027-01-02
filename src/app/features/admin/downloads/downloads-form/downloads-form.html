@@ -52,3 +52,10 @@
 	[url]="fields().imageUrl ?? ''"
 	(urlChange)="update({ imageUrl: $event })"
 />
+<app-optional-dimensions
+	[headingLevel]="3"
+	[album]="{ album: 'downloads' }"
+	[dimensions]="fields().dimensions ?? []"
+	[problem]="dimensionsProblem()"
+	(dimensionsChange)="setDimensions($event)"
+/>

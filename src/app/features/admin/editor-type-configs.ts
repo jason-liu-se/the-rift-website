@@ -13,7 +13,8 @@ import {
 } from 'src/app/features/admin/editor-content/editor-content-types';
 import { DownloadsForm } from './downloads/downloads-form/downloads-form';
 import { DownloadsPreview } from './downloads/downloads-preview/downloads-preview';
-import { ItemNoun } from './editor-list/bulk-results';
+import { DIMENSION_NOUN } from './dimensions-editor/dimension-noun';
+import { ItemNoun, countItems } from './editor-list/bulk-results';
 import { DateCell } from './editor-list/cells/date-cell/date-cell';
 import { TextCell } from './editor-list/cells/text-cell/text-cell';
 import { TitleCell } from './editor-list/cells/title-cell/title-cell';
@@ -204,6 +205,9 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 				cell: TitleCell,
 				inputs: ({ fields }) => ({
 					title: fields.title || 'Untitled',
+					details: fields.dimensionCount
+						? countItems(fields.dimensionCount, DIMENSION_NOUN)
+						: undefined,
 					hasImage: true,
 					imageUrl: fields.imageUrl
 				}),
@@ -217,6 +221,7 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		defaultSort: columnSort(DOWNLOAD_COLLECTION_COLUMN),
 		view: 'table',
 		isOrderable: true,
+		draftRowFields: dimensionCountOf,
 		publicPath: () => DOWNLOADS_PATH
 	},
 	gallery: {
@@ -301,7 +306,7 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 					details:
 						dimensionCount === undefined
 							? undefined
-							: `${dimensionCount} ${dimensionCount === 1 ? 'dimension' : 'dimensions'}`
+							: countItems(dimensionCount, DIMENSION_NOUN)
 				}),
 				sort: { by: 'season', firstOrder: 'desc' },
 				card: 'title'
@@ -312,13 +317,18 @@ export const EDITOR_TYPES: { [T in EditorContentType]: EditorTypeConfig<T> } = {
 		defaultSort: RECENTLY_UPDATED,
 		view: 'table',
 		isOrderable: false,
-		draftRowFields: (draft) => ({
-			dimensionCount:
-				'dimensionCount' in draft ? draft.dimensionCount : undefined
-		}),
+		draftRowFields: dimensionCountOf,
 		publicPath: () => MAP_PATH
 	}
 };
+
+/** A draft's dimension count, which its row shows like a published item's. */
+function dimensionCountOf(draft: DraftSummary): { dimensionCount?: number } {
+	return {
+		dimensionCount:
+			'dimensionCount' in draft ? draft.dimensionCount : undefined
+	};
+}
 
 /** A new season: the one after the latest, with BlueMap's default maps. */
 function newMapSeasonFields(): Observable<DraftFields<'maps'>> {

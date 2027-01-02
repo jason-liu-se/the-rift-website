@@ -7,7 +7,7 @@ import { MatInput } from '@angular/material/input';
 import { catchError, of } from 'rxjs';
 import { MAX_GALLERY_CAPTION_LENGTH } from 'src/app/core/config/content-limits';
 import { EditorContentApi } from 'src/app/features/admin/editor-content/editor-content-api';
-import { COLLECTION_TYPES } from '../../collection-type-configs';
+import { toGalleryAlbum } from '../gallery-album';
 import { CollectionSelect } from '../../collection-select/collection-select';
 import { DRAFT_FIELDS } from '../../editor-content/editor-content-types';
 import { DraftSession } from '../../drafts/draft-session';
@@ -44,7 +44,7 @@ export class GalleryForm {
 	protected readonly fields = computed(() => this.session().fields());
 	/** Uploads go into the collection's album, so they wait for one. */
 	protected readonly album = computed(() =>
-		COLLECTION_TYPES.gallery.uploadAlbum(this.fields().collection ?? '')
+		toGalleryAlbum(this.fields().collection ?? '')
 	);
 	protected readonly tagSuggestions = toSignal(
 		inject(EditorContentApi)

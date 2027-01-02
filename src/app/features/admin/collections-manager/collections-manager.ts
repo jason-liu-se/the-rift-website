@@ -17,8 +17,12 @@ import { EditorContentApi } from 'src/app/features/admin/editor-content/editor-c
 import { CollectionsStore } from '../collections-store';
 import { EditorWriter } from '../editor-writer';
 import { CollectionForm } from '../collection-form/collection-form';
-import { CollectionsEditor } from '../collections-modal/collections-editor';
+import {
+	CollectionsEditor,
+	isGallerySession
+} from '../collections-modal/collections-editor';
 import { ItemNoun, countItems } from '../editor-list/bulk-results';
+import { GalleryCollectionForm } from '../gallery/gallery-collection-form/gallery-collection-form';
 import { CollectionCardContent, toCollectionCards } from './collection-cards';
 import { CollectionList } from './collection-list/collection-list';
 
@@ -32,7 +36,7 @@ import { CollectionList } from './collection-list/collection-list';
 	selector: 'app-collections-manager',
 	templateUrl: './collections-manager.html',
 	styleUrl: './collections-manager.scss',
-	imports: [CollectionForm, CollectionList]
+	imports: [CollectionForm, CollectionList, GalleryCollectionForm]
 })
 export class CollectionsManager {
 	private editorContent = inject(EditorContentApi);
@@ -40,10 +44,9 @@ export class CollectionsManager {
 	private store = inject(CollectionsStore);
 	private injector = inject(Injector);
 	protected readonly editor = inject(CollectionsEditor);
-	private form = viewChild<CollectionForm, ElementRef<HTMLElement>>(
-		CollectionForm,
-		{ read: ElementRef }
-	);
+	private form = viewChild<unknown, ElementRef<HTMLElement>>('form', {
+		read: ElementRef
+	});
 
 	public readonly type = input.required<CollectionContentType>();
 	/** How the collection's items are named: "image", "images". */
@@ -51,6 +54,7 @@ export class CollectionsManager {
 	/** A collection was deleted. */
 	public readonly changed = output<void>();
 
+	protected readonly isGallerySession = isGallerySession;
 	protected readonly session = this.editor.session;
 	protected readonly cards = computed(() => {
 		const session = this.session();

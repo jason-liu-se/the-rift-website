@@ -9,6 +9,7 @@ import {
 	EditorCollection,
 	EditorDownloadItem,
 	EditorDownloadItemSummary,
+	EditorGalleryCollection,
 	EditorGalleryImage,
 	EditorMapSeason,
 	EditorMapSeasonSummary,
@@ -104,7 +105,19 @@ export const DOWNLOAD_COLLECTIONS: DownloadCollection[] = [
 				desc: 'The full season 5 world.',
 				downloadUrl: 'https://example.com/season-5.zip',
 				imageUrl:
-					'/assets/general-background-images/mountain-side-1.v1.webp'
+					'/assets/general-background-images/mountain-side-1.v1.webp',
+				dimensions: [
+					{
+						name: 'Overworld',
+						imageUrl:
+							'/assets/general-background-images/fancy-tree-1.v1.webp'
+					},
+					{
+						name: 'Nether',
+						imageUrl:
+							'/assets/general-background-images/sunrise-1.v1.webp'
+					}
+				]
 			}
 		]
 	}
@@ -155,10 +168,10 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** `item` without `key`, as a list summary leaves out a long field. */
 function omit<T extends object, K extends keyof T>(
 	item: T,
-	key: K
+	...keys: K[]
 ): Omit<T, K> {
 	const copy = { ...item };
-	delete copy[key];
+	keys.forEach((key) => delete copy[key]);
 	return copy;
 }
 
@@ -198,7 +211,7 @@ export const EDITOR_GALLERY_IMAGES: EditorGalleryImage[] =
 		images.map((image) => ({ ...image, collection: slug }))
 	).map(withAudit);
 
-export const EDITOR_GALLERY_COLLECTIONS: EditorCollection[] =
+export const EDITOR_GALLERY_COLLECTIONS: EditorGalleryCollection[] =
 	GALLERY_COLLECTIONS.map(({ slug, title, dimensions, images }, index) => ({
 		...withAudit(
 			{
@@ -220,7 +233,10 @@ export const EDITOR_DOWNLOAD_ITEM_ITEMS: EditorDownloadItem[] =
 		}))
 	).map(withAudit);
 export const EDITOR_DOWNLOAD_ITEMS: EditorDownloadItemSummary[] =
-	EDITOR_DOWNLOAD_ITEM_ITEMS.map((item) => omit(item, 'desc'));
+	EDITOR_DOWNLOAD_ITEM_ITEMS.map((item) => ({
+		...omit(item, 'desc', 'dimensions'),
+		dimensionCount: item.dimensions?.length ?? 0
+	}));
 
 export const EDITOR_DOWNLOAD_COLLECTIONS: EditorCollection[] =
 	DOWNLOAD_COLLECTIONS.map(({ name, title, items }, index) => ({

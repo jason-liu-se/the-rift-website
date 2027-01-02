@@ -29,10 +29,12 @@ import { AdminNotifier } from 'src/app/features/admin/admin-notifier';
 import {
 	ItemOf,
 	fieldLabelsOf,
+	hasOptionalDimensions,
 	requiredFieldsOf
 } from 'src/app/features/admin/editor-content/editor-content-types';
+import { findDimensionsProblem } from '../dimensions-editor/dimensions-problem';
 import { DraftSession } from '../drafts/draft-session';
-import { findMissingFields } from '../drafts/draft-fields';
+import { DraftFields, findMissingFields } from '../drafts/draft-fields';
 import { UNPUBLISHED_CHANGES } from '../status-badge/status-badge';
 import { DraftPublisher } from '../drafts/draft-publisher';
 import { EDITOR_TYPES } from '../editor-type-configs';
@@ -124,15 +126,20 @@ export class DraftEditor<T extends EditorContentType> {
 			requiredFieldsOf(this.session().type)
 		)
 	);
+	private readonly hasDimensionsProblem = computed(
+		() =>
+			hasOptionalDimensions(this.session().type) &&
+			!!findDimensionsProblem(
+				(this.session().fields() as DraftFields<'downloads'>)
+					.dimensions ?? []
+			)
+	);
 	protected readonly publisher = new DraftPublisher<T>({
 		session: this.session,
 		noun: () => this.noun().one,
 		isEdit: this.isEdit,
 		wasAttempted: this.settings.wasAttempted,
-		findProblem: () =>
-			this.missingFields().length > 0
-				? 'Fields marked * are required.'
-				: findScheduleProblem(this.date()),
+		findProblem: () => this.findPublishProblem(),
 		nameOf: (item) => itemName(item as object),
 		onProblem: () => {
 			this.pane.set('fields');
@@ -148,6 +155,15 @@ export class DraftEditor<T extends EditorContentType> {
 	protected readonly isScheduled = computed(
 		() => toDateChoice(this.date(), this.isEdit()) === 'schedule'
 	);
+
+	private findPublishProblem(): string | undefined {
+		if (this.missingFields().length > 0) {
+			return 'Fields marked * are required.';
+		}
+		return this.hasDimensionsProblem()
+			? 'Fix the problems marked above.'
+			: findScheduleProblem(this.date());
+	}
 
 	protected close(): void {
 		if (this.session().hasUnpublishedChanges()) {
