@@ -10,15 +10,16 @@ import {
 import { Dimension } from 'src/app/core/api/api-responses';
 import { CollectionSelect } from '../../collection-select/collection-select';
 import { findDimensionsProblem } from '../../dimensions-editor/dimensions-problem';
-import { DimensionsSection } from '../../dimensions-editor/dimensions-section/dimensions-section';
+import { OptionalDimensions } from '../../dimensions-editor/optional-dimensions/optional-dimensions';
 import { PublishSettings } from '../../draft-editor/publish-settings';
 import { DRAFT_FIELDS } from '../../editor-content/editor-content-types';
 import { DraftSession } from '../../drafts/draft-session';
+import { ImageField } from '../../image-field/image-field';
 import { TextAreaField } from '../../text-area-field/text-area-field';
 
 /**
- * A download's fields: collection, title, description, download link, and
- * dimensions. Its position comes from dragging it in the list.
+ * A download's fields: collection, title, description, download link, image,
+ * and dimensions. Its position comes from dragging it in the list.
  */
 @Component({
 	selector: 'app-downloads-form',
@@ -27,10 +28,11 @@ import { TextAreaField } from '../../text-area-field/text-area-field';
 	imports: [
 		CollectionSelect,
 		FormsModule,
+		ImageField,
 		MatFormField,
 		MatInput,
 		MatLabel,
-		DimensionsSection,
+		OptionalDimensions,
 		TextAreaField
 	]
 })
@@ -50,9 +52,8 @@ export class DownloadsForm {
 			: undefined
 	);
 
-	/** The API needs an image of the download's own: its first dimension's. */
 	protected setDimensions(dimensions: Dimension[]): void {
-		this.update({ dimensions, imageUrl: dimensions[0]?.imageUrl ?? '' });
+		this.update({ dimensions });
 	}
 
 	protected update(

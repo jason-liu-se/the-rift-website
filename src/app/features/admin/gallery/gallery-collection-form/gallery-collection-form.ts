@@ -2,7 +2,7 @@ import { Component, computed, input, output } from '@angular/core';
 import { EditorCollection } from 'src/app/core/api/api-responses';
 import { CollectionForm } from '../../collection-form/collection-form';
 import { findDimensionsProblem } from '../../dimensions-editor/dimensions-problem';
-import { DimensionsSection } from '../../dimensions-editor/dimensions-section/dimensions-section';
+import { OptionalDimensions } from '../../dimensions-editor/optional-dimensions/optional-dimensions';
 import { DraftSession } from '../../drafts/draft-session';
 import { toGalleryAlbum } from '../gallery-album';
 
@@ -10,7 +10,7 @@ import { toGalleryAlbum } from '../gallery-album';
 @Component({
 	selector: 'app-gallery-collection-form',
 	templateUrl: './gallery-collection-form.html',
-	imports: [CollectionForm, DimensionsSection]
+	imports: [CollectionForm, OptionalDimensions]
 })
 export class GalleryCollectionForm {
 	public readonly session =

@@ -82,14 +82,12 @@ The decisions are in issue #101; the API's side is in the web-server's
   `ModalFooterSlot` (`modal-shell/modal-footer-slot.ts`).
 - **Dimensions** (a name and image each) belong to gallery collections, download
   items, and map seasons, all edited with `dimensions-editor/`; maps add BlueMap
-  fields (`withMapFields`). On gallery collections (optional) and downloads (at
-  least one) they're edited in `dimensions-section/`, and publishing waits until
-  each has a name and an image (`findDimensionsProblem`). A download has no
-  image field: the form sends its first dimension's image as its `imageUrl`,
-  which the API requires. Each dimension's image is a thumbnail on its card
-  (`withThumbnails`); a map's spans its taller fields, cropped narrower than
-  16:9. The `/gallery` card shows the collection's first dimension's image, or
-  none.
+  fields (`withMapFields`). On gallery collections and downloads they're
+  optional (`optional-dimensions/`), and publishing waits until each has a name
+  and an image (`findDimensionsProblem`). Each dimension's image is a thumbnail
+  on its card (`withThumbnails`); a map's spans its taller fields, cropped
+  narrower than 16:9. The `/gallery` card shows the collection's first
+  dimension's image, or none.
 - **Uploads:** drop zones use the `appFileDrop` directive
   (`image-upload/file-drop.ts`).
 - **Analytics** (`analytics/`, at `/admin/analytics?days=7|30|90`) reads

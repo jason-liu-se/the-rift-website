@@ -200,8 +200,8 @@ export const DRAFT_FIELDS: { [T in DraftType]: FieldSpecsOf<T> } = {
 		title: { label: 'Title', required: true },
 		desc: { label: 'Description', required: true },
 		downloadUrl: { label: 'Download link', required: true },
-		imageUrl: { label: 'Image' },
-		dimensions: { label: 'Dimensions', required: true },
+		imageUrl: { label: 'Image', required: true },
+		dimensions: { label: 'Dimensions' },
 		sortOrder: { label: 'Position' }
 	},
 	maps: {
